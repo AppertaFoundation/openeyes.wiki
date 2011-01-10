@@ -1,0 +1,1 @@
+OpenEyes will be following the Pear coding standards (http://pear.php.net/manual/en/standards.php), except that it will use tabs (size: 4 spaces) rather than spaces. This is to reduce filesize.
