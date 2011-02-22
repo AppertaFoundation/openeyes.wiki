@@ -4,7 +4,7 @@ I have spent some time understanding the PAS link, the PAS itself, and the gnarl
 
 There is a remaining bug which affects searching for patients who have changed their name.
 
-A lookup table in the PAS itself (LIB003_LOOKUPCODE) contains the possible values of the SILVER.SURNAME_IDS.SURNAME_ID field.  These are:
+A lookup table in the PAS itself (LIB003_LOOKUPCODE) contains the possible values of the SILVER.SURNAME_IDS.SURNAME_TYPE field.  These are:
 
 A1 = Alias name
 AL = Alias name
@@ -13,3 +13,29 @@ PR = Previous Name
 NO = Normal Name
 
 ('AL' isn't actually listed, but is used in the SURNAME_IDS data, presumably a misspelling)
+
+Arguably what our PAS database queries should be doing is searching on ANY value of SURNAME_TYPE, then for each matching RM_PATIENT_NO return just the surname entry which has a 'SURNAME_TYPE' of 'NO'.  This isn't far from what it currently does.  But the point in the complicated query where we limit by 'SURNAME_TYPE' is wrong, meaning we get symptoms like:
+
+Search for a user using their firstname and maiden name
+Receive back: Nothing
+
+Search for the same user using their firstname and married name
+Receive back: An entry consisting of the firstname and the maiden name
+
+So arguably what we should be doing is returning the firstname and married name, whichever lastname is searched for.  The following Oracle/SQL achieves this by putting the restriction on the SURNAME_TYPE in the right place.  
+
+
+SELECT "t".RM_PATIENT_NO, "t".SEX, TO_CHAR("t".DATE_OF_BIRTH, 'YYYY-MM-DD') AS DATE_OF_BIRTH, SILVER.SURNAME_IDS.*, SILVER.N
+UMBER_IDS.* FROM SILVER.PATIENTS "t"
+
+LEFT OUTER JOIN SILVER.SURNAME_IDS ON "t".RM_PATIENT_NO = SILVER.SURNAME_IDS.RM_PATIENT_NO
+LEFT OUTER JOIN SILVER.NUMBER_IDS ON ("t".RM_PATIENT_NO = SILVER.NUMBER_IDS.RM_PATIENT_NO)
+
+WHERE RM_PATIENT_NO IN (SELECT RM_PATIENT_NO FROM SILVER.SURNAME_IDS WHERE (Name1 LIKE '[ENTER THE FIRSTNAME HERE]' OR Name2 LIKE '[ENTER THE FIRSTNAME HERE]'))
+
+AND RM_PATIENT_NO IN (SELECT RM_PATIENT_NO FROM SILVER.SURNAME_IDS WHERE Surname_ID LIKE '[ENTER EITHER MAIDEN OR MARRIED NAME HERE]')
+AND SURNAME_TYPE='NO';
+
+(returns entries for either maiden or married name, but consistently returns them with the married name).
+
+We have some specific examples to replicate this issue, but I shan't include them here.  
