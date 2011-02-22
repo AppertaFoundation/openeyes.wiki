@@ -24,8 +24,8 @@ Receive back: An entry consisting of the firstname and the maiden name
 
 So arguably what we should be doing is returning the firstname and married name, whichever lastname is searched for.  The following Oracle/SQL achieves this by putting the restriction on the SURNAME_TYPE in the right place.  
 
-`
-SELECT "t".RM_PATIENT_NO, "t".SEX, TO_CHAR("t".DATE_OF_BIRTH, 'YYYY-MM-DD') AS DATE_OF_BIRTH, SILVER.SURNAME_IDS.*, SILVER.N
+
+`SELECT "t".RM_PATIENT_NO, "t".SEX, TO_CHAR("t".DATE_OF_BIRTH, 'YYYY-MM-DD') AS DATE_OF_BIRTH, SILVER.SURNAME_IDS.*, SILVER.N
 UMBER_IDS.* FROM SILVER.PATIENTS "t"
 
 LEFT OUTER JOIN SILVER.SURNAME_IDS ON "t".RM_PATIENT_NO = SILVER.SURNAME_IDS.RM_PATIENT_NO
@@ -35,8 +35,7 @@ WHERE RM_PATIENT_NO IN (SELECT RM_PATIENT_NO FROM SILVER.SURNAME_IDS WHERE (Name
 
 AND RM_PATIENT_NO IN (SELECT RM_PATIENT_NO FROM SILVER.SURNAME_IDS WHERE Surname_ID LIKE '[ENTER EITHER MAIDEN OR MARRIED NAME HERE]')
 
-AND SURNAME_TYPE='NO';
-`
+AND SURNAME_TYPE='NO';`
 
 (returns entries for either maiden or married name, but consistently returns them with the married name).
 
