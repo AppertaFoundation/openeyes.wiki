@@ -6,11 +6,11 @@ There is a remaining bug which affects searching for patients who have changed t
 
 A lookup table in the PAS itself (LIB003_LOOKUPCODE) contains the possible values of the SILVER.SURNAME_IDS.SURNAME_TYPE field.  These are:
 
-A1 = Alias name
-AL = Alias name
-SB = Surname at Birth
-PR = Previous Name
-NO = Normal Name
+* A1 = Alias name
+* AL = Alias name
+* SB = Surname at Birth
+* PR = Previous Name
+* NO = Normal Name
 
 ('AL' isn't actually listed, but is used in the SURNAME_IDS data, presumably a misspelling)
 
