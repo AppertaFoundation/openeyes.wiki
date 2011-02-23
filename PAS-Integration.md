@@ -18,11 +18,11 @@ A lookup table in the PAS itself (LIB003_LOOKUPCODE) contains the possible value
 
 We're currently getting a bug whereby:
 
-Search for a user using their firstname and maiden name
-Receive back: Nothing
+* Search for a user using their firstname and maiden name
+* Receive back: Nothing
 
-Search for the same user using their firstname and married name
-Receive back: An entry consisting of the firstname and the maiden name
+* Search for the same user using their firstname and married name
+* Receive back: An entry consisting of the firstname and the maiden name
 
 Arguably what our PAS database queries should be doing is searching on ANY value of SURNAME_TYPE, then for each matching RM_PATIENT_NO return just the surname entry which has a 'SURNAME_TYPE' of 'NO'. The following Oracle/SQL achieves this by putting the restriction on the SURNAME_TYPE in the right place.  
 
