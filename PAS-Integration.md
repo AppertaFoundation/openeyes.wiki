@@ -14,7 +14,9 @@ A lookup table in the PAS itself (LIB003_LOOKUPCODE) contains the possible value
 
 ('AL' isn't actually listed, but is used in the SURNAME_IDS data, presumably a misspelling)
 
-Arguably what our PAS database queries should be doing is searching on ANY value of SURNAME_TYPE, then for each matching RM_PATIENT_NO return just the surname entry which has a 'SURNAME_TYPE' of 'NO'.  This isn't far from what it currently does.  But the point in the complicated query where we limit by 'SURNAME_TYPE' is wrong, meaning we get symptoms like:
+
+
+We're currently getting a bug whereby:
 
 Search for a user using their firstname and maiden name
 Receive back: Nothing
@@ -22,7 +24,7 @@ Receive back: Nothing
 Search for the same user using their firstname and married name
 Receive back: An entry consisting of the firstname and the maiden name
 
-So arguably what we should be doing is returning the firstname and married name, whichever lastname is searched for.  The following Oracle/SQL achieves this by putting the restriction on the SURNAME_TYPE in the right place.  
+Arguably what our PAS database queries should be doing is searching on ANY value of SURNAME_TYPE, then for each matching RM_PATIENT_NO return just the surname entry which has a 'SURNAME_TYPE' of 'NO'. The following Oracle/SQL achieves this by putting the restriction on the SURNAME_TYPE in the right place.  
 
 
     SELECT "t".RM_PATIENT_NO, "t".SEX, TO_CHAR("t".DATE_OF_BIRTH, 'YYYY-MM-DD') AS DATE_OF_BIRTH, SILVER.SURNAME_IDS.*, SILVER.NUMBER_IDS.* FROM SILVER.PATIENTS "t"
@@ -38,4 +40,6 @@ So arguably what we should be doing is returning the firstname and married name,
 
 (returns entries for either maiden or married name, but consistently returns them with the married name).
 
-We have some specific examples to replicate this issue, but I shan't include them here.  
+We have some specific example data to replicate this issue, but I shan't include them here.  
+
+The way that patients are currently modelled in OpenEyes doesn't support either multiple patient records with the same RM_PATIENT_NO, or (a better idea) modelling multiple surnames for a patient. It seems likely we will want to use a query like the above, but also return the list of previous surnames so that we can store these in a separate table in OpenEyes related to Patient.  This is because we'll probably want to display previous surnames in one form or another.  Now that I have my head around the integration and why we were getting strange results Paul has asked me to park implementing such a solution (and also pagination of result) as the exact nature of the solution has UX implications which we'll address in due course.  Therefore I've documented the above so I can remember what was in my head when I looked at it.  
