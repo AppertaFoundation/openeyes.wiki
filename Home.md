@@ -1,4 +1,4 @@
 OpenEyes wiki
 =============
 
-[Coding Guidelines](/Coding-Guidelines.md)
+[Coding Guidelines](Coding-Guidelines.md)
