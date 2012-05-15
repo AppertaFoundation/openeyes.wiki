@@ -1,1 +1,0 @@
-OpenEyes will be following the Pear coding standards (http://pear.php.net/manual/en/standards.php), except that it will use tabs rather than spaces.
