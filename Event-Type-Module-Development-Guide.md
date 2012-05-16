@@ -116,7 +116,7 @@ $ ./yiic migrate --migrationPath=application.modules.OphTrOperationanaesthetic.m
 
 10. This will create a new migration file in modules/OphTrOperationanaesthetic/migrations/.  Edit this file with your favourite text editor and define the up() and down() methods with the code snippet below.  A full explanation of what these methods do is below.
 
-```
+```php
 public function up() {
 
 // Get the event group for ‘Treatment events’
@@ -269,7 +269,7 @@ $ git mv ElementExample.php ElementDetails.php
 
 16. In the rules() method, add the fields anaesthetist_id and comments to the ‘safe’ array, create a ‘required’ rule for both anaesthetist_id and comments, and add both fields to the safe search list.  When done your rules method should look like this:
 
-```
+```php
 public function rules()
 {
   return array(
@@ -290,7 +290,7 @@ public function rules()
 
 18. Add some attribute labels to the attributeLabels() method array to set what the field labels should be on the forms.
 
-```
+```php
 public function attributeLabels()
 {
   return array(
@@ -334,7 +334,7 @@ Note that the create and update views are identical - this is often the case how
 
 20. There’s just one thing left to do, you may have noticed in the create and update views that we’re referencing a property of the details element that doesn’t actually exist - $element->anaesthetist_list.  This will be the list of anaesthetist options that will populate the dropdown list.  We need to create this as a getter method in the ElementDetails model:
 
-```
+```php
 public function getAnaesthetist_list() {
   $criteria = new CDbCriteria;
   $criteria->compare('is_doctor',1);
@@ -371,7 +371,7 @@ $form->dropDownListRow($model, $fields, $datas, $htmlOptions)
 
 The same as dropDownList() except the last three parameters have an additional array around them so that a row of select boxes can be rendered.  For example:
 
-```
+```php
 $form->dropDownList($model, array(
     ‘anaesthetist_id’,
     ‘surgeon_id’,
@@ -492,7 +492,7 @@ The widget will add each selected item to the dom as a hidden input with the nam
 An example of an afterSave() element_type model method that will save the data from this widget might look something like this:
 
 
-```
+```php
   protected function afterSave() {
     if (!empty($_POST['AnaestheticAgent'])) {
 
