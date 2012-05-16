@@ -302,28 +302,33 @@ public function attributeLabels()
 
 19. Now we need to create some views for the Details element.  We need three views - create, update and view.  Create these as indicated below:
 
-```
 protected/modules/OphTrOperationanaesthetic/views/default/create_ElementDetails.php
 
+```
 <div class="<?php echo $element->elementType->class_name?>">
         <h4 class="elementTypeName"><?php echo $element->elementType->name ?></h4>
 
         <?php echo $form->dropDownList($element, 'anaesthetist_id', CHtml::listData($element->anaesthetist_list, 'id', 'FullName'),array('empty' => '- Please select -'));?>
         <?php echo $form->textArea($element, 'comments', array('rows' => 4, 'cols' => 60))?>
 </div>
+```
 
 protected/modules/OphTrOperationanaesthetic/views/default/update_ElementDetails.php
 
+```
 <div class="<?php echo $element->elementType->class_name?>">
         <h4 class="elementTypeName"><?php echo $element->elementType->name ?></h4>
 
         <?php echo $form->dropDownList($element, 'anaesthetist_id', CHtml::listData($element->anaesthetist_list, 'id', 'FullName'),array('empty' => '- Please select -'));?>
         <?php echo $form->textArea($element, 'comments', array('rows' => 4, 'cols' => 60))?>
 </div>
+```
 
 protected/modules/OphTrOperationanaesthetic/views/default/view_ElementDetails.php
 
+```
 <h4><?php echo $element->elementType->name ?></h4>
+
 <div class="eventHighlight">
         <h4><?php echo CHtml::encode($element->getAttributeLabel('anaesthetist_id'))?>: <?php echo $element->anaesthetist->fullName?></h4>
         <h4><?php echo CHtml::encode($element->getAttributeLabel('comments'))?>: <?php echo $element->comments?></h4>
@@ -358,7 +363,7 @@ All of these input types are called as object methods of the $form object which 
 $form->dropDownList($model, $field, $data, $htmlOptions)
 ```
 
-Renders a dropdown list as a html <select> input.
+Renders a dropdown list as a html \<select\> input.
 
 ```
 $model: the element model (available as $element in all of the element views)
@@ -430,7 +435,7 @@ Renders a jQuery datepicker widget.
 
 $form->textArea($element, $field, $options, $hidden)
 
-Renders a html <textarea> field.
+Renders a html \<textarea\> field.
 
 * $element: the element model
 * $field: the field of the element model that will hold the text
@@ -441,17 +446,17 @@ Renders a html <textarea> field.
 $form->textField($element, $field, $htmlOptions)
 ```
 
-Renders a html <input> field.
+Renders a html \<input\> field.
 
 * $element: the element model
 * $field: the element model field
-* $htmlOptions: additional html properties for the <input> tag, use of this parameter is detailed in the Yii documentation
+* $htmlOptions: additional html properties for the \<input\> tag, use of this parameter is detailed in the Yii documentation
 
 ```
 $form->checkBox($element, $field, $options)
 ```
 
-Renders a html <input type=”checkbox”> field.
+Renders a html \<input type=”checkbox”\> field.
 
 * $element: the element model
 * $field: the element model field, should be an integer, ideally tinyint(1) with NOT NULL
@@ -461,7 +466,7 @@ Renders a html <input type=”checkbox”> field.
 $form->checkBoxArray($element, $field, $options)
 ```
 
-Renders multiple html <input type=”checkbox”> fields.
+Renders multiple html \<input type=”checkbox”\> fields.
 
 * $element: the element model
 * $fields: an array of element model fields to render checkboxes for, should be integers, ideally tinyint(1) with NOT NULL
@@ -515,7 +520,7 @@ An example of an afterSave() element_type model method that will save the data f
 $form->dropDownTextSelection($element, $text_field, $options)
 ```
 
-Allows you to create a dropdown \<select\> list containing strings of text which when selected get added into another <textarea> form input.  The value of the <select> is never saved back to the database, it’s simply used as quick text-selection widget.
+Allows you to create a dropdown \<select\> list containing strings of text which when selected get added into another \<textarea\> form input.  The value of the \<select\> is never saved back to the database, it’s simply used as quick text-selection widget.
 
 * $element: the element model
 * $text_field: the id of the textarea field to send the text to
