@@ -515,7 +515,7 @@ An example of an afterSave() element_type model method that will save the data f
 $form->dropDownTextSelection($element, $text_field, $options)
 ```
 
-Allows you to create a dropdown <select> list containing strings of text which when selected get added into another <textarea> form input.  The value of the <select> is never saved back to the database, it’s simply used as quick text-selection widget.
+Allows you to create a dropdown \<select\> list containing strings of text which when selected get added into another <textarea> form input.  The value of the <select> is never saved back to the database, it’s simply used as quick text-selection widget.
 
 * $element: the element model
 * $text_field: the id of the textarea field to send the text to
