@@ -36,16 +36,16 @@ $ mysql -uroot -p
 
 Create the openeyes database and a mysql user to use with it.  Replace ‘PASSWORD’ in the following GRANT command with a strong password.
 
-mysql> create database openeyes;
-Query OK, 1 row affected (0.00 sec)
+> mysql> create database openeyes;
+> Query OK, 1 row affected (0.00 sec)
 
-mysql> grant all privileges on openeyes.* to openeyes@localhost identified by 'PASSWORD';
-Query OK, 0 rows affected (0.00 sec)
+> mysql> grant all privileges on openeyes.* to openeyes@localhost identified by 'PASSWORD';
+> Query OK, 0 rows affected (0.00 sec)
 
-mysql> flush privileges;
-Query OK, 0 rows affected (0.00 sec)
+> mysql> flush privileges;
+> Query OK, 0 rows affected (0.00 sec)
 
-mysql> quit
+> mysql> quit
 
 7. Use sudo to become root
 
