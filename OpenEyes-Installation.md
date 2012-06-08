@@ -38,16 +38,19 @@ Create the openeyes database and a mysql user to use with it.  Replace ‘PASSWO
 
 <code>
 mysql&gt; create database openeyes;
+
 Query OK, 1 row affected (0.00 sec)
 </code>
 
 <code>
 mysql&gt; grant all privileges on openeyes.* to openeyes@localhost identified by 'PASSWORD';
+
 Query OK, 0 rows affected (0.00 sec)
 </code>
 
 <code>
 mysql&gt; flush privileges;
+
 Query OK, 0 rows affected (0.00 sec)
 </code>
 
@@ -65,19 +68,29 @@ mysql&gt; quit
 
 <code>
 [client]
+
 port            = 3306
+
 socket          = /var/run/mysqld/mysqld.sock
+
 default-character-set=utf8
 </code>
 
 <code>
 [mysqld]
+
 init_connect='SET collation_connection = utf8_general_ci'
+
 init_connect='SET NAMES utf8'
+
 character-set-server = utf8
+
 collation-server = utf8_general_ci
+
 innodb_file_per_table = 1
+
 lower_case_table_names = 1
+
 default_storage_engine = INNODB
 </code>
 
@@ -89,6 +102,7 @@ Restart MySQL to activate the configuration changes
 
 <code>
 \# cd /var/www
+
 \# wget http://yii.googlecode.com/files/yii-1.1.8.r3324.tar.gz
 </code>
 
