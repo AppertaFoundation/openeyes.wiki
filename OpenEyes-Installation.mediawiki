@@ -233,7 +233,7 @@ Defines a list of users to be authenticated locally when LDAP authentication is 
 
 The vhost should be created as /etc/apache2/sites-available/openeyes using your favourite text editor.  Here is an example vhost:
 
-<VirtualHost *:80>
+&lt;VirtualHost *:80&gt;
 	ServerName hostname
 
 	DocumentRoot /var/www/openeyes
