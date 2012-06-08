@@ -95,7 +95,9 @@ Restart MySQL to activate the configuration changes
 # git branch
 * development
 
-14. Decide which modules you want to use.  Currently available event type modules are:  OphTrOperationnote - Operation note
+14. Decide which modules you want to use.  Currently available event type modules are:
+
+  OphTrOperationnote - Operation note
 OphDrPrescription - Prescription
 OphCoCorrespondence - Correspondence
 eyedraw - provides the eyedraw visual diagram widget (this is required for Operation note)
@@ -109,9 +111,9 @@ sample - provides sample data such as patients and associated metadata to facili
 
 Edit protected/config/local/common.php and add the Operation note module to the modules array, so it looks like this:
 
-        'modules' => array(
-                'OphTrOperationnote',
-        ),
+'modules' => array(
+'OphTrOperationnote',
+),
 
 Note that only the event type modules need to be added here, eyedraw provides widgets that the event type modules can use but isn’t an event type module itself and so doesn’t need to be included in this array.
 
@@ -130,12 +132,12 @@ Note that only the event type modules need to be added here, eyedraw provides wi
 For clarity the database name is in red, the mysql username is in blue and the password is green.
 
 return array(
-  'components' => array(
-    'db' => array(
-      'connectionString' => 'mysql:host=localhost;dbname=openeyes',
-      'username' => 'openeyes',
-      'password' => 'PASSWORD',
-    ),
+'components' => array(
+'db' => array(
+'connectionString' => 'mysql:host=localhost;dbname=openeyes',
+'username' => 'openeyes',
+'password' => 'PASSWORD',
+),
 
 The section immediately underneath the ‘db’ section is ‘db_pas’.  This is used to define a second database connection for pulling patient data in from a PAS system.  If you need this, you’ll need to configure it with the connection details for your PAS system.  If (as is more likely) you don’t need this, then you can simply disable it in the params section - see the next step.
 
