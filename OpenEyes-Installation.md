@@ -12,41 +12,41 @@ The installation of Ubuntu Server itself is not covered by this document, but th
 
 Make sure the system package cache is up to date:
 
-$ sudo apt-get update
+<code>$ sudo apt-get update</code>
 
 Install git:
 
-$ sudo apt-get install git-core
+<code>$ sudo apt-get install git-core</code>
 
 Install the Apache webserver and PHP
 
-$ sudo apt-get install libapache2-mod-php5 php5-cli php5-mysql php5-ldap
+<code>$ sudo apt-get install libapache2-mod-php5 php5-cli php5-mysql php5-ldap</code>
 
 Install MySQL
 
-$ sudo apt-get install mysql-server
+<code>$ sudo apt-get install mysql-server</code>
 
 Note: be sure to use a strong password for the root MySQL user.
 
 Open the MySQL command shell
 
-$ mysql -uroot -p
+<code>$ mysql -uroot -p</code>
 
 (Enter your MySQL root password at the prompt)
 
 Create the openeyes database and a mysql user to use with it.  Replace ‘PASSWORD’ in the following GRANT command with a strong password.
 
 <code>
-mysql> create database openeyes;
+mysql&gt; create database openeyes;
 Query OK, 1 row affected (0.00 sec)
 
-mysql> grant all privileges on openeyes.* to openeyes@localhost identified by 'PASSWORD';
+mysql&gt; grant all privileges on openeyes.* to openeyes@localhost identified by 'PASSWORD';
 Query OK, 0 rows affected (0.00 sec)
 
-mysql> flush privileges;
+mysql&gt; flush privileges;
 Query OK, 0 rows affected (0.00 sec)
 
-mysql> quit
+mysql&gt; quit
 </code>
 
 7. Use sudo to become root
