@@ -223,7 +223,7 @@ Defines a list of users to be authenticated locally when LDAP authentication is 
 (Type yes at the prompt to confirm you want to apply the migrations. Note that if you imported the sample dataset in step 22 then there may not be any migrations to run at this point.)
 
 23. Optional: run any module-specific migrations for the modules you want to use.  You need to pass the Yii path to the module in the migrate command in the format: 
-./yiic migrate --migrationPath=application.modules.<MODULE NAME>.migrations
+./yiic migrate --migrationPath=application.modules.&lt;MODULE NAME&gt;.migrations
  eg for Operation note this would be:
 
 # cd /var/www/openeyes/protected
@@ -234,15 +234,16 @@ Defines a list of users to be authenticated locally when LDAP authentication is 
 The vhost should be created as /etc/apache2/sites-available/openeyes using your favourite text editor.  Here is an example vhost:
 
 &lt;VirtualHost *:80&gt;
+
 	ServerName hostname
 
 	DocumentRoot /var/www/openeyes
-	<Directory /var/www/openeyes>
+	&lt;Directory /var/www/openeyes&gt;
 		Options FollowSymLinks
 		AllowOverride All
 		Order allow,deny
 		Allow from all
-	</Directory>
+	&lt;/Directory&gt;
 
 	RewriteEngine On
 	RewriteRule "^(.*/)?\.git/" - [F,L]
@@ -250,7 +251,7 @@ The vhost should be created as /etc/apache2/sites-available/openeyes using your 
 	ErrorLog /var/log/apache2/openeyes-error.log
 	LogLevel warn
 	CustomLog /var/log/apache2/openeyes-access.log combined
-</VirtualHost>
+&lt;/VirtualHost&gt;
 
 25. Activate the mod_rewrite Apache module:
 
