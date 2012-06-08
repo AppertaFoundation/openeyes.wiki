@@ -253,16 +253,16 @@ Defines a list of users to be authenticated locally when LDAP authentication is 
 
 The vhost should be created as /etc/apache2/sites-available/openeyes using your favourite text editor.  Here is an example vhost:
 
-<pre><code><VirtualHost *:80>
+<pre><code>&lt;VirtualHost *:80&gt;
 	ServerName hostname
 
 	DocumentRoot /var/www/openeyes
-	<Directory /var/www/openeyes>
+	&lt;Directory /var/www/openeyes&gt;
 		Options FollowSymLinks
 		AllowOverride All
 		Order allow,deny
 		Allow from all
-	</Directory>
+	&lt;/Directory&gt;
 
 	RewriteEngine On
 	RewriteRule "^(.*/)?\.git/" - [F,L]
@@ -270,7 +270,7 @@ The vhost should be created as /etc/apache2/sites-available/openeyes using your 
 	ErrorLog /var/log/apache2/openeyes-error.log
 	LogLevel warn
 	CustomLog /var/log/apache2/openeyes-access.log combined
-</VirtualHost>
+&lt;/VirtualHost&gt;
 </code></pre>
 
 25. Activate the mod_rewrite Apache module:
