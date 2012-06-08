@@ -130,12 +130,12 @@ Note that only the event type modules need to be added here, eyedraw provides wi
 For clarity the database name is in red, the mysql username is in blue and the password is green.
 
 return array(
-        'components' => array(
-                'db' => array(
-                        'connectionString' => 'mysql:host=localhost;dbname=openeyes',
-                        'username' => 'openeyes',
-                        'password' => 'PASSWORD',
-                ),
+  'components' => array(
+    'db' => array(
+      'connectionString' => 'mysql:host=localhost;dbname=openeyes',
+      'username' => 'openeyes',
+      'password' => 'PASSWORD',
+    ),
 
 The section immediately underneath the ‘db’ section is ‘db_pas’.  This is used to define a second database connection for pulling patient data in from a PAS system.  If you need this, you’ll need to configure it with the connection details for your PAS system.  If (as is more likely) you don’t need this, then you can simply disable it in the params section - see the next step.
 
