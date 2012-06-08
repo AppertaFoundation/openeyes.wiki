@@ -53,7 +53,7 @@ $ sudo bash
 
 (enter your user account password)
 
-8. Set required MySQL configuration parameters, to do this you need to edit the file /etc/mysql/my.cnf with your favourite text editor.  Add the lines shown below in red to the file, ensuring that they are added in the correct sections [client] and [mysqld].
+8. Set required MySQL configuration parameters, to do this you need to edit the file /etc/mysql/my.cnf with your favourite text editor.  Add the lines shown below to the file, ensuring that they are added in the correct sections [client] and [mysqld].
 
 [client]
 port            = 3306
