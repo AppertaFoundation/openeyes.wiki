@@ -88,8 +88,8 @@ Restart MySQL to activate the configuration changes
 10. Download version 1.1.8 of the Yii framework
 
 <code>
-# cd /var/www
-# wget http://yii.googlecode.com/files/yii-1.1.8.r3324.tar.gz
+\# cd /var/www
+\# wget http://yii.googlecode.com/files/yii-1.1.8.r3324.tar.gz
 </code>
 
 11. Unpack Yii and create a symlink to point /var/www/yii to the unpacked directory
