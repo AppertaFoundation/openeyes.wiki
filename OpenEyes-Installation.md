@@ -39,29 +39,38 @@ Create the openeyes database and a mysql user to use with it.  Replace ‘PASSWO
 <code>
 mysql&gt; create database openeyes;
 Query OK, 1 row affected (0.00 sec)
+</code>
 
+<code>
 mysql&gt; grant all privileges on openeyes.* to openeyes@localhost identified by 'PASSWORD';
 Query OK, 0 rows affected (0.00 sec)
+</code>
 
+<code>
 mysql&gt; flush privileges;
 Query OK, 0 rows affected (0.00 sec)
+</code>
 
+<code>
 mysql&gt; quit
 </code>
 
 7. Use sudo to become root
 
-$ sudo bash
+<code>$ sudo bash</code>
 
 (enter your user account password)
 
 8. Set required MySQL configuration parameters, to do this you need to edit the file /etc/mysql/my.cnf with your favourite text editor.  Add the lines shown below to the file, ensuring that they are added in the correct sections [client] and [mysqld].
 
+<code>
 [client]
 port            = 3306
 socket          = /var/run/mysqld/mysqld.sock
 default-character-set=utf8
+</code>
 
+<code>
 [mysqld]
 init_connect='SET collation_connection = utf8_general_ci'
 init_connect='SET NAMES utf8'
@@ -70,32 +79,41 @@ collation-server = utf8_general_ci
 innodb_file_per_table = 1
 lower_case_table_names = 1
 default_storage_engine = INNODB
+</code>
 
 Restart MySQL to activate the configuration changes
 
-/etc/init.d/mysql restart
+<code>/etc/init.d/mysql restart</code>
 
 10. Download version 1.1.8 of the Yii framework
 
+<code>
 # cd /var/www
 # wget http://yii.googlecode.com/files/yii-1.1.8.r3324.tar.gz
+</code>
 
 11. Unpack Yii and create a symlink to point /var/www/yii to the unpacked directory
 
+<code>
 # cd /var/www
 # tar -zxf yii-1.1.8.r3324.tar.gz
 # ln -s yii-1.1.8.r3324 yii
+</code>
 
 12. Check out the OpenEyes code from github
 
+<code>
 # cd /var/www
 # git clone https://github.com/openeyes/OpenEyes.git openeyes
+</code>
 
 13. By default github will give you the development branch of the code.  This is the very latest table version of the code and is generally what you will want in most cases.  You can check you are on the development branch by doing:
 
+<code>
 # cd /var/www/openeyes
 # git branch
 * development
+</code>
 
 14. Decide which modules you want to use.  Currently available event type modules are:
 
@@ -107,32 +125,41 @@ sample - provides sample data such as patients and associated metadata to facili
 
 15. Optional: install the Operation note module and the eyedraw widget dependency
 
+<code>
 # cd /var/www/openeyes/protected/modules
 # git clone https://github.com/openeyes/EyeDraw.git eyedraw
 # git clone https://github.com/openeyes/OphTrOperationnote.git OphTrOperationnote
+</code>
 
 Edit protected/config/local/common.php and add the Operation note module to the modules array, so it looks like this:
 
+<code>
 'modules' => array(
-'OphTrOperationnote',
+  'OphTrOperationnote',
 ),
+</code>
 
 Note that only the event type modules need to be added here, eyedraw provides widgets that the event type modules can use but isn’t an event type module itself and so doesn’t need to be included in this array.
 
 16. Copy the example index.php file in place
 
+<code>
 # cd /var/www/openeyes
 # copy index.example.php index.php
+</code>
 
 17. Copy the sample configuration file in place
 
+<code>
 # cd /var/www/openeyes
 # cp protected/config/local/common.sample.php protected/config/local/common.php
+</code>
 
 18. Open the common.php file with your favourite text editor and set the database configuration at the top to the details of the database and mysql user account you created in step 6.
 
 For clarity the database name is in red, the mysql username is in blue and the password is green.
 
+<code>
 return array(
 'components' => array(
 'db' => array(
@@ -140,6 +167,7 @@ return array(
 'username' => 'openeyes',
 'password' => 'PASSWORD',
 ),
+</code>
 
 The section immediately underneath the ‘db’ section is ‘db_pas’.  This is used to define a second database connection for pulling patient data in from a PAS system.  If you need this, you’ll need to configure it with the connection details for your PAS system.  If (as is more likely) you don’t need this, then you can simply disable it in the params section - see the next step.
 
@@ -206,35 +234,48 @@ Defines a list of users to be authenticated locally when LDAP authentication is 
 
 20. Set world-writable permissions for the assets, cache and runtime directories
 
+<code>
 # mkdir /var/www/openeyes/protected/runtime
 # chmod 777 /var/www/openeyes/assets /var/www/openeyes/cache /var/www/openeyes/protected/cache /var/www/openeyes/protected/runtime
+</code>
 
 21. Optional: install the sample data module and import the sample data set.  This is useful if you want to explore OpenEyes or develop modules but have no PAS system to import patient data from.  The base dataset doesn’t include any patients, but the sample data contains a set of random data which will allow you to use all parts of the application straight out of the box.
 
+<code>
 # cd /var/www/openeyes/protected/modules
 # git clone https://github.com/openeyes/Sample.git sample
 # bzcat /var/www/openeyes/protected/modules/sample/dump/openeyes_0.10.0_sample.sql.bz2 |mysql -uroot -p -D openeyes
+</code>
 
 (Enter your MySQL root password at the password prompt)
 
 22. Run the migrations to set up the database schema
 
+<code>
 # cd /var/www/openeyes/protected
 # ./yiic migrate
+</code>
 
 (Type yes at the prompt to confirm you want to apply the migrations. Note that if you imported the sample dataset in step 22 then there may not be any migrations to run at this point.)
 
 23. Optional: run any module-specific migrations for the modules you want to use.  You need to pass the Yii path to the module in the migrate command in the format: 
+
+<code>
 ./yiic migrate --migrationPath=application.modules.<MODULE NAME>.migrations
+</code>
+
  eg for Operation note this would be:
 
+<code>
 # cd /var/www/openeyes/protected
 # ./yiic migrate --migrationPath=application.modules.OphTrOperationnote.migrations
+</code>
 
 24. Create an Apache vhost for the OpenEyes instance.  Replace ‘hostname’ with the hostname allocated to the server you’re installing the application on.
 
 The vhost should be created as /etc/apache2/sites-available/openeyes using your favourite text editor.  Here is an example vhost:
 
+<code>
 <VirtualHost *:80>
 	ServerName hostname
 
@@ -253,17 +294,22 @@ The vhost should be created as /etc/apache2/sites-available/openeyes using your 
 	LogLevel warn
 	CustomLog /var/log/apache2/openeyes-access.log combined
 </VirtualHost>
+</code>
 
 25. Activate the mod_rewrite Apache module:
 
+<code>
 # cd /etc/apache2/mods-enabled
 # ln -s ../mods-available/rewrite.load
+</code>
 
 26. Create a symlink in the sites-enabled and then restart Apache to activate the new vhost
 
+<code>
 # cd /etc/apache2/sites-enabled
 # ln -s ../sites-available/openeyes
 # apache2ctl restart
+</code>
 
 At this point, you should now be able to browse to http://hostname/ and see the OpenEyes login screen.  (Remember to replace ‘hostname’ with the hostname of your server).
 
