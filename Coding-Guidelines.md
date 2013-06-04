@@ -28,4 +28,4 @@ JavaScript
 See also
 --------
 
-* [Event type module development guide](wiki/Event-Type-Module-Development-Guide)
+* [Event type module development guide](Event-Type-Module-Development-Guide)
