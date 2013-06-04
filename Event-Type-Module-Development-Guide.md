@@ -1,8 +1,6 @@
 OpenEyes Module Development Guide
 =================================
 
-For code branch: [release/0.10.0-moorfields](https://github.com/openeyes/OpenEyes/tree/release/0.10.0-moorfields)
-
 Introduction to event types as modules
 --------------------------------------
 
