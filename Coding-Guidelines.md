@@ -8,23 +8,11 @@ Note that these are *guidelines* not *rules*.  In some cases we are not currentl
 PHP
 ---
 
-* Tabs not spaces
-* Opening braces on the same line as the statement (1TBS), with the exception of class definitions where they're on a newline (K&R).  (This is not yet entirely consistent in core)  EG:
-
-```php
-    <?php
-    class BaseEventTypeElement extends BaseElement
-    {
-        function getElementType() {
-            return ElementType::model()->find('class_name=?', array(get_class($this)));
-        }
-    }
-```
-
+* Code MUST use tabs for indenting, not spaces.
+* When in doubt, do things the [Yii](http://www.yiiframework.com) way.
+* When still in doubt, follow the PHP Framework Interoperability Group [PSR2 Coding Style Guide](https://github.com/php-fig/fig-standards/blob/master/accepted/PSR-2-coding-style-guide.md) (except for the indenting mentioned above).
+* Use [PHPDoc](http://www.phpdoc.org/) throughout.  
 * Where possible in the development of event type modules, call methods on inherited core code rather than reinventing things.  We will continue to improve these available methods.
-* When in doubt, do things the [Yii](http://www.yiiframework.com "Yii Framework website")  way.
-* When still in doubt, follow the [Pear coding standards](http://pear.php.net/manual/en/standards.php "Pear coding standards on php.net"), except that it will use tabs rather than spaces.
-* Use of [PHPDoc](http://www.phpdoc.org/) throughout.  
 
 HTML
 ----
