@@ -35,7 +35,7 @@ HTML
 JavaScript
 ----------
 
-(to come)
+* Avoid relying on DOM selectors which may be fragile (e.g. an element's relative position). Ideally there should be a distinction between CSS classes which are used for control (javascript) and styling. 
 
 See also
 --------
