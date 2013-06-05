@@ -1,6 +1,17 @@
 OpenEyes wiki
 =============
 
+Welcome to the OpenEyes wiki. Long neglected, but hopefully somewhere that will become a more useful repository of knowledge as time marches on. 
+
 * [Coding Guidelines](wiki/Coding-Guidelines)
 * [Event type module development guide](wiki/Event-Type-Module-Development-Guide)
 * [Working with the core team](wiki/Working-With-The-Core-Team)
+
+Project Overview
+================
+
+The github repository contains core code, and modules which extend the functionality of this core. Each repository follows the [gitflow](http://nvie.com/posts/a-successful-git-branching-model/) methodology for branching. Thus the stable branch for any repository is on the master branch. Latest changes can be found on the develop branch.
+
+Special modules worthy of note are:
+* [Sample](https://github.com/openeyes/Sample) - contains sample data
+* [Eyedraw](https://github.com/openeyes/eyedraw) - drawing tool used in several modules for capturing eye analysis.
