@@ -4,6 +4,7 @@ OpenEyes wiki
 Welcome to the OpenEyes wiki. Long neglected, but hopefully somewhere that will become a more useful repository of knowledge as time marches on. 
 
 * [Coding Guidelines](wiki/Coding-Guidelines)
+* [Project Versions](wiki/Project-Versions)
 * [Event type module development guide](wiki/Event-Type-Module-Development-Guide)
 * [Working with the core team](wiki/Working-With-The-Core-Team)
 
