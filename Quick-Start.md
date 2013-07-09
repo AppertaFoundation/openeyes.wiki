@@ -4,6 +4,7 @@ It assumes the reader has a webserver and mysql server setup, and simply wants t
 
 The following will all default to operating off the master branch, and assumes mysql db of `openeyes` with username `openyes`
 
+>
 $ git clone git@github.com:openeyes/OpenEyes.git openeyes
 $ cd openeyes
 $ cp index.example.php index.php
