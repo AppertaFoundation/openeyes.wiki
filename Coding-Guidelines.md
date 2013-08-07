@@ -10,6 +10,8 @@ PHP
 
 * Code MUST use tabs for indenting, not spaces.
 * Excepting our indenting, we try to follow the PHP Framework Interoperability Group [PSR2 Coding Style Guide](https://github.com/php-fig/fig-standards/blob/master/accepted/PSR-2-coding-style-guide.md).
+* Variable names MUST be lower_underscore format
+* Model relation names MUST be camelCase format
 * When in doubt, do things the [Yii](http://www.yiiframework.com) way.
 * Code should be documented using [PHPDoc](http://www.phpdoc.org/).  
 * Where possible in the development of event type modules, call methods on inherited core code rather than reinventing things.  We will continue to improve these available methods.
