@@ -3,10 +3,12 @@ OpenEyes wiki
 
 Welcome to the OpenEyes wiki. Long neglected, but hopefully somewhere that will become a more useful repository of knowledge as time marches on. 
 
-* [Coding Guidelines](wiki/Coding-Guidelines)
-* [Project Versions](wiki/Project-Versions)
-* [Event type module development guide](wiki/Event-Type-Module-Development-Guide)
-* [Working with the core team](wiki/Working-With-The-Core-Team)
+* [Coding Guidelines](Coding-Guidelines)
+* [Project Versions](Project-Versions)
+* [Event type module development guide](Event-Type-Module-Development-Guide)
+* [Working with the core team](Working-With-The-Core-Team)
+* [Installing Open Eyes on Windows 7 SP1](Installing-OpenEyes-on-Windows-7-SP1)
+
 
 Project Overview
 ================
