@@ -97,7 +97,7 @@ Navigate to http://localhost:8080/phpmyadmin/
 
 Click the databases tab and create a new database and name it openeyes.
 
-Select newly created openeyes database from the left panel.
+Select the newly created openeyes database from the left panel.
 
 Select the import tab and navigate to C:\openeyessql\sql
 
