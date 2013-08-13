@@ -51,7 +51,7 @@ Once installed goto your start menu and type
 
 <code>git bash</code>
 
-into the search box. Load Git Bash and type the following into the Git Bash window.
+into the search box. Load Git Bash and type the following into the Git Bash window
 
 <code>git clone https://github.com/openeyes/OpenEyes.git c:/xampp/htdocs/openeyes</code>
 
@@ -65,9 +65,9 @@ Finally type
 
 <code>git clone https://github.com/yiisoft/yii.git c:/xampp/htdocs/yii</code>
 
-This will install the Yii framework which OpenEyes is built on.
+This will install the Yii framework which OpenEyes requires to run.
 
-Exit Git Bash.
+Close Git Bash.
 
 ##Creating the OpenEyes Database
 
@@ -121,7 +121,7 @@ Navigate to C:\xampp\htdocs\openeyes\protected and create a new folder called ru
 
 <code>rename .htaccess.sample .htaccess</code>
 
-If you are using explorer to rename you will get an error stating .htaccess is not a valid file name. The workaround is to rename from the command prompt or add a trailing dot to .htaccess. when renaming in explorer.
+If you are using explorer to rename you will get an error stating .htaccess is not a valid file name. The workaround is to add a trailing dot to .htaccess. when renaming in explorer. Alternatively rename from the command prompt. 
 
 
 ##Running OpenEyes
