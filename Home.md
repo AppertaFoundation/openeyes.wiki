@@ -7,7 +7,7 @@ Welcome to the OpenEyes wiki. Long neglected, but hopefully somewhere that will 
 * [Project Versions](wiki/Project-Versions)
 * [Event type module development guide](wiki/Event-Type-Module-Development-Guide)
 * [Working with the core team](wiki/Working-With-The-Core-Team)
-* [Installing Open Eyes on Windows 7 SP1](wiki/Installing-OpenEyes-on-Windows-7-SP1)
+* [Installing OpenEyes on Windows 7 SP1](wiki/Installing-OpenEyes-on-Windows-7-SP1)
 
 
 Project Overview
