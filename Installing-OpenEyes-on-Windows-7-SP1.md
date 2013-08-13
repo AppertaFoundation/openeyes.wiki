@@ -43,7 +43,9 @@ Verify XAMPP is installed successfully by navigating to http://localhost:8080/ i
 
 ##Installing OpenEyes and Sample Data
 
-Download Git for Windows from http://msysgit.github.io/ with default options.
+Download Git for Windows from http://msysgit.github.io/ 
+
+Install Git for Windows with default options.
 
 Once installed goto your start menu and type 
 
