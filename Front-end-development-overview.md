@@ -13,7 +13,7 @@ A rewrite was decided to be necessary due to the current state of the front-end 
 
 We are planning to merge in the new front-end in the middle of September 2013.
 
-## Technologies
+## Tools & Technologies
 
 * [grunt](http://gruntjs.com/) - Javascript task runner
 * [bower](http://bower.io/) - Client-side package manager
@@ -26,6 +26,16 @@ We are planning to merge in the new front-end in the middle of September 2013.
 ## Conventions
 
 TODO
+
+## Environment setup
+
+1. Ensure ruby (and rubygems) is installed on your system.
+2. Ensure nodejs is installed on your system.
+3. Install sass: `sudo gem install sass`
+4. Install compass: `sudo gem install compass`
+5. Install grunt-cli: `sudo npm install -g grunt-cli`
+6. Install nodejs modules: (ensure you are in the root of the project) `npm install`
+7. Install bower: `sudo npm install -g bower`
 
 ## Workflow
 
