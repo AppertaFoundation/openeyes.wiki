@@ -8,10 +8,44 @@ Currently a [rewrite](https://github.com/openeyes/OpenEyes/tree/feature/front-en
 
 A rewrite was decided to be necessary due to the current state of the front-end code. We would like to create a OpenEyes front-end framework that provides enough flexible code that supports all current modules, and supports future modules with little to no new front-end code being written. This wiki page is relevant only the new code being written as part of the rewrite. 
 
+We are planning to merge in the new front-end in the middle of September 2013.
+
 ## Technologies
 
 TODO
 
 ## Workflow
 
-TODO
+### Grunt
+
+The OpenEyes core, and every module, will contain a Gruntfile. The Gruntfile specifies which tasks are required to build the front-end public assets. 
+
+#### Tasks
+
+These are the main core grunt tasks used for developing the front-end:
+
+* lint
+* viewdocs:styleguide
+* viewdocs:javascript
+* compile
+* build
+* watch
+* hub:watch
+
+Certain grunt tasks will need to be run to ensure all public assets have been generated correctly. The default grunt task will run all required tasks for prepping a production ready application.
+
+To run the default grunt task, simply run `grunt` from the root of the OpenEyes application. The default grunt task will also handle running tasks for all enabled modules. 
+
+If you are not sure which grunt task to run, just run the default task!
+
+##### lint task
+
+Uses jshint to check the javascript files for formatting or syntax errors.
+
+##### viewdocs:styleguide task
+
+Generates the CSS stylguide and spins up a connect web-server instance to display the styleguide. (Use the `docs:styleguide` task if you would just like to generate the documentation.) The styleguide documentation parses KSS style comments to generate a living CSS styleguide. See http://warpspire.com/kss/ for more information.
+
+##### viewdocs:javascript task
+
+Generate the JavaScript API docunmentation and spins up a connect web-server instance to display the documentation. This task uses jsdoc3 to parse jsdoc-style comments. (Use the `docs:javascript` task if you would just like to generate the documentation.)
