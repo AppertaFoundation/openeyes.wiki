@@ -6,17 +6,32 @@ Currently a [rewrite](https://github.com/openeyes/OpenEyes/tree/feature/front-en
 
 ## Rewrite overview
 
+The front-end rewrite is an effort to rewrite all of the markup and CSS, which will allow
+for better maintainability and flexibility.
+
 A rewrite was decided to be necessary due to the current state of the front-end code. We would like to create a OpenEyes front-end framework that provides enough flexible code that supports all current modules, and supports future modules with little to no new front-end code being written. This wiki page is relevant only the new code being written as part of the rewrite. 
 
 We are planning to merge in the new front-end in the middle of September 2013.
 
 ## Technologies
 
+* [grunt](http://gruntjs.com/) - Javascript task runner
+* [bower](http://bower.io/) - Client-side package manager
+* [sass](http://sass-lang.com/) - CSS pre-proprocessor 
+* [compass](http://compass-style.org/) - Sass framework
+* [foundation](http://foundation.zurb.com/) - Sass framework
+* [jquery](http://jquery.com/) - Javascript DOM library
+* [jquery-ui](http://jqueryui.com/) - Javascript UI library
+
+## Conventions
+
 TODO
 
 ## Workflow
 
 ### Grunt
+
+Grunt is used for running various tasks as part of the front-end development workflow.
 
 The OpenEyes core, and every module, will contain a Gruntfile. The Gruntfile specifies which tasks are required to build the front-end public assets. 
 
