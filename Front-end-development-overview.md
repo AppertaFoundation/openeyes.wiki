@@ -74,3 +74,16 @@ Generates the CSS stylguide and spins up a connect web-server instance to displa
 ##### viewdocs:javascript task
 
 Generate the JavaScript API docunmentation and spins up a connect web-server instance to display the documentation. This task uses jsdoc3 to parse jsdoc-style comments. (Use the `docs:javascript` task if you would just like to generate the documentation.)
+
+##### watch task
+
+The watch task is used for triggering certain grunt tasks when files change. This is most helpful when working with Sass files, and the watch task will trigger the compass task to auto-compile the Sass when Sass files change.
+
+#### hub:watch task
+
+All `hub:*` related tasks are used for running tasks on the modules, from the core root. The `hub:watch` task will execute the module watch tasks when files in the modules change.
+
+### Summary and suggested workflow
+
+1. Before writing any code, fire up the `grunt watch` and `grunt hub:watch` tasks in different terminal sessions. 
+2. Optionally, enable the [livereload chrome extension](https://chrome.google.com/webstore/detail/livereload/jnihajbhpnppcggbcgedagnkighmdlei?hl=en) to automatically reload your page once the Sass has been compiled. 
