@@ -6,8 +6,8 @@ Currently a [rewrite](https://github.com/openeyes/OpenEyes/tree/feature/front-en
 
 ## Terminology
 
-core: The core OpenEyes application, for example: https://github.com/openeyes/OpenEyes
-module: An OpenEyes module, for example: https://github.com/openeyes/OphCiExamination
+* **core**: The core OpenEyes application, for example: https://github.com/openeyes/OpenEyes
+* **module**: An OpenEyes module, for example: https://github.com/openeyes/OphCiExamination
 
 ## Rewrite overview
 
