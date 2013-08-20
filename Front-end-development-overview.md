@@ -4,6 +4,11 @@ This wiki page lists the technologies and approaches that will be used in the fr
 
 Currently a [rewrite](https://github.com/openeyes/OpenEyes/tree/feature/front-end-rewrite) of the front-end is being performed, and thus the technologies and approaches are subject to change. This wiki page is a living document, and will be updated throughout the front-end rewrite period. 
 
+## Terminology
+
+core: The core OpenEyes application, for example: https://github.com/openeyes/OpenEyes
+module: An OpenEyes module, for example: https://github.com/openeyes/OphCiExamination
+
 ## Rewrite overview
 
 The front-end rewrite is an effort to rewrite all of the markup and CSS, which will allow
