@@ -100,3 +100,15 @@ All `hub:*` related tasks are used for running tasks on the modules, from the co
 
 1. Before writing any code, fire up the `grunt watch` and `grunt hub:watch` tasks in different terminal sessions. 
 2. Optionally, enable the [livereload chrome extension](https://chrome.google.com/webstore/detail/livereload/jnihajbhpnppcggbcgedagnkighmdlei?hl=en) to automatically reload your page once the Sass has been compiled. 
+
+## Working with Sass, Compass and the foundation framework
+
+Both core and module styles are created in Sass, using the SCSS syntax. We use compass for various useful mixins, and zurb foundation framework for base styles. 
+
+The styles are split into core and module specific. The core styles are included on every page of the application, and the module specific styles are included when viewing the modules. 
+
+All module Sass files need to import the base "openeyes" file, to allow the module sass files to have access to the global variables, functions and mixins. 
+
+The import path for the core sass directory is specified in the `compass` grunt config file for each module.  
+
+**Please note:** As module files depend on the core "openeyes" file, it will not be possible to compile module sass if a module does not exist within the core OpenEyes application.
