@@ -32,7 +32,9 @@ We are planning to merge in the new front-end in the middle of September 2013.
 
 ### Whitespace
 
-Use tabs for indentation for both CSS and JavaScript files.
+Use tabs for indentation for CSS, Sass and JavaScript files.
+
+**Note:** Sass/Compass does not have any options for output indentation and will use spaces. This is acceptable though, compiled CSS will never be edited.
 
 ## Environment setup
 
