@@ -30,7 +30,9 @@ We are planning to merge in the new front-end in the middle of September 2013.
 
 ## Conventions
 
-TODO
+### Whitespace
+
+Use tabs for indentation for both CSS and JavaScript files.
 
 ## Environment setup
 
