@@ -18,3 +18,19 @@ The github repository contains core code, and modules which extend the functiona
 Special modules worthy of note are:
 * [Sample](https://github.com/openeyes/Sample) - contains sample data
 * [Eyedraw](https://github.com/openeyes/eyedraw) - drawing tool used in several modules for capturing eye analysis.
+
+Not all modules are in a usable state. Modules that are currently production ready are:
+* [OphCiExamination](https://github.com/openeyes/OphCiExamination)
+* [OphCiPhasing](https://github.com/openeyes/OphCiPhasing)
+* [OphCoCorrespondence](https://github.com/openeyes/OphCoCorrespondence)
+* [OphCoTherapyapplication](https://github.com/openeyes/OphCoTherapyapplication)
+* [OphDrPrescription](https://github.com/openeyes/OphDrPrescription)
+* [OphLeIntravitrealinjection](https://github.com/openeyes/OphLeIntravitrealinjection)
+* [OphOuAnaestheticsatisfactionaudit](https://github.com/openeyes/OphOuAnaestheticsatisfactionaudit)
+* [OphTrConsent](https://github.com/openeyes/OphTrConsent)
+* [OphTrIntravitrealinjection](https://github.com/openeyes/OphTrIntravitrealinjection)
+* [OphTrLaser](https://github.com/openeyes/OphTrLaser)
+* [OphTrOperationbooking](https://github.com/openeyes/OphTrOperationbooking)
+* [OphTrOperationnote](https://github.com/openeyes/OphTrOperationnote)
+
+All other modules are likely to be experimental and/or functionally incomplete. Their use is not supported by the dev team of OpenEyes.
