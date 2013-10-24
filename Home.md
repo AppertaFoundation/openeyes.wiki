@@ -3,6 +3,7 @@ OpenEyes wiki
 
 Welcome to the OpenEyes wiki. Long neglected, but hopefully somewhere that will become a more useful repository of knowledge as time marches on. 
 
+* [Quick Start](wiki/Quick-Start) - a quick start guide to development
 * [Coding Guidelines](wiki/Coding-Guidelines)
 * [Project Versions](wiki/Project-Versions)
 * [Event type module development guide](wiki/Event-Type-Module-Development-Guide)
