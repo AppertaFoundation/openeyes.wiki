@@ -36,6 +36,10 @@ Use tabs for indentation for CSS, Sass and JavaScript files.
 
 **Note:** Sass/Compass does not have any options for output indentation and will use spaces. This is acceptable though, compiled CSS will never be edited.
 
+### Editor settings
+
+[Install editorconfig](http://editorconfig.org/) to enforce these whitespace conventions in your editor. (Refer to the .editorconfig file in the root of the application for the settings.)
+
 ### Sublime Text editor settings 
 
 Recommended preference setting files: https://gist.github.com/badsyntax/6280133
