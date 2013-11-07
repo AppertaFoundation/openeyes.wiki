@@ -50,6 +50,11 @@ Recommended preference setting files: https://gist.github.com/badsyntax/6280133
 6. Install nodejs modules: (ensure you are in the root of the project) `npm install`
 7. Install bower: `sudo npm install -g bower`
 
+### Troubleshooting
+
+1. When running `npm install` you may hit permission problems. Ensure that the .npm folder in your user home directory is owned by you, not root.
+2. When running `npm install` in a virtual box, you may have issues with symlinks. Run `npm install --no-bin-link` instead.
+
 ## Workflow
 
 ### Grunt
