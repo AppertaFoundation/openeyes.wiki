@@ -20,6 +20,18 @@ We are beginning to evolve some documentation for developers on our github wiki 
 
 Issues in the core should be logged through the github issues system. This may change in the future, but any such change will make sure outstanding issues are migrated across.
 
+Git conventions
+---------------
+
+Our git workflow is based on [gitflow](http://nvie.com/posts/a-successful-git-branching-model/), with the following notes/amendments:
+
+* Releases are tagged from the master branch in the format x.y.z
+* Repositories with no releases and an (almost) empty master branch are not stable
+* Feature branches are in the format feature/name_of_feature
+* Release branches are in the format release/x.y
+* Merges should not be fast forward (use the --no-ff flag)
+* Rebasing is permitted on feature branches, but never on master or develop
+
 Forking and pull requests
 -------------------------
 
