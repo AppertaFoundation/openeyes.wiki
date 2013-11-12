@@ -42,13 +42,32 @@ If you plan to store the code on Github you’ll also need to make sure you have
 
 ### Step 2
 
-Begin by copying the module skeleton to a new module directory in your home directory.
+Create a placeholder README.md file for your module containing the following text:
+
+```
+This module is currently under development and has no stable releases
+```
+
+### Step 3
+
+Initialise the directory as a git repository and create a develop branch
+
+```
+$ git init
+$ git add README.md
+$ git commit -m 'Initial commit'
+$ git checkout -b develop
+```
+
+### Step 4
+
+Copy the module skeleton to a new module directory in your home directory.
 
 ```
 $ cp -R /var/www/openeyes/protected/skeleton/module ~/OphTrOperationanaesthetic 
 ```
 
-### Step 3
+### Step 5
 
 In the OphTrOperationanaesthetic directory rename the ExampleModule.php file to reflect the new module name.
 
@@ -57,7 +76,7 @@ $ cd OphTrOperationanaesthetic
 $ mv ExampleModule.php OphTrOperationanaestheticModule.php
 ```
 
-### Step 4
+### Step 6
 
 In the file OphTrOperationanaestheticModule.php we want to change all instances of the word ‘Example’ to ‘OphTrOperationanaesthetic’
 
@@ -65,47 +84,32 @@ In the file OphTrOperationanaestheticModule.php we want to change all instances 
 $ sed -i 's/Example/OphTrOperationanaesthetic/g' OphTrOperationanaestheticModule.php
 ```
 
-Note, if you’re using a mac, the sed command here won’t work, you’ll need to use:  sed -i 's/Example/OphTrOperationanaesthetic/g'
+Note, if you’re using a mac, the sed command here won’t work, you’ll need to use:   sed -i 's/Example/OphTrOperationanaesthetic/g'
 
-### Step 5
+### Step 7
 
-Initialise the directory as a git repository
-
-```
-$ git init
-```
-
-### Step 6
-
-Optional: if you want to store the code for this module on Github, log into your Github account and create a new repository for the module.  After creating the repository on github you will be given a page with some next steps on it.  You should first ensure that you have an ssh key on your server which is authorised in your Github account.  Then issue the following command:
+Optional: if you want to store the code for this module on Github, log into your Github account and create a new repository for the module.  After creating the repository you will be given a page with some next steps issue the last two commands listed in the Github ‘Next steps’ section, which should be similar to:
 
 ```
-$ git add *
-$ git commit -m 'Initial commit'
-```
-
-Then issue the last two commands listed in the Github ‘Next steps’ section, which should be similar to:
-
-```
-$ git remote add origin git@github.com:m4rkw/OphTrOperationanaestheticModule.git
-$ git push -u origin master
+$ git remote add origin git@github.com:githubusername/OphTrOperationanaestheticModule.git
+$ git push -u origin develop
 ```
 
 The module has now been created as a github repo with the module skeleton.  Alternatively if you don’t want to use Github you can simply move the directory to your own git server.
 
-### Step 7
+### Step 8
 
 Next we want to clone the new repo into the modules directory of your OpenEyes instance.  If you pushed the repo up to Github, the commands for this will be along the lines of:
 
 ```
 $ cd /var/www/openeyes/protected/modules
 $ git clone git@github.com:m4rkw/OphTrOperationanaestheticModule.git OphTrOperationanaesthetic
+$ git checkout develop
 ```
 
-If you’re not using Github and have your own git server then you’ll need to clone the repo from there:  $ cd /var/www/openeyes/protected/modules
-$ git clone path_to_your_git_server:/git/OphTrOperationanaestheticModule.git OphTrOperationanaestheticModule
+If you’re not using Github and have your own git server then you’ll need to clone the repo from there.
 
-### Step 8
+### Step 9
 
 Edit the config/local/common.php file and add your new module into the modules list, eg:
 
@@ -118,7 +122,7 @@ Edit the config/local/common.php file and add your new module into the modules l
 
 If you don’t have the modules section in your config/local/common.php, refer to step 6 of the development upgrade steps at the beginning of this document.
 
-### Step 9
+### Step 10
 
 The next step is to create a migration for the module which will add the module’s event_type to the event_type table and define one or more elements for the module.  We start by creating the migration:
 
@@ -130,7 +134,7 @@ $ ./yiic migrate --migrationPath=application.modules.OphTrOperationanaesthetic.m
 
 (Type yes at the prompt to confirm you want to create the migration)
 
-### Step 10
+### Step 11
 
 This will create a new migration file in modules/OphTrOperationanaesthetic/migrations/.  Edit this file with your favourite text editor and define the up() and down() methods with the code snippet below.  A full explanation of what these methods do is below.
 
@@ -260,7 +264,7 @@ All element_type sql tables must include the event_id field with a foreign key c
 
 All sql tables created by any OpenEyes module must include the created_user_id, last_modified_user_id, created_date and last_modified_date fields with the two constraints detailed above for the user id fields.  These are used for auditing purposes and creating any table without these fields will cause OpenEyes to throw an exception if save() is called on the table’s model.
 
-### Step 11
+### Step 12
 
 You should now be able to apply the migration to create the new event type, element type and the table for the details element.
 
@@ -269,7 +273,7 @@ $ cd /var/www/openeyes/protected
 $ ./yiic migrate --migrationPath=application.modules.OphTrOperationanaesthetic.migrations
 ```
 
-### Step 12
+### Step 13
 
 After creating a new migration it’s a good idea to test the down() method after applying it, and then migration back up again.  The following commands will revert the new migration and then re-apply it again.  If your down() method is correct this should work smoothly without errors.
  
@@ -278,7 +282,7 @@ $ ./yiic migrate --migrationPath=application.modules.OphTrOperationanaesthetic.m
 $ ./yiic migrate --migrationPath=application.modules.OphTrOperationanaesthetic.migrations
 ```
 
-### Step 13
+### Step 14
 
 Now we need to create a model for the sql table created for the new element type.
 
@@ -287,15 +291,15 @@ $ cd /var/www/openeyes/protected/modules/OphTrOperationanaesthetic/models
 $ git mv ElementExample.php ElementDetails.php
 ```
 
-### Step 14
+### Step 15
 
 Edit the ElementDetails.php file and change the class name near the top from ElementExample to ElementDetails.
 
-### Step 15
+### Step 16
 
 In the same file find the tableName() method and change the sql table from ‘example_element’ to ‘et_ophtroperationanaesthetic_details’
 
-### Step 16
+### Step 17
 
 In the rules() method, add the fields anaesthetist_id and comments to the ‘safe’ array, create a ‘required’ rule for both anaesthetist_id and comments, and add both fields to the safe search list.  When done your rules method should look like this:
 
@@ -312,7 +316,7 @@ public function rules()
 }
 ```
 
-### Step 17
+### Step 18
 
 Add a new relation to the relations() method array to define how to look up the anaesthetist.
 
@@ -320,7 +324,7 @@ Add a new relation to the relations() method array to define how to look up the 
 'anaesthetist' => array(self::BELONGS_TO, 'User', 'anaesthetist_id'),
 ```
 
-### Step 18
+### Step 19
 
 Add some attribute labels to the attributeLabels() method array to set what the field labels should be on the forms.
 
@@ -334,7 +338,7 @@ public function attributeLabels()
 }
 ```
 
-### Step 19
+### Step 20
 
 Now we need to create some views for the Details element.  We need three views - create, update and view.  Create these as indicated below:
 
@@ -373,7 +377,7 @@ protected/modules/OphTrOperationanaesthetic/views/default/view_ElementDetails.ph
 
 Note that the create and update views are identical - this is often the case however they are kept as separate files because occasionally it’s necessary to have slightly different code in the update view.
 
-### Step 20
+### Step 21
 
 There’s just one thing left to do, you may have noticed in the create and update views that we’re referencing a property of the details element that doesn’t actually exist - $element->anaesthetist_list.  This will be the list of anaesthetist options that will populate the dropdown list.  We need to create this as a getter method in the ElementDetails model:
 
@@ -387,7 +391,7 @@ public function getAnaesthetist_list() {
 }
 ```
 
-### Step 21
+### Step 22
 
 That’s it, our new module should now be working.  If you browse to a patient record and then go to ‘episodes and events’ you should now be able to add a new event of the type “Operation anaesthetic” and be able to select an anaesthetist, put some comments in and have it saved back to the database.  Editing and viewing of the new event should also work.
 
