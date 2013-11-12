@@ -26,7 +26,7 @@ Git conventions
 Our git workflow is based on [gitflow](http://nvie.com/posts/a-successful-git-branching-model/), with the following notes/amendments:
 
 * Releases are tagged from the master branch in the format x.y.z
-* Repositories with no releases and an (almost) empty master branch are not stable
+* New module repositories should be initialised with just a README.md file in the master branch, and all ongoing development should take place in the develop branch until the module is ready for release.
 * Feature branches are in the format feature/name_of_feature
 * Release branches are in the format release/x.y
 * Merges should not be fast forward (use the --no-ff flag)
