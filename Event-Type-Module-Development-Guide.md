@@ -33,7 +33,7 @@ The long name for our new module is “Operation anaesthetic” so the module na
 
 Make sure that you’ve correctly configured your git user.name and user.email values.  If you’ve already done this you can skip this step.
 
-```
+```bash
 $ git config --global user.name 'Fred Devellopar'
 $ git config --global user.email 'fred@openeyes.org.uk' 
 ```
@@ -52,7 +52,7 @@ This module is currently under development and has no stable releases
 
 Initialise the directory as a git repository and create a develop branch
 
-```
+```bash
 $ git init
 $ git add README.md
 $ git commit -m 'Initial commit'
@@ -63,7 +63,7 @@ $ git checkout -b develop
 
 Copy the module skeleton to a new module directory in your home directory.
 
-```
+```bash
 $ cp -R /var/www/openeyes/protected/skeleton/module ~/OphTrOperationanaesthetic 
 ```
 
@@ -71,7 +71,7 @@ $ cp -R /var/www/openeyes/protected/skeleton/module ~/OphTrOperationanaesthetic�
 
 In the OphTrOperationanaesthetic directory rename the ExampleModule.php file to reflect the new module name.
 
-```
+```bash
 $ cd OphTrOperationanaesthetic
 $ mv ExampleModule.php OphTrOperationanaestheticModule.php
 ```
@@ -80,7 +80,7 @@ $ mv ExampleModule.php OphTrOperationanaestheticModule.php
 
 In the file OphTrOperationanaestheticModule.php we want to change all instances of the word ‘Example’ to ‘OphTrOperationanaesthetic’
 
-```
+```bash
 $ sed -i 's/Example/OphTrOperationanaesthetic/g' OphTrOperationanaestheticModule.php
 ```
 
@@ -90,7 +90,7 @@ Note, if you’re using a mac, the sed command here won’t work, you’ll need 
 
 Optional: if you want to store the code for this module on Github, log into your Github account and create a new repository for the module.  After creating the repository you will be given a page with some next steps issue the last two commands listed in the Github ‘Next steps’ section, which should be similar to:
 
-```
+```bash
 $ git remote add origin git@github.com:githubusername/OphTrOperationanaestheticModule.git
 $ git push -u origin develop
 ```
@@ -101,7 +101,7 @@ The module has now been created as a github repo with the module skeleton.  Alte
 
 Next we want to clone the new repo into the modules directory of your OpenEyes instance.  If you pushed the repo up to Github, the commands for this will be along the lines of:
 
-```
+```bash
 $ cd /var/www/openeyes/protected/modules
 $ git clone git@github.com:m4rkw/OphTrOperationanaestheticModule.git OphTrOperationanaesthetic
 $ git checkout develop
@@ -113,7 +113,7 @@ If you’re not using Github and have your own git server then you’ll need to 
 
 Edit the config/local/common.php file and add your new module into the modules list, eg:
 
-```
+```php
         'modules' => array(
                 'OphTrOperationnote',
                 'OphTrOperationanaesthetic',
@@ -126,7 +126,7 @@ If you don’t have the modules section in your config/local/common.php, refer t
 
 The next step is to create a migration for the module which will add the module’s event_type to the event_type table and define one or more elements for the module.  We start by creating the migration:
 
-```
+```bash
 $ cd /var/www/openeyes/protected
 $ mkdir modules/OphTrOperationanaesthetic/migrations
 $ ./yiic migrate --migrationPath=application.modules.OphTrOperationanaesthetic.migrations create initial_migration_for_ophtroperationanaesthetic
@@ -268,7 +268,7 @@ All sql tables created by any OpenEyes module must include the created_user_id, 
 
 You should now be able to apply the migration to create the new event type, element type and the table for the details element.
 
-```
+```bash
 $ cd /var/www/openeyes/protected
 $ ./yiic migrate --migrationPath=application.modules.OphTrOperationanaesthetic.migrations
 ```
@@ -277,7 +277,7 @@ $ ./yiic migrate --migrationPath=application.modules.OphTrOperationanaesthetic.m
 
 After creating a new migration it’s a good idea to test the down() method after applying it, and then migration back up again.  The following commands will revert the new migration and then re-apply it again.  If your down() method is correct this should work smoothly without errors.
  
-```
+```bash
 $ ./yiic migrate --migrationPath=application.modules.OphTrOperationanaesthetic.migrations down 1
 $ ./yiic migrate --migrationPath=application.modules.OphTrOperationanaesthetic.migrations
 ```
@@ -286,7 +286,7 @@ $ ./yiic migrate --migrationPath=application.modules.OphTrOperationanaesthetic.m
 
 Now we need to create a model for the sql table created for the new element type.
 
-```
+```bash
 $ cd /var/www/openeyes/protected/modules/OphTrOperationanaesthetic/models
 $ git mv ElementExample.php ElementDetails.php
 ```
@@ -320,7 +320,7 @@ public function rules()
 
 Add a new relation to the relations() method array to define how to look up the anaesthetist.
 
-```
+```php
 'anaesthetist' => array(self::BELONGS_TO, 'User', 'anaesthetist_id'),
 ```
 
@@ -344,7 +344,7 @@ Now we need to create some views for the Details element.  We need three views -
 
 protected/modules/OphTrOperationanaesthetic/views/default/create_ElementDetails.php
 
-```
+```php
 <div class="<?php echo $element->elementType->class_name?>">
         <h4 class="elementTypeName"><?php echo $element->elementType->name ?></h4>
 
@@ -355,7 +355,7 @@ protected/modules/OphTrOperationanaesthetic/views/default/create_ElementDetails.
 
 protected/modules/OphTrOperationanaesthetic/views/default/update_ElementDetails.php
 
-```
+```php
 <div class="<?php echo $element->elementType->class_name?>">
         <h4 class="elementTypeName"><?php echo $element->elementType->name ?></h4>
 
@@ -366,7 +366,7 @@ protected/modules/OphTrOperationanaesthetic/views/default/update_ElementDetails.
 
 protected/modules/OphTrOperationanaesthetic/views/default/view_ElementDetails.php
 
-```
+```php
 <h4><?php echo $element->elementType->name ?></h4>
 
 <div class="eventHighlight">
@@ -403,7 +403,7 @@ This tutorial only used two different types of HTML input field, but several are
 
 All of these input types are called as object methods of the $form object which is available in every element view.  This is a list of the currently supported input field types.  Some of these are direct abstractions of methods in the Yii framework, others have been extended with additional parameters.
 
-```
+```php
 $form->dropDownList($model, $field, $data, $htmlOptions)
 ```
 
@@ -451,13 +451,13 @@ Renders one or more rows of radio buttons.
 
 Note: by default the $table property will need to contain ‘id’ and ‘name’ fields, but this is customisable.  The radioButtons() method calls:
 
-```
+```php
 $element->getFormOptions($table);
 ```
 
 to get the list of button options.  This method is defined in the BaseEventTypeElement class which all element models inherit from and returns an associated array of key => value pairs.  If desired, this method can be overridden in your element model.
 
-```
+```php
 $form->radioBoolean($element, $field)
 ```
 
@@ -466,7 +466,7 @@ This method is a shortcut that allows you to create a simple set of two radio bu
 * $element: the element model
 * $field: the field of the element model that is the boolean
 
-```
+```php
 $form->datePicker($element, $field, $options, $htmlOptions)
 ```
 
@@ -486,7 +486,7 @@ Renders a html \<textarea\> field.
 * $options: you must pass ‘rows’ and cols’ in the $options array to define the size of the textarea
 * $hidden: whether the input is hidden by default, if true this will add a style=”display: none;” property to the surrounding div
 
-```
+```php
 $form->textField($element, $field, $htmlOptions)
 ```
 
@@ -496,7 +496,7 @@ Renders a html \<input\> field.
 * $field: the element model field
 * $htmlOptions: additional html properties for the \<input\> tag, use of this parameter is detailed in the Yii documentation
 
-```
+```php
 $form->checkBox($element, $field, $options)
 ```
 
@@ -506,7 +506,7 @@ Renders a html \<input type=”checkbox”\> field.
 * $field: the element model field, should be an integer, ideally tinyint(1) with NOT NULL
 * $options: currently unused
 
-```
+```php
 $form->checkBoxArray($element, $field, $options)
 ```
 
@@ -516,7 +516,7 @@ Renders multiple html \<input type=”checkbox”\> fields.
 * $fields: an array of element model fields to render checkboxes for, should be integers, ideally tinyint(1) with NOT NULL
 * $options: an array of options, currently the only option available is ‘column_length’ which defines how many checkboxes to list in a single column before starting a new column
 
-```
+```php
 $form->multiSelectList($element, $field, $relation, $relation_id_field, $options, $default_options, $htmlOptions, $hidden)
 ```
 
@@ -560,7 +560,7 @@ An example of an afterSave() element_type model method that will save the data f
 }
 ```
 
-```
+```php
 $form->dropDownTextSelection($element, $text_field, $options)
 ```
 
