@@ -1,6 +1,3 @@
-Working with the core team
-==========================
-
 General
 -------
 
@@ -12,13 +9,11 @@ Developers can request to join our discussion list for third party developers by
 
 If you need to share repositories with members of the core development team, you can find them listed as organizational members at: https://github.com/openeyes
 
-The latest stable release can be found in the master branch of the repository.
+The latest stable release can be found in the [master branch](https://github.com/openeyes/OpenEyes/tree/master) of the repository.
 
-Setup and installation documentation is available from the documentation section of the website
+Setup and installation documentation is available from the [documentation](http://www.openeyes.org.uk/documentation.html) section of the website.
 
-We are beginning to evolve some documentation for developers on our github wiki including coding guidelines and our Event type module development guide. This will be an ongoing effort/struggle.
-
-Issues in the core should be logged through the github issues system. This may change in the future, but any such change will make sure outstanding issues are migrated across.
+Issues in the core should be logged through the github [issues](https://github.com/openeyes/OpenEyes/issues) system. This may change in the future, but any such change will make sure outstanding issues are migrated across.
 
 Git conventions
 ---------------
@@ -27,7 +22,7 @@ Our git workflow is based on [gitflow](http://nvie.com/posts/a-successful-git-br
 
 * Releases are tagged from the master branch in the format x.y.z
 * New module repositories should be initialised with just a README.md file in the master branch, and all ongoing development should take place in the develop branch until the module is ready for release.
-* Feature branches are in the format feature/name_of_feature
+* Feature branches are in the format feature/name-of-feature
 * Release branches are in the format release/x.y
 * Merges should not be fast forward (use the --no-ff flag)
 * Rebasing is permitted on feature branches, but never on master or develop
