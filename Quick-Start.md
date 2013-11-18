@@ -20,8 +20,8 @@ _edit common.php to enter db credentials, and set the environment to dev if appr
     cd ../../
     mkdir runtime
     chmod a+w runtime
+    mkdir modules
     cd modules
     git clone git@github.com:openeyes/eyedraw.git
     git clone git@github.com:openeyes/Sample.git sample
     cat sample/sql/openeyes.sql | mysql -u openeyes -p openeyes
-
