@@ -31,3 +31,7 @@ Operations are the auth item that is normally referred to within the code.  They
 Migrations which add new operations should attach them to tasks, and are free to assume that the tasks exist.
 
 Modules are free to define their own operations, and should attach them to either core tasks or their own.
+
+** Current auth items
+
+[[authitems.png]]
