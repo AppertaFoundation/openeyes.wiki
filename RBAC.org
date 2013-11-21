@@ -41,7 +41,40 @@ Modules are free to define their own operations, and should attach them to eithe
 
 ** Basic check
 
+The standard way to check for access to an operation in Yii is using =Yii::app()->user->checkAccess('Oprn<name>')=.  This returns a boolean indicating whether the user has access to the specified auth item.
+
+Parameters for business rules (see below) may be passed as an array in the second argument: =Yii::app()->user->checkAccess('Oprn<name>', array($a, $b))=
+
+BaseController provides a shortcut method for use within controllers and views: =$this->checkAccess('Oprn<name>')=.
+
+The shortcut method allows business rule parameters to be passed simply as extra parameters to the call: =$this->checkAccess('Oprn<name>', $a, $b)=.
+
 ** Access control filter
+
+Yii's [[http://www.yiiframework.com/doc/guide/1.1/en/topics.auth#access-control-filter][access control filter]] can check against RBAC authitems by using a rule with the 'roles' option.
+
+#+BEGIN_SRC php
+<?php
+
+    public function filters()
+    {
+        return array(
+            array('allow',
+                'actions' => 'Foo'
+                'roles' => array('OprnFoo')
+            ),
+            array('allow',
+                'actions' => 'Bar'
+                'roles' => array('OprnBar' => array('arg1', 'arg2'))
+            ),
+        );
+    }
+#+END_SRC
+
+The second example shows how to pass parameters through to business rules. 
+Note however that this is not very useful because the filter runs early in the dispatch process so it is likely that objects the business rules work with will not yet have been instantiated.
+Instead you can just use the filter to check for a logged-in user then perform the real access check later.
+BaseEventTypeController implements this by running action-specific init and access check methods within beforeAction, described below.
 
 ** Business rules
 
