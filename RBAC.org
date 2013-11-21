@@ -3,7 +3,7 @@
 * Auth Items
 
 ** Roles
-Roles are user-defined, with the exception of the hardcoded admin role.  The admin tool allows users to create roles and assign sub-roles and tasks to them.  Since they are entirely under user control, they should not appear in code (except admin), and future migrations should not mess with roles and their assignments.
+Roles are user-defined, with the exception of the hardcoded admin role.  The administration interface allows users to create roles and assign sub-roles and tasks to them.  Since they are entirely under user control, they should not appear in code (except admin), and future migrations should not mess with roles and their assignments.
 
 The initial set of roles is as follows:
 
