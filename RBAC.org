@@ -1,16 +1,33 @@
 (work in progress)
 
 * Auth Items
+
 ** Roles
-Roles are user-defined, with the exception of the hardcoded admin role.  The admin tool allows users to create roles and assign sub-roles and tasks to them.  Since they are entirely under user control, future migrations should not mess with roles and their assignments.
+Roles are user-defined, with the exception of the hardcoded admin role.  The admin tool allows users to create roles and assign sub-roles and tasks to them.  Since they are entirely under user control, they should not appear in code (except admin), and future migrations should not mess with roles and their assignments.
 
 The initial set of roles is as follows:
 
 *** admin
-Hard-coded super-user role.  Would possibly be better named root.  This is currently the only way to access the admin interface.  In future it may make sense to define administration operations and tasks and assign them to an Administrator role, since it doesn't necessarily make sense for someone with access to the admin interface to be able to do *anything* (eg prescribe).
+Hard-coded super-user role.  Would possibly be better named root.
+
+This is currently the only way to access the admin interface.  In future it may make sense to define administration operations and tasks and assign them to an Administrator role, since it doesn't necessarily make sense for someone with access to the admin interface to be able to do *anything* (eg prescribe).
 
 *** User, View clinical, Print, Edit, Prescribe
 Correspond to the old access levels 1-5.
 
 *** Edit theatre session
 Corresponds to the old purplerinse operation, allows full editing of theatre sessions.
+
+** Tasks
+Tasks are a bridge between roles and operations.  They do not appear in code, and nor are they user-modifiable.  Their names are prefixed with 'Task'.
+
+Migrations which add new tasks can attempt to attach them to existing roles, but should not expect any given role to exist.  It is anticipated that adding new tasks will normally require the administrator to assign them to roles manually.
+
+Modules should use tasks that exist in the core where possible, but sometimes this doesn't make sense and they will need to define their own.
+
+** Operations
+Operations are the auth item that is normally referred to within the code.  They are not user-modifiable.  Their names are prefixed with 'Oprn'.
+
+Migrations which add new operations should attach them to tasks, and are free to assume that the tasks exist.
+
+Modules are free to define their own operations, and should attach them to either core tasks or their own.
