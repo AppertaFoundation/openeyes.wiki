@@ -78,4 +78,11 @@ BaseEventTypeController implements this by running action-specific init and acce
 
 ** Business rules
 
+[[https://github.com/openeyes/OpenEyes/blob/feature/rbac/protected/components/AuthManager.php][AuthManager]] implements business rules slightly differently from the standard Yii way to avoid evaling strings from the database.
+A business rule is a method that is passed the data from the database and the params passed to checkAccess as arguments.
+The core business rules are defined in [[https://github.com/openeyes/OpenEyes/blob/feature/rbac/protected/components/AuthRules.php][AuthRules.php]].
+They are used by specifying the name of the rule method in the =bizrule= column of the =authitem= table.
+Modules may register additional sets of rules by calling =Yii::app()->authManager->registerRuleset($namespace, $ruleset)=, where $namespace is the name of the module and $ruleset is an object containing the business rule methods.
+The rules can then be included in the database in the format =<namespace>.<methodname>=.
+
 ** Event controllers
