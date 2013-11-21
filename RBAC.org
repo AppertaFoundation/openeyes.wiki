@@ -1,0 +1,16 @@
+(work in progress)
+
+* Auth Items
+** Roles
+Roles are user-defined, with the exception of the hardcoded admin role.  The admin tool allows users to create roles and assign sub-roles and tasks to them.  Since they are entirely under user control, future migrations should not mess with roles and their assignments.
+
+The initial set of roles is as follows:
+
+*** admin
+Hard-coded super-user role.  Would possibly be better named root.  This is currently the only way to access the admin interface.  In future it may make sense to define administration operations and tasks and assign them to an Administrator role, since it doesn't necessarily make sense for someone with access to the admin interface to be able to do *anything* (eg prescribe).
+
+*** User, View clinical, Print, Edit, Prescribe
+Correspond to the old access levels 1-5.
+
+*** Edit theatre session
+Corresponds to the old purplerinse operation, allows full editing of theatre sessions.
