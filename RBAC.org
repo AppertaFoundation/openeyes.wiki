@@ -35,3 +35,14 @@ Modules are free to define their own operations, and should attach them to eithe
 ** Current auth items
 
 [[authitems.png]]
+
+
+* Using RBAC in code
+
+** Basic check
+
+** Access control filter
+
+** Business rules
+
+** Event controllers
