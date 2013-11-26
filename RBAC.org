@@ -86,3 +86,60 @@ Modules may register additional sets of rules by calling =Yii::app()->authManage
 The rules can then be included in the database in the format =<namespace>.<methodname>=.
 
 ** Event controllers
+
+BaseEventTypeController defines a set of 'action types', each of which has its own authorisation method named =check<action_type>Access=.
+These methods are called by =beforeAction= after the relevant =initAction= method has been called, so that objects (such as the current event) are available for use with business rules.
+They may also be used in views, for example to determine whether to display a button.
+For example, the default implementation of =checkEditAccess= calls =$this->checkAccess('OprnEditEvent', $this->firm, $this->event)=, passing the current firm and event to the business rule attached to =OprnEditEvent= (=canEditEvent=).
+
+The standard action types, defined as constants on BaseEventTypeController, are: =ACTION_TYPE_CREATE=, =ACTION_TYPE_VIEW=, =ACTION_TYPE_PRINT=, =ACTION_TYPE_EDIT=, =ACTION_TYPE_DELETE=, and =ACTION_TYPE_FORM= (used for AJAX actions that don't modify data).
+
+Modules can:
+
+*** Add additional actions and assign them to an action type
+
+This is achieved by overriding the static =$action_types= property.  For example, from OphCoTherapyapplication:
+
+#+BEGIN_SRC php
+<?php
+
+    static protected $action_types = array(
+        'previewApplication' => self::ACTION_TYPE_PRINT,
+        'processApplication' => self::ACTION_TYPE_EDIT,
+        'downloadFileCollection' => self::ACTION_TYPE_VIEW,
+        'getDecisionTree' => self::ACTION_TYPE_FORM,
+    );
+#+END_SRC
+
+*** Override access check functions
+
+This allows a module to use more specific operations than the generic event ones.  For example, from OphDrPrescription:
+
+#+BEGIN_SRC php
+<?php
+
+    public function checkCreateAccess()
+    {
+        return $this->checkAccess('OprnCreatePrescription', $this->firm, $this->event_type);
+    }
+
+    public function checkPrintAccess()
+    {
+        return $this->checkAccess('OprnPrintPrescrption');
+    }
+
+    public function checkEditAccess()
+    {
+        return $this->checkAccess('OprnEditPrescription', $this->firm, $this->event);
+    }
+#+END_SRC
+
+*** Add additional action types
+
+This may be necessary if the module requires more fine-grained authorisation than the default action types provide.  To add a new action type:
+
+ * Define a new =ACTION_TYPE_= constant
+ * Implement an access check function for it
+ * Assign one or more actions to it as above
+
+The access check function will be called automatically by =beforeAction=, and may be used in views as normal.
