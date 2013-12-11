@@ -21,7 +21,7 @@ This wiki page lists the technologies and approaches that are used in the front-
 
 View the styleguide here: http://docs.preview.openeyes.org.uk/styleguide/index.html
 
-## Environment setup
+## Development environment setup
 
 1. Ensure ruby (and rubygems) is installed on your system.
 2. Ensure nodejs is installed on your system.
@@ -30,6 +30,10 @@ View the styleguide here: http://docs.preview.openeyes.org.uk/styleguide/index.h
 5. Install grunt-cli: `sudo npm install -g grunt-cli`
 6. Install nodejs modules: (ensure you are in the root of the project) `npm install`
 7. Install bower: `sudo npm install -g bower`
+
+## Adding compiled files to the repository
+
+We add all compiled files and client-side packages to the repository. This might change in the future, but we do this to allow us to deploy the production application without having to compile.
 
 ### Troubleshooting
 
