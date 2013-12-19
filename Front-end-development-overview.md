@@ -1,5 +1,7 @@
 # Overview
 
+**This is a WIP**
+
 This wiki page lists the technologies and approaches that are used in the front-end of the OpenEyes system. "Front-end" being all code executed by the client (browser), and includes markup (HTML), CSS and JavaScript. 
 
 ## Terminology
@@ -30,6 +32,8 @@ View the styleguide here: http://docs.preview.openeyes.org.uk/styleguide/index.h
 5. Install grunt-cli: `sudo npm install -g grunt-cli`
 6. Install nodejs modules: (ensure you are in the root of the project) `npm install`
 7. Install bower: `sudo npm install -g bower`
+
+(If using Vagrant, all of these development will be installed for you.)
 
 ## Adding compiled files to the repository
 
