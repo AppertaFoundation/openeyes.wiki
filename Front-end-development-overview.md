@@ -102,3 +102,13 @@ All module Sass files need to import the base "openeyes" file, to allow the modu
 The import path for the core sass directory is specified in the `compass` grunt config file for each module.  
 
 **Please note:** As module files depend on the core "openeyes" file, it will not be possible to compile module sass if a module does not exist within the core OpenEyes application.
+
+## Generating the front-end documentation
+
+We use [kss-node](https://github.com/hughsk/kss-node) to generate the styleguide, and [jsdoc3](https://github.com/jsdoc3/jsdoc) to generate the Javascript API documentation. JSDoc requires Java, so ensure it's installed on your system before generating the docs.
+
+* Generate all of the front-end documentation: `grunt docs:all`
+* Generate the styleguide: `grunt docs:css`
+* Generate the JavaScript API documentation: `grunt docs:javascript`
+
+The generated documentation will be placed within `/docs/public`.
