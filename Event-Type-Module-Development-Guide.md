@@ -15,8 +15,6 @@ Module development tutorial
 
 This document assumes that you already have a working OpenEyes installation up and running.  If you haven’t installed OpenEyes yet you should refer to the installation guides on the [website documentation page](http://www.openeyes.org.uk/documentation.html).
 
-Booking and operation event types are still contained in the core codebase for legacy reasons.  Over time we will refactor these in line with the _event types as modules_ concept which is in use for Prescription, Correspondence, and Operation Note.
-
 This tutorial walks you through creating a simple OpenEyes event type module.  The event type we’ll be creating is “Operation anaesthetic” and will hold various pieces of information related to how the anaesthesia for an operation was performed.
 
 This process should only be followed on a development instance that doesn’t contain live patient data.
