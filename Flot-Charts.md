@@ -58,6 +58,7 @@ If using multiple Y axes, each must have a unique name.  The name is used to con
 The following config options apply to the X axis only:
 
  * `mode`: set to 'time' for a time series plot
+ * `panRange`: (min, max) pair giving the range over which the chart can be panned and zoomed
 
 The following config options apply to Y axes only:
 
@@ -66,6 +67,7 @@ The following config options apply to Y axes only:
 The following config options apply to either kind of axis:
 
  * `min`, `max`: Minimum and maximum values shown on the chart, derived from the data if not given
+  * Note that for the X axis these values only specify what is shown when initially rendering the graph, use `panRange` above to control the full range
  * `ticks`: An array of (value, label) pairs for the ticks to draw on the axis, generated automatically if not given
 
 Additionally any of the options [supported by Flot](https://github.com/flot/flot/blob/master/API.md#customizing-the-axes) may be used.
