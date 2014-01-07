@@ -48,12 +48,12 @@ Configuring axes
 <?php
 
 $chart->configureXAxis($config);
-$chart->addYAxis($axis_name, $config);
+$chart->configureYAxis($axis_name, $config);
 ```
 
 These methods are idempotent, if it's convenient to call them multiple times you can do so.
 
-If using multiple Y axes, each must have a unique name.  The name is used to connect data series to the axis.
+If using multiple Y axes, each must have a unique name.  The name is used to connect data series to the axis, and is displayed as a label underneath it.
 
 The following config options apply to the X axis only:
 
