@@ -29,23 +29,23 @@ This guide gives step by step instructions on how to use the OpenEyes event type
 In this guide we will use the tool to create a simple event type for OpenEyes which will allow details of a telephone call from a patient to be recorded in the record. This may well be a real world event type since this sort of communication is often lost, a common cause of patient complaints in many hospitals!
 ## Preparation
 1. Enable Gii
-Gii is a module in itself, so an entry in your configuration file needs to be made in order to allow it to run;
-
-‣	edit _~/Sites/openeyesdev/openeyes/protected/config/local/common.php_
-
-Edit the configuration file so that gii is included in the array of modules;
-
-```php
-'modules' => array(
-    'gii'=>array(
-         'class'=>'system.gii.GiiModule',
-        'password'=>'secret'
-    ),
-),
-```
-
-Since Gii can modify files, it is important to give access to it via a password, which should be set in the configuration file.
-
+   Gii is a module in itself, so an entry in your configuration file needs to be made in order to allow it to run;
+   
+   ‣	edit _~/Sites/openeyesdev/openeyes/protected/config/local/common.php_
+   
+   Edit the configuration file so that gii is included in the array of modules;
+   
+   ```php
+   'modules' => array(
+       'gii'=>array(
+            'class'=>'system.gii.GiiModule',
+           'password'=>'secret'
+       ),
+   ),
+   ```
+   
+   Since Gii can modify files, it is important to give access to it via a password, which should be set in the configuration file.
+   
 2. Give Gii write permissions
 Since Gii will be creating files in the modules directory, check that the webserver has write permissions for the modules directory. If it does not, add them with the following commands;
 > ‣	cd ~/Sites/openeyesdev/openeyes/protected 
