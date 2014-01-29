@@ -1,26 +1,26 @@
 ## Table of Contents
-* Introduction
-* Preparation
-* Enable Gii
-* Give Gii write permissions
-* Design
-* Run Gii
-* Define the event
-* From the Specialty drop down choose Ophthalmology
-* Choose Communication event from the Event group drop down
-* Name the event
-* Add an element
-* Add Fields
-* Generate the code
-* Configure
-* Add the module to the module array
-* Add tables to the database
-* Test
-* Removing a module
-* Remove the tables from the database
-* Remove the module reference
-* Delete files
-* References
+* [Introduction](#wiki-introduction)
+* [Preparation](#wiki-preparation)
+* [Enable Gii](#wiki-enable-gii)
+* [Give Gii write permissions](#wiki-give-gii-write-permissions)
+* [Design](#wiki-design)
+* [Run Gii](#wiki-Run-Gii)
+* [Define the event](#wiki-Define-the-event)
+* [From the Specialty drop down choose Ophthalmology](#wiki-From-the-Specialty-drop-down-choose-Ophthalmology)
+* [Choose Communication event from the Event group drop down](#wiki-Choose-Communication-event-from-the-Event-group-drop-down)
+* [Name the event](#wiki-introduction)
+* [Add an element](#wiki-introduction)
+* [Add Fields](#wiki-introduction)
+* [Generate the code](#wiki-introduction)
+* [Configure](#wiki-introduction)
+* [Add the module to the module array](#wiki-introduction)
+* [Add tables to the database](#wiki-introduction)
+* [Test](#wiki-introduction)
+* [Removing a module](#wiki-introduction)
+* [Remove the tables from the database](#wiki-introduction)
+* [Remove the module reference](#wiki-introduction)
+* [Delete files](#wiki-introduction)
+* [References](#wiki-introduction)
 
 ***
 
