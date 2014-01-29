@@ -65,21 +65,28 @@ Our new event will of a single element called ‘Call Details’ which consists 
 ## Run Gii
 Gii can be run using the following URL assuming you are running OpenEyes on localhost. If not adjust the URL accordingly.
 [http://localhost:8888/gii/default/login](http://localhost:8888/gii/default/login) - works if you are using the Vagrant setup, else use your specific domain followed by the gii resource "gii/default/login"
+
 Enter the password (defined in the configuration file) and you will be taken to the following screen;
 
 Click on EventTypeModule Generator which will result in the following screen;
 
 ## Define the event
-1.	### From the Specialty drop down choose Ophthalmology
+
+   1. ### From the Specialty drop down choose Ophthalmology
 All other medical specialties are available since it is possible that OpenEyes will be used outside of ophthalmology, and the Gii tool will take care of possible future namespace conflicts (e.g. the examination event type will be different between specialties.
-2.	### Choose Communication event from the Event group drop down
+
+   2. ###  Choose Communication event from the Event group drop down
 OpenEyes supports the concept of event groups. These are displayed using a different colour for each group so that information on the event groups can be subtly conveyed.
-3.	### Name the event
+
+   3. ###  Name the event
 Name the event type ‘Telephone Call’.
-4.	### Add an element
+
+   4. ### Add an element
 No click the add element button and name it ‘Call Details’
-5.	### Add Fields
+
+   5. ### Add Fields
 Using the ‘Add field’ button, add the three fields in the table in the design section above. The screen should now look like this;
+
 
 ## Generate the code
 Click the ‘Preview button’ and you will be presented with a list of the files that will be generated. Give it a sense check and then press the ‘Generate button’.
