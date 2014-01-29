@@ -1,26 +1,26 @@
 ## Table of Contents
 * [Introduction](#wiki-introduction)
 * [Preparation](#wiki-preparation)
-* [Enable Gii](#wiki-enable-gii)
-* [Give Gii write permissions](#wiki-give-gii-write-permissions)
+  * [Enable Gii](#wiki-enable-gii)
+  * [Give Gii write permissions](#wiki-give-gii-write-permissions)
 * [Design](#wiki-design)
 * [Run Gii](#wiki-Run-Gii)
 * [Define the event](#wiki-Define-the-event)
-* [From the Specialty drop down choose Ophthalmology](#wiki-From-the-Specialty-drop-down-choose-Ophthalmology)
-* [Choose Communication event from the Event group drop down](#wiki-Choose-Communication-event-from-the-Event-group-drop-down)
-* [Name the event](#wiki-introduction)
-* [Add an element](#wiki-introduction)
-* [Add Fields](#wiki-introduction)
-* [Generate the code](#wiki-introduction)
-* [Configure](#wiki-introduction)
-* [Add the module to the module array](#wiki-introduction)
-* [Add tables to the database](#wiki-introduction)
-* [Test](#wiki-introduction)
-* [Removing a module](#wiki-introduction)
-* [Remove the tables from the database](#wiki-introduction)
-* [Remove the module reference](#wiki-introduction)
-* [Delete files](#wiki-introduction)
-* [References](#wiki-introduction)
+  * [From the Specialty drop down choose Ophthalmology](#wiki-From-the-Specialty-drop-down-choose-Ophthalmology)
+  * [Choose Communication event from the Event group drop down](#wiki-Choose-Communication-event-from-the-Event-group-drop-down)
+  * [Name the event](#wiki-Name-the-event])
+  * [Add an element](#wiki-Add-an-element)
+  * [Add Fields](#wiki-Add-Fields)
+* [Generate the code](#wiki-Generate-the-code)
+* [Configure](#wiki-configure)
+  * [Add the module to the module array](#wiki-Add-the-module-to-the-module-array)
+  * [Add tables to the database](#wiki-Add-tables-to-the-database)
+* [Test](#wiki-test)
+* [Removing a module](#wiki-removing-a-module)
+  * [Remove the tables from the database](#wiki-remove-the-tables-from-the-database)
+  * [Remove the module reference](#wiki-remove-the-module-reference)
+  * [Delete files](#wiki-delete-files)
+* [References](#wiki-references)
 
 ***
 
@@ -28,7 +28,7 @@
 This guide gives step by step instructions on how to use the OpenEyes event type generation tool. Events are a core part of OpenEyes, and most new functions will involve the creation of at least one event type.1 Event types are implemented as Yii modules and can be created manually. However the use of the Gii tool2 to create a new module saves a great deal of time and delivers considerably functionality ‘out of the box’. This allows developers to spend more of their time delivering unique code rather than repetitive ‘boilerplate’. Once the code has been auto-generated, the files are then available for customisation as required.
 In this guide we will use the tool to create a simple event type for OpenEyes which will allow details of a telephone call from a patient to be recorded in the record. This may well be a real world event type since this sort of communication is often lost, a common cause of patient complaints in many hospitals!
 ## Preparation
-1. Enable Gii
+1. ### Enable Gii
    Gii is a module in itself, so an entry in your configuration file needs to be made in order to allow it to run;
    
    ‣	edit _~/Sites/openeyesdev/openeyes/protected/config/local/common.php_
@@ -46,7 +46,7 @@ In this guide we will use the tool to create a simple event type for OpenEyes wh
    
    Since Gii can modify files, it is important to give access to it via a password, which should be set in the configuration file.
    
-2. Give Gii write permissions
+2. ### Give Gii write permissions
 Since Gii will be creating files in the modules directory, check that the webserver has write permissions for the modules directory. If it does not, add them with the following commands;
 > ‣	cd ~/Sites/openeyesdev/openeyes/protected 
 > ‣	chmod 775 modules
