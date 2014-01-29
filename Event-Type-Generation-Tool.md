@@ -1,26 +1,26 @@
 ## Table of Contents
-Introduction
-Preparation
-Enable Gii
-Give Gii write permissions
-Design
-Run Gii
-Define the event
-From the Specialty drop down choose Ophthalmology
-Choose Communication event from the Event group drop down
-Name the event
-Add an element
-Add Fields
-Generate the code
-Configure
-Add the module to the module array
-Add tables to the database
-Test
-Removing a module
-Remove the tables from the database
-Remove the module reference
-Delete files
-References
+* Introduction
+* Preparation
+* Enable Gii
+* Give Gii write permissions
+* Design
+* Run Gii
+* Define the event
+* From the Specialty drop down choose Ophthalmology
+* Choose Communication event from the Event group drop down
+* Name the event
+* Add an element
+* Add Fields
+* Generate the code
+* Configure
+* Add the module to the module array
+* Add tables to the database
+* Test
+* Removing a module
+* Remove the tables from the database
+* Remove the module reference
+* Delete files
+* References
 
 ***
 
