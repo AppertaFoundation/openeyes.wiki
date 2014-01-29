@@ -6,7 +6,7 @@
 * [Design](#wiki-design)
 * [Run Gii](#wiki-Run-Gii)
 * [Define the event](#wiki-Define-the-event)
-  * [From the Specialty drop down choose Ophthalmology](#wiki-From-the-Specialty-drop-down-choose-Ophthalmology)
+  * [From the Specialty drop down choose Ophthalmology](#wiki-from-the-specialty-drop-down-choose-ophthalmology)
   * [Choose Communication event from the Event group drop down](#wiki-Choose-Communication-event-from-the-Event-group-drop-down)
   * [Name the event](#wiki-Name-the-event])
   * [Add an element](#wiki-Add-an-element)
