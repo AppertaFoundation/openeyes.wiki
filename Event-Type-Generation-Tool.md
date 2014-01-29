@@ -48,10 +48,11 @@ Edit the configuration file so that gii is included in the array of modules;
 > ),
 
 Since Gii can modify files, it is important to give access to it via a password, which should be set in the configuration file.
-1. Give Gii write permissions
+
+2. Give Gii write permissions
 Since Gii will be creating files in the modules directory, check that the webserver has write permissions for the modules directory. If it does not, add them with the following commands;
-‣	cd ~/Sites/openeyesdev/openeyes/protected 
-‣	chmod 775 modules
+> ‣	cd ~/Sites/openeyesdev/openeyes/protected 
+> ‣	chmod 775 modules
 
 ## Design
 Our new event will of a single element called ‘Call Details’ which consists of the following three fields;
