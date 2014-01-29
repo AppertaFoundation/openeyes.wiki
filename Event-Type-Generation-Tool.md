@@ -31,16 +31,16 @@ In this guide we will use the tool to create a simple event type for OpenEyes wh
 1. Enable Gii
 Gii is a module in itself, so an entry in your configuration file needs to be made in order to allow it to run;
 
-> ‣	edit ~/Sites/openeyesdev/openeyes/protected/config/local/common.php
-> Edit the configuration file so that gii is included in the array of modules;
+‣	edit _~/Sites/openeyesdev/openeyes/protected/config/local/common.php_
 
+Edit the configuration file so that gii is included in the array of modules;
 
-	`'modules' => array( 		
-    'gii'=>array(             		
-        'class'=>'system.gii.GiiModule',
-        'password'=>'secret'
-    ),
-),`
+> 'modules' => array(
+>     'gii'=>array(
+>         'class'=>'system.gii.GiiModule',
+>         'password'=>'secret'
+>     ),
+> ),
 
 Since Gii can modify files, it is important to give access to it via a password, which should be set in the configuration file.
 1. Give Gii write permissions
