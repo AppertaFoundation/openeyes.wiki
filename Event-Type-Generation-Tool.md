@@ -35,17 +35,14 @@ Gii is a module in itself, so an entry in your configuration file needs to be ma
 
 Edit the configuration file so that gii is included in the array of modules;
 
-> 'modules' => array(
-
->     'gii'=>array(
-
->         'class'=>'system.gii.GiiModule',
-
->         'password'=>'secret'
-
->     ),
-
-> ),
+```php
+'modules' => array(
+    'gii'=>array(
+         'class'=>'system.gii.GiiModule',
+        'password'=>'secret'
+    ),
+),
+```
 
 Since Gii can modify files, it is important to give access to it via a password, which should be set in the configuration file.
 
