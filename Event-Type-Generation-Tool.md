@@ -53,10 +53,13 @@ Since Gii will be creating files in the modules directory, check that the webser
 
 ## Design
 Our new event will of a single element called ‘Call Details’ which consists of the following three fields;
-Name	Type	Description
-Conversation	Text	A text box allowing entry of notes from the conversation
-Priority	Drop down	A drop down indicating the urgency of the call
-Action	Boolean	A check box indicating that any action from the call has or has not been taken
+
+| Name        | Type           | Description  |
+| ------------- |:-------------:| -----:|
+| Conversation      | Text | A text box allowing entry of notes from the conversation |
+| Priority      | Drop down | A drop down indicating the urgency of the call |
+| Action      | Boolean | A check box indicating that any action from the call has or has not been taken |
+
 Run Gii
 Gii can be run using the following URL assuming you are running OpenEyes on localhost. If not adjust the URL accordingly.
 http://openeyes.localdomain/gii/default/login
