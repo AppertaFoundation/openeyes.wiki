@@ -108,8 +108,8 @@ Edit the configuration file to ensure the new module is in the module array;
 
    2. ### Add tables to the database
 Use the migration script to add tables to the database;
-‣	cd ~/Sites/openeyesdev/openeyes/protected
-‣	./yiic migrate --migrationPath=application.modules.OphCoTelephoneCall.migrations
+> ‣	cd ~/Sites/openeyesdev/openeyes/protected
+> ‣	./yiic migrate --migrationPath=application.modules.OphCoTelephoneCall.migrations
 
 ## Test
 Login to OpenEyes, find a patient and go into event view. Clicking ‘Add event’ will show that your new event type is now installed and ready to add;
@@ -120,16 +120,16 @@ In order to remove a module you need to reverse some of the steps described abov
 
 1. ### Remove the tables from the database
    This is done by running the migration again with the addition of the ‘down’ keyword;
-   ‣	./yiic migrate down --migrationPath=application.modules.OphCoTelephoneCall.migrations
+   > ‣	./yiic migrate down --migrationPath=application.modules.OphCoTelephoneCall.migrations
    
 2. ### Remove the module reference
    Edit the configuration file to remove the reference to the module which was added previously
    
 3. ### Delete files
    Delete the module and all its files;
-   ‣	cd ~/Sites/openeyesdev/openeyes/protected/modules
-   ‣	rm -r OphCoTelephoneCall
+   > ‣	cd ~/Sites/openeyesdev/openeyes/protected/modules
+   > ‣	rm -r OphCoTelephoneCall
  
 ## References
-1.	OpenEyes Clinical Events - link
-2.	Automatic Code Generation using Gii - link
+1.	[OpenEyes Clinical Events Types Modules Development ](https://github.com/openeyes/OpenEyes/wiki/Event-Type-Module-Development-Guide)
+2.	[Automatic Code Generation using Gii](http://www.yiiframework.com/doc/guide/1.1/en/topics.gii)
