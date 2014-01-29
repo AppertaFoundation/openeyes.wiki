@@ -98,15 +98,18 @@ Click on TelephoneCall to add the event to the patient and allow fields to be ad
 
 ## Removing a module
 In order to remove a module you need to reverse some of the steps described above;
+
 1. ### Remove the tables from the database
-This is done by running the migration again with the addition of the ‘down’ keyword;
-‣	./yiic migrate down --migrationPath=application.modules.OphCoTelephoneCall.migrations
+   This is done by running the migration again with the addition of the ‘down’ keyword;
+   ‣	./yiic migrate down --migrationPath=application.modules.OphCoTelephoneCall.migrations
+   
 2. ### Remove the module reference
-Edit the configuration file to remove the reference to the module which was added previously
+   Edit the configuration file to remove the reference to the module which was added previously
+   
 3. ### Delete files
-Delete the module and all its files;
-‣	cd ~/Sites/openeyesdev/openeyes/protected/modules
-‣	rm -r OphCoTelephoneCall
+   Delete the module and all its files;
+   ‣	cd ~/Sites/openeyesdev/openeyes/protected/modules
+   ‣	rm -r OphCoTelephoneCall
  
 ## References
 1.	OpenEyes Clinical Events - link
