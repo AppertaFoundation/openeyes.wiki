@@ -26,12 +26,13 @@
 
 ## Introduction
 This guide gives step by step instructions on how to use the OpenEyes event type generation tool. Events are a core part of OpenEyes, and most new functions will involve the creation of at least one event type.1 Event types are implemented as Yii modules and can be created manually. However the use of the Gii tool2 to create a new module saves a great deal of time and delivers considerably functionality ‘out of the box’. This allows developers to spend more of their time delivering unique code rather than repetitive ‘boilerplate’. Once the code has been auto-generated, the files are then available for customisation as required.
+
 In this guide we will use the tool to create a simple event type for OpenEyes which will allow details of a telephone call from a patient to be recorded in the record. This may well be a real world event type since this sort of communication is often lost, a common cause of patient complaints in many hospitals!
 ## Preparation
 1. ### Enable Gii
    Gii is a module in itself, so an entry in your configuration file needs to be made in order to allow it to run;
    
-   ‣	edit _~/Sites/openeyesdev/openeyes/protected/config/local/common.php_
+   > ‣	edit _~/Sites/openeyesdev/openeyes/protected/config/local/common.php_
    
    Edit the configuration file so that gii is included in the array of modules;
    
