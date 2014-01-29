@@ -7,14 +7,14 @@
 * [Run Gii](#wiki-Run-Gii)
 * [Define the event](#wiki-Define-the-event)
   * [From the Specialty drop down choose Ophthalmology](#wiki-from-the-specialty-drop-down-choose-ophthalmology)
-  * [Choose Communication event from the Event group drop down](#wiki-Choose-Communication-event-from-the-Event-group-drop-down)
-  * [Name the event](#wiki-Name-the-event])
-  * [Add an element](#wiki-Add-an-element)
-  * [Add Fields](#wiki-Add-Fields)
-* [Generate the code](#wiki-Generate-the-code)
+  * [Choose Communication event from the Event group drop down](#wiki-choose-communication-event-from-the-event-group-drop-down)
+  * [Name the event](#wiki-name-the-event])
+  * [Add an element](#wiki-add-an-element)
+  * [Add Fields](#wiki-add-Fields)
+* [Generate the code](#wiki-generate-the-code)
 * [Configure](#wiki-configure)
-  * [Add the module to the module array](#wiki-Add-the-module-to-the-module-array)
-  * [Add tables to the database](#wiki-Add-tables-to-the-database)
+  * [Add the module to the module array](#wiki-add-the-module-to-the-module-array)
+  * [Add tables to the database](#wiki-add-tables-to-the-database)
 * [Test](#wiki-test)
 * [Removing a module](#wiki-removing-a-module)
   * [Remove the tables from the database](#wiki-remove-the-tables-from-the-database)
@@ -93,10 +93,12 @@ Click the ‘Preview button’ and you will be presented with a list of the file
 
 ## Configure
 You now need to configure the system to make use of the new module. Instructions are displayed in the browser after the last step
-1.	### Add the module to the module array
+
+   1. ### Add the module to the module array
 Edit the configuration file to ensure the new module is in the module array;
 	'modules' => array( 		'OphCoTelephoneCall', 		'gii'=>array(             		'class'=>'system.gii.GiiModule',             		'password'=>'secret'         	), 	),
-2.	### Add tables to the database
+
+   2. ### Add tables to the database
 Use the migration script to add tables to the database;
 ‣	cd ~/Sites/openeyesdev/openeyes/protected
 ‣	./yiic migrate --migrationPath=application.modules.OphCoTelephoneCall.migrations
