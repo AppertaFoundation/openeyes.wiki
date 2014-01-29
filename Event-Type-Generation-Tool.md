@@ -64,18 +64,19 @@ Our new event will of a single element called ‘Call Details’ which consists 
 Gii can be run using the following URL assuming you are running OpenEyes on localhost. If not adjust the URL accordingly.
 http://openeyes.localdomain/gii/default/login
 Enter the password (defined in the configuration file) and you will be taken to the following screen;
+
 Click on EventTypeModule Generator which will result in the following screen;
 
 ## Define the event
-1.	From the Specialty drop down choose Ophthalmology
+1.	### From the Specialty drop down choose Ophthalmology
 All other medical specialties are available since it is possible that OpenEyes will be used outside of ophthalmology, and the Gii tool will take care of possible future namespace conflicts (e.g. the examination event type will be different between specialties.
-2.	Choose Communication event from the Event group drop down
+2.	### Choose Communication event from the Event group drop down
 OpenEyes supports the concept of event groups. These are displayed using a different colour for each group so that information on the event groups can be subtly conveyed.
-3.	Name the event
+3.	### Name the event
 Name the event type ‘Telephone Call’.
-4.	Add an element
+4.	### Add an element
 No click the add element button and name it ‘Call Details’
-5.	Add Fields
+5.	### Add Fields
 Using the ‘Add field’ button, add the three fields in the table in the design section above. The screen should now look like this;
 
 ## Generate the code
@@ -83,10 +84,10 @@ Click the ‘Preview button’ and you will be presented with a list of the file
 
 ## Configure
 You now need to configure the system to make use of the new module. Instructions are displayed in the browser after the last step
-1.	Add the module to the module array
+1.	### Add the module to the module array
 Edit the configuration file to ensure the new module is in the module array;
 	'modules' => array( 		'OphCoTelephoneCall', 		'gii'=>array(             		'class'=>'system.gii.GiiModule',             		'password'=>'secret'         	), 	),
-2.	Add tables to the database
+2.	### Add tables to the database
 Use the migration script to add tables to the database;
 ‣	cd ~/Sites/openeyesdev/openeyes/protected
 ‣	./yiic migrate --migrationPath=application.modules.OphCoTelephoneCall.migrations
@@ -97,12 +98,12 @@ Click on TelephoneCall to add the event to the patient and allow fields to be ad
 
 ## Removing a module
 In order to remove a module you need to reverse some of the steps described above;
-1.	Remove the tables from the database
+1.	### Remove the tables from the database
 This is done by running the migration again with the addition of the ‘down’ keyword;
 ‣	./yiic migrate down --migrationPath=application.modules.OphCoTelephoneCall.migrations
 2.	Remove the module reference
 Edit the configuration file to remove the reference to the module which was added previously
-3.	Delete files
+3.	### Delete files
 Delete the module and all its files;
 ‣	cd ~/Sites/openeyesdev/openeyes/protected/modules
 ‣	rm -r OphCoTelephoneCall
