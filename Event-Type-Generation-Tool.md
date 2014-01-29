@@ -48,9 +48,10 @@ In this guide we will use the tool to create a simple event type for OpenEyes wh
    Since Gii can modify files, it is important to give access to it via a password, which should be set in the configuration file.
    
 2. ### Give Gii write permissions
-Since Gii will be creating files in the modules directory, check that the webserver has write permissions for the modules directory. If it does not, add them with the following commands;
-> ‣	cd ~/Sites/openeyesdev/openeyes/protected 
-> ‣	chmod 775 modules
+   Since Gii will be creating files in the modules directory, check that the webserver has write permissions for the modules directory. If it does not, add them with the following commands;
+   > ‣	cd ~/Sites/openeyesdev/openeyes/protected 
+
+   > ‣	chmod 775 modules
 
 ## Design
 Our new event will of a single element called ‘Call Details’ which consists of the following three fields;
@@ -63,7 +64,7 @@ Our new event will of a single element called ‘Call Details’ which consists 
 
 ## Run Gii
 Gii can be run using the following URL assuming you are running OpenEyes on localhost. If not adjust the URL accordingly.
-http://openeyes.localdomain/gii/default/login
+[http://localhost:8888/gii/default/login](http://localhost:8888/gii/default/login) - works if you are using the Vagrant setup, else use your specific domain followed by the gii resource "gii/default/login"
 Enter the password (defined in the configuration file) and you will be taken to the following screen;
 
 Click on EventTypeModule Generator which will result in the following screen;
