@@ -96,7 +96,15 @@ You now need to configure the system to make use of the new module. Instructions
 
    1. ### Add the module to the module array
 Edit the configuration file to ensure the new module is in the module array;
-	'modules' => array( 		'OphCoTelephoneCall', 		'gii'=>array(             		'class'=>'system.gii.GiiModule',             		'password'=>'secret'         	), 	),
+   ```php
+   'modules' => array( 		
+      'OphCoTelephoneCall', 
+      'gii'=>array(
+         'class'=>'system.gii.GiiModule',
+         'password'=>'secret'
+      ),
+   ),
+   ```
 
    2. ### Add tables to the database
 Use the migration script to add tables to the database;
