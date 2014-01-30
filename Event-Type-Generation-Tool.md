@@ -66,11 +66,13 @@ Our new event will of a single element called ‘Call Details’ which consists 
 Gii can be run using the following URL assuming you are running OpenEyes on localhost using the Vagrant setup. If not adjust the URL accordingly.
 [http://localhost:8888/gii/default/login](http://localhost:8888/gii/default/login) - if you are not using the Vagrant setup use your specific domain followed by the gii resource "/gii/default/login"
 
-
+![OpenEyes Gii tool homepage](https://raw.github.com/wiki/openeyes/OpenEyes/OpenEyesGiiHomepage.jpg)
 
 Enter the password (defined in the configuration file) and you will be taken to the following screen;
 
 Click on EventTypeModule Generator which will result in the following screen;
+
+![OpenEyes Demo Telecall module generation in Gii](https://raw.github.com/wiki/openeyes/OpenEyes/OpenEyesEventModuleTypeCreate.png)
 
 ## Define the event
 
