@@ -63,8 +63,10 @@ Our new event will of a single element called ‘Call Details’ which consists 
 | Action      | Boolean | A check box indicating that any action from the call has or has not been taken |
 
 ## Run Gii
-Gii can be run using the following URL assuming you are running OpenEyes on localhost. If not adjust the URL accordingly.
-[http://localhost:8888/gii/default/login](http://localhost:8888/gii/default/login) - works if you are using the Vagrant setup, else use your specific domain followed by the gii resource "gii/default/login"
+Gii can be run using the following URL assuming you are running OpenEyes on localhost using the Vagrant setup. If not adjust the URL accordingly.
+[http://localhost:8888/gii/default/login](http://localhost:8888/gii/default/login) - if you are not using the Vagrant setup use your specific domain followed by the gii resource "/gii/default/login"
+
+
 
 Enter the password (defined in the configuration file) and you will be taken to the following screen;
 
