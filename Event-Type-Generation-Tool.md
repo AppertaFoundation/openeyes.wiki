@@ -91,6 +91,7 @@ No click the add element button and name it ‘Call Details’
    5. ### Add Fields
 Using the ‘Add field’ button, add the three fields in the table in the design section above. The screen should now look like this;
 
+![OpenEyes Telecall module fields detail image](https://raw.github.com/wiki/openeyes/OpenEyes/OpenEyesEventModuleTypeCreateFields.png)
 
 ## Generate the code
 Click the ‘Preview button’ and you will be presented with a list of the files that will be generated. Give it a sense check and then press the ‘Generate button’.
