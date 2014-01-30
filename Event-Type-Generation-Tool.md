@@ -113,11 +113,13 @@ Edit the configuration file to ensure the new module is in the module array;
 
    2. ### Add tables to the database
 Use the migration script to add tables to the database;
-> ‣	cd ~/Sites/openeyesdev/openeyes/protected
+> ‣	cd /var/www/protected
 > ‣	./yiic migrate --migrationPath=application.modules.OphCoTelephoneCall.migrations
 
 ## Test
-Login to OpenEyes, find a patient and go into event view. Clicking ‘Add event’ will show that your new event type is now installed and ready to add;
+Login to OpenEyes, find a patient and go into event view. 
+
+Clicking ‘Add event’ will show that your new event type is now installed and ready to add;
 Click on TelephoneCall to add the event to the patient and allow fields to be added;
 
 ## Removing a module
