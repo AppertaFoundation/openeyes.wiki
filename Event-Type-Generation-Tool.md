@@ -103,7 +103,7 @@ You now need to configure the system to make use of the new module. Instructions
 Edit the configuration file to ensure the new module is in the module array;
    ```php
    'modules' => array( 		
-      'OphCoTelephoneCall', 
+      'OphCoTelephonecall', 
       'gii'=>array(
          'class'=>'system.gii.GiiModule',
          'password'=>'secret'
@@ -115,7 +115,7 @@ Edit the configuration file to ensure the new module is in the module array;
 Use the migration script to add tables to the database;
    > ‣	cd /var/www/protected
    
-   > ‣	./yiic migrate --migrationPath=application.modules.OphCoTelephoneCall.migrations
+   > ‣	./yiic migrate --migrationPath=application.modules.OphCoTelephonecall.migrations
 
 ## Test
 Login to OpenEyes, find a patient and go into event view. 
@@ -136,7 +136,7 @@ In order to remove a module you need to reverse some of the steps described abov
 3. ### Delete files
    Delete the module and all its files;
    > ‣	cd ~/Sites/openeyesdev/openeyes/protected/modules
-   > ‣	rm -r OphCoTelephoneCall
+   > ‣	rm -r OphCoTelephonecall
  
 ## References
 1.	[OpenEyes Clinical Events Types Modules Development ](https://github.com/openeyes/OpenEyes/wiki/Event-Type-Module-Development-Guide)
