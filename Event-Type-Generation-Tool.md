@@ -113,9 +113,8 @@ Edit the configuration file to ensure the new module is in the module array;
 
    2. ### Add tables to the database
 Use the migration script to add tables to the database;
-> ‣	cd /var/www/protected
-
-> ‣	./yiic migrate --migrationPath=application.modules.OphCoTelephoneCall.migrations
+   > ‣	cd /var/www/protected
+   > ‣	./yiic migrate --migrationPath=application.modules.OphCoTelephoneCall.migrations
 
 ## Test
 Login to OpenEyes, find a patient and go into event view. 
