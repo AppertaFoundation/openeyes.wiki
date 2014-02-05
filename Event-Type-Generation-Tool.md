@@ -145,7 +145,8 @@ In order to remove a module you need to reverse some of the steps described abov
    
 3. ### Delete files
    Delete the module and all its files;
-   > ‣	cd ~/Sites/openeyesdev/openeyes/protected/modules
+   > ‣	cd /var/www/protected/modules
+
    > ‣	rm -r OphCoTelephonecall
  
 ## References
