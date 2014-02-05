@@ -118,10 +118,20 @@ Use the migration script to add tables to the database;
    > ‣	./yiic migrate --migrationPath=application.modules.OphCoTelephonecall.migrations
 
 ## Test
-Login to OpenEyes, find a patient and go into event view. 
+Login to OpenEyes, find a patient and click the add Episode link. 
 
+![OpenEyes TelephoneCall Add Episode](https://raw.github.com/wiki/openeyes/OpenEyes/OpenEyes_EventTypeGiiTool_CreateEpisode.jpg)
 Clicking ‘Add event’ will show that your new event type is now installed and ready to add;
-Click on TelephoneCall to add the event to the patient and allow fields to be added;
+
+![OpenEyes TelephoneCall Add Event](https://raw.github.com/wiki/openeyes/OpenEyes/OpenEyes_EventTypeGiiTool_CreateEvent.jpg)
+
+Click on TelephoneCall to add the event to the patient, with relevant fields
+
+![OpenEyes TelephoneCall Add Call](https://raw.github.com/wiki/openeyes/OpenEyes/OpenEyes_EventTypeGiiTool_CreateTelephoneCall.jpg)
+
+and verify it has been added;
+
+![OpenEyes TelephoneCall Add Call](https://raw.github.com/wiki/openeyes/OpenEyes/OpenEyes_EventTypeGiiTool_CreatedTelephoneCall.jpg)
 
 ## Removing a module
 In order to remove a module you need to reverse some of the steps described above;
