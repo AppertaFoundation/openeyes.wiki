@@ -25,7 +25,7 @@
 ***
 
 ## Introduction
-This guide gives step by step instructions on how to use the OpenEyes event type generation tool. Events are a core part of OpenEyes, and most new functions will involve the creation of at least one event type.1 Event types are implemented as Yii modules and can be created manually. However the use of the Gii tool2 to create a new module saves a great deal of time and delivers considerably functionality ‘out of the box’. This allows developers to spend more of their time delivering unique code rather than repetitive ‘boilerplate’. Once the code has been auto-generated, the files are then available for customisation as required.
+This guide gives step by step instructions on how to use the OpenEyes event type generation tool. Events are a core part of OpenEyes, and most new functions will involve the creation of at least one event type.1 Event types are implemented as Yii modules and can be created manually. However the use of the Gii tool[2](#references) to create a new module saves a great deal of time and delivers considerably functionality ‘out of the box’. This allows developers to spend more of their time delivering unique code rather than repetitive ‘boilerplate’. Once the code has been auto-generated, the files are then available for customisation as required.
 
 In this guide we will use the tool to create a simple event type for OpenEyes which will allow details of a telephone call from a patient to be recorded in the record. This may well be a real world event type since this sort of communication is often lost, a common cause of patient complaints in many hospitals!
 ## Preparation
@@ -139,5 +139,5 @@ In order to remove a module you need to reverse some of the steps described abov
    > ‣	rm -r OphCoTelephonecall
  
 ## References
-1.	[OpenEyes Clinical Events Types Modules Development ](https://github.com/openeyes/OpenEyes/wiki/Event-Type-Module-Development-Guide)
+1.	[OpenEyes Clinical Events Types Modules Development](https://github.com/openeyes/OpenEyes/wiki/Event-Type-Module-Development-Guide)
 2.	[Automatic Code Generation using Gii](http://www.yiiframework.com/doc/guide/1.1/en/topics.gii)
