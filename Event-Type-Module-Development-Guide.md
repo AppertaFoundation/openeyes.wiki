@@ -59,82 +59,25 @@ $ git checkout -b develop
 
 ### Step 4
 
-Copy the module skeleton to a new module directory in your home directory.
-
-```bash
-$ cp -R /var/www/openeyes/protected/skeleton/module ~/OphTrOperationanaesthetic 
-```
+Use the [Event Type Generation Tool](https://github.com/openeyes/OpenEyes/wiki/Event-Type-Generation-Tool) to generate your module
 
 ### Step 5
-
-In the OphTrOperationanaesthetic directory rename the ExampleModule.php file to reflect the new module name.
-
-```bash
-$ cd OphTrOperationanaesthetic
-$ mv ExampleModule.php OphTrOperationanaestheticModule.php
-```
-
-### Step 6
-
-In the file OphTrOperationanaestheticModule.php we want to change all instances of the word ‘Example’ to ‘OphTrOperationanaesthetic’
-
-```bash
-$ sed -i 's/Example/OphTrOperationanaesthetic/g' OphTrOperationanaestheticModule.php
-```
-
-Note, if you’re using a mac, the sed command here won’t work, you’ll need to use:   sed -i 's/Example/OphTrOperationanaesthetic/g'
-
-### Step 7
 
 Optional: if you want to store the code for this module on Github, log into your Github account and create a new repository for the module.  After creating the repository you will be given a page with some next steps issue the last two commands listed in the Github ‘Next steps’ section, which should be similar to:
 
 ```bash
-$ git remote add origin git@github.com:githubusername/OphTrOperationanaestheticModule.git
+$ git remote add origin git@github.com:githubusername/OphTrModulename.git
 $ git push -u origin develop
 ```
 
-The module has now been created as a github repo with the module skeleton.  Alternatively if you don’t want to use Github you can simply move the directory to your own git server.
+The module has now been created as a github repo.  Alternatively if you don’t want to use Github you can simply move the directory to your own git server.
 
-### Step 8
-
-Next we want to clone the new repo into the modules directory of your OpenEyes instance.  If you pushed the repo up to Github, the commands for this will be along the lines of:
-
-```bash
-$ cd /var/www/openeyes/protected/modules
-$ git clone git@github.com:m4rkw/OphTrOperationanaestheticModule.git OphTrOperationanaesthetic
-$ git checkout develop
-```
 
 If you’re not using Github and have your own git server then you’ll need to clone the repo from there.
 
-### Step 9
+### Step 6
 
-Edit the config/local/common.php file and add your new module into the modules list, eg:
-
-```php
-        'modules' => array(
-                'OphTrOperationnote',
-                'OphTrOperationanaesthetic',
-        ),
-```
-
-If you don’t have the modules section in your config/local/common.php, refer to step 6 of the development upgrade steps at the beginning of this document.
-
-### Step 10
-
-The next step is to create a migration for the module which will add the module’s event_type to the event_type table and define one or more elements for the module.  We start by creating the migration:
-
-```bash
-$ cd /var/www/openeyes/protected
-$ mkdir modules/OphTrOperationanaesthetic/migrations
-$ ./yiic migrate --migrationPath=application.modules.OphTrOperationanaesthetic.migrations create initial_migration_for_ophtroperationanaesthetic
-```
-
-(Type yes at the prompt to confirm you want to create the migration)
-
-### Step 11
-
-This will create a new migration file in modules/OphTrOperationanaesthetic/migrations/.  Edit this file with your favourite text editor and define the up() and down() methods with the code snippet below.  A full explanation of what these methods do is below.
+As described in the guide the module contains a migration file in modules/OphTrModulename/migrations/. Yii Migrations contain up() and down() methods with the code snippet below.  Below is a generic explanation of what these methods do.
 
 ```php
 public function up() {
