@@ -25,7 +25,7 @@ This is evident in the name of the Operation note module - OphTrOperationnote.  
 
 The next two letters refer to the _event group_.  To make the interface more intuitive each event type has a group associated with it.  A list of these groups can be found in the event_group table.  In this case 'Tr' is used as the short code for the group 'Treatment'.  Finally we have the name we want to give the module itself: 'operation note' becomes 'Operationnote'.  
 
-The long name for our new module is “Operation anaesthetic” so the module name will be OphTrOperationanaesthetic.  Note the camel-casing, the long name is only camel-cased at the beginning and not for the second word ‘anaesthetic’.  This is to make it programmatically easy to break the module name apart into it’s three separate components, so it’s important that all external developers keep to this convention.
+The long name for our new module is “Telephone Call” so the module name will be OphCoTelephonecall.  Note the camel-casing, the long name is only camel-cased at the beginning and not for the second word ‘call’.  This is to make it programmatically easy to break the module name apart into it’s three separate components, so it’s important that all external developers keep to this convention.
 
 ### Step 1
 
