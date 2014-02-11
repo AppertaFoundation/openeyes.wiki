@@ -13,7 +13,7 @@ Given the importance of this concept of _event types as modules_ - and this bein
 Module development tutorial
 ---------------------------
 
-This document assumes that you already have a working OpenEyes installation up and running.  If you haven’t installed OpenEyes yet you should refer to the installation guides on the [website documentation page](http://www.openeyes.org.uk/documentation/).
+This document assumes that you already have a working OpenEyes installation up and running.  If you haven’t installed OpenEyes yet you should refer to the [installation guide](https://github.com/openeyes/OpenEyes/wiki/OpenEyes-Installation).
 
 This tutorial walks you through creating a simple OpenEyes event type module.  The event type we’ll be creating is “Operation anaesthetic” and will hold various pieces of information related to how the anaesthesia for an operation was performed.
 
