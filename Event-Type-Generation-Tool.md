@@ -138,7 +138,7 @@ In order to remove a module you need to reverse some of the steps described abov
 
 1. ### Remove the tables from the database
    This is done by running the migration again with the addition of the ‘down’ keyword;
-   > ‣	./yiic migrate down --migrationPath=application.modules.OphCoTelephoneCall.migrations
+   > ‣	./yiic migrate down --migrationPath=application.modules.OphCoTelephonecall.migrations
    
 2. ### Remove the module reference
    Edit the configuration file to remove the reference to the module which was added previously
