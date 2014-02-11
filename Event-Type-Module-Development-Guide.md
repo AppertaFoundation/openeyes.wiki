@@ -59,7 +59,7 @@ $ git checkout -b develop
 
 ### Step 4
 
-Use the [Event Type Generation Tool](https://github.com/openeyes/OpenEyes/wiki/Event-Type-Generation-Tool) to generate your module
+Use the [Event Type Generation Tool](https://github.com/openeyes/OpenEyes/wiki/Event-Type-Generation-Tool) to generate your module. This tool provides all you need to start a new module. The rest of the guide just describes some of the internals of modules as how to post it to git.
 
 ### Step 5
 
@@ -77,25 +77,25 @@ If you’re not using Github and have your own git server then you’ll need to 
 
 ### Step 6
 
-As described in the guide the module contains a migration file in modules/OphTrModulename/migrations/. Yii Migrations contain up() and down() methods with the code snippet below.  Below is a generic explanation of what these methods do.
+As described in the guide the module contains a migration file in modules/OphTrModulename/migrations/. Yii Migrations contain up() and down() methods with the code snippet below.  Below is a generic explanation of what these methods do. 
 
 ```php
 public function up() {
 
-// Get the event group for ‘Treatment events’
+// Get the event group for ‘Communication events’
 
         $group = $this->dbConnection->createCommand()
             ->select('id')
             ->from('event_group')
-            ->where('name=:name',array(':name'=>'Treatment events'))
+            ->where('name=:name',array(':name'=>'Communication events'))
             ->queryRow();
 
-// Create the new Operation anaesthetic event_type
+// Create the new Telephone Call event_type
 
         $this->insert('event_type', array(
-            'name' => 'Operation anaesthetic',
+            'name' => 'Telephone Call',
             'event_group_id' => $group['id'],
-            'class_name' => 'OphTrOperationanaesthetic'
+            'class_name' => 'OphCoTelephonecall'
         ));
 
 // Get the newly created event type
@@ -103,47 +103,29 @@ public function up() {
         $event_type = $this->dbConnection->createCommand()
             ->select('id')
             ->from('event_type')
-            ->where('name=:name', array(':name'=>'Operation anaesthetic'))
+            ->where('name=:name', array(':name'=>'Telephone Call'))
             ->queryRow();
 
-// Create an element for the new event type called ElementDetails
+// Create an element for the new event type called CallDetails
         
         $this->insert('element_type', array(
-            'name' => 'Details',
-            'class_name' => 'ElementDetails',
+            'name' => 'Call Details',
+            'class_name' => 'CallDetails',
             'event_type_id' => $event_type['id'],
             'display_order' => 1,
             'default' => 1,
         ));
 
-// Create a table to store the ElementDetails element
+// Create a table to store the CallDetails element
 
-        $this->createTable('et_ophtroperationanaesthetic_details', array(
-            'id' => 'int(10) unsigned NOT NULL AUTO_INCREMENT',
-            'event_id' => 'int(10) unsigned NOT NULL',
-            'anaesthetist_id' => 'int(10) unsigned',
-            'comments' => 'varchar(255)',
-            'last_modified_user_id' => 'int(10) unsigned NOT NULL DEFAULT 1',
-            'last_modified_date' => 'datetime NOT NULL DEFAULT \'1901-01-01 00:00:00\'',
-            'created_user_id' => 'int(10) unsigned NOT NULL DEFAULT 1',
-            'created_date' => 'datetime NOT NULL DEFAULT \'1901-01-01 00:00:00\'',
-            'PRIMARY KEY (`id`)',
-            'KEY `et_ophtroperationanaesthetic_details_event_id_fk` (`event_id`)',
-            'KEY `et_ophtroperationanaesthetic_details_anaesthetist_id_fk` (`anaesthetist_id`)',
-            'KEY `et_ophtroperationanaesthetic_details_created_user_id_fk` (`created_user_id`)',
-            'KEY `et_ophtroperationanaesthetic_details_last_modified_user_id_fk` (`last_modified_user_id`)',
-            'CONSTRAINT `et_ophtroperationanaesthetic_details_event_id_fk` FOREIGN KEY (`event_id`) REFERENCES `event` (`id`)',
-            'CONSTRAINT `et_ophtroperationanaesthetic_details_anaesthetist_id_fk` FOREIGN KEY (`anaesthetist_id`) REFERENCES `consultant` (`id`)',
-            'CONSTRAINT `et_ophtroperationanaesthetic_details_created_user_id_fk` FOREIGN KEY (`created_user_id`) REFERENCES `user` (`id`)',
-            'CONSTRAINT `et_ophtroperationanaesthetic_details_last_modified_user_id_fk` FOREIGN KEY (`last_modified_user_id`) REFERENCES `user` (`id`)',
-        ), 'ENGINE=InnoDB  DEFAULT CHARSET=utf8 COLLATE=utf8_bin');
-
+        $this->createTable('et_call_details', array(
+            ....
     }
 
 public function down() {
-// Drop the table created for ElementDetails
+// Drop the table created for CallDetails
 
-        $this->dropTable('et_ophtroperationanaesthetic_details');
+        $this->dropTable('et_call_details');
 
 
 // Find the event type
@@ -151,10 +133,10 @@ public function down() {
         $event_type = $this->dbConnection->createCommand()
             ->select('id')
             ->from('event_type')
-            ->where('name=:name', array(':name'=>'Operation anaesthetic'))
+            ->where('name=:name', array(':name'=>'Telephone Call'))
             ->queryRow();
 
-// Find the ElementDetails element type
+// Find the CallDetails element type
 
         $element_type = $this->dbConnection->createCommand()
             ->select('id')
@@ -164,7 +146,7 @@ public function down() {
                 ':event_type_id'=>$event_type['id']
             ))->queryRow();
 
-// Delete the ElementDetails element type
+// Delete the CallDetails element type
 
         $this->delete('element_type','id='.$element_type['id']);
 
@@ -177,11 +159,11 @@ public function down() {
 
 The up() method does the following:
 
-* Looks up the id of the “Treatment events” group in the event_group table
-* Creates the new event type in the Treatment events group
+* Looks up the id of the “Communication events” group in the event_group table
+* Creates the new event type in the Communication events group
 * Looks up the newly created event_type
-* Creates the new default element_type for the Details element
-* Creates a sql table to store data for the details element
+* Creates the new default element_type for the Call Details element
+* Creates a sql table to store data for the call details element
 
 The down() method effectively reverts all of the changes made by the up() method.  The steps for this are:
 
@@ -205,313 +187,6 @@ All element_type sql tables must include the event_id field with a foreign key c
 
 All sql tables created by any OpenEyes module must include the created_user_id, last_modified_user_id, created_date and last_modified_date fields with the two constraints detailed above for the user id fields.  These are used for auditing purposes and creating any table without these fields will cause OpenEyes to throw an exception if save() is called on the table’s model.
 
-### Step 12
-
-You should now be able to apply the migration to create the new event type, element type and the table for the details element.
-
-```bash
-$ cd /var/www/openeyes/protected
-$ ./yiic migrate --migrationPath=application.modules.OphTrOperationanaesthetic.migrations
-```
-
-### Step 13
-
-After creating a new migration it’s a good idea to test the down() method after applying it, and then migration back up again.  The following commands will revert the new migration and then re-apply it again.  If your down() method is correct this should work smoothly without errors.
- 
-```bash
-$ ./yiic migrate --migrationPath=application.modules.OphTrOperationanaesthetic.migrations down 1
-$ ./yiic migrate --migrationPath=application.modules.OphTrOperationanaesthetic.migrations
-```
-
-### Step 14
-
-Now we need to create a model for the sql table created for the new element type.
-
-```bash
-$ cd /var/www/openeyes/protected/modules/OphTrOperationanaesthetic/models
-$ git mv ElementExample.php ElementDetails.php
-```
-
-### Step 15
-
-Edit the ElementDetails.php file and change the class name near the top from ElementExample to ElementDetails.
-
-### Step 16
-
-In the same file find the tableName() method and change the sql table from ‘example_element’ to ‘et_ophtroperationanaesthetic_details’
-
-### Step 17
-
-In the rules() method, add the fields anaesthetist_id and comments to the ‘safe’ array, create a ‘required’ rule for both anaesthetist_id and comments, and add both fields to the safe search list.  When done your rules method should look like this:
-
-```php
-public function rules()
-{
-  return array(
-    array('event_id, anaesthetist_id, comments', 'safe'),
-    array('anaesthetist_id, comments', 'required'),
-    // The following rule is used by search().
-    // Please remove those attributes that should not be searched.
-    array('id, event_id, anaesthetist_id, comments', 'safe', 'on' => 'search'),
-  );
-}
-```
-
-### Step 18
-
-Add a new relation to the relations() method array to define how to look up the anaesthetist.
-
-```php
-'anaesthetist' => array(self::BELONGS_TO, 'User', 'anaesthetist_id'),
-```
-
-### Step 19
-
-Add some attribute labels to the attributeLabels() method array to set what the field labels should be on the forms.
-
-```php
-public function attributeLabels()
-{
-  return array(
-    'anaesthetist_id' => 'Anaesthetist',
-    'comments' => 'Comments',
-  );
-}
-```
-
-### Step 20
-
-Now we need to create some views for the Details element.  We need three views - create, update and view.  Create these as indicated below:
-
-protected/modules/OphTrOperationanaesthetic/views/default/create_ElementDetails.php
-
-```php
-<div class="<?php echo $element->elementType->class_name?>">
-        <h4 class="elementTypeName"><?php echo $element->elementType->name ?></h4>
-
-        <?php echo $form->dropDownList($element, 'anaesthetist_id', CHtml::listData($element->anaesthetist_list, 'id', 'FullName'),array('empty' => '- Please select -'));?>
-        <?php echo $form->textArea($element, 'comments', array('rows' => 4, 'cols' => 60))?>
-</div>
-```
-
-protected/modules/OphTrOperationanaesthetic/views/default/update_ElementDetails.php
-
-```php
-<div class="<?php echo $element->elementType->class_name?>">
-        <h4 class="elementTypeName"><?php echo $element->elementType->name ?></h4>
-
-        <?php echo $form->dropDownList($element, 'anaesthetist_id', CHtml::listData($element->anaesthetist_list, 'id', 'FullName'),array('empty' => '- Please select -'));?>
-        <?php echo $form->textArea($element, 'comments', array('rows' => 4, 'cols' => 60))?>
-</div>
-```
-
-protected/modules/OphTrOperationanaesthetic/views/default/view_ElementDetails.php
-
-```php
-<h4><?php echo $element->elementType->name ?></h4>
-
-<div class="eventHighlight">
-        <h4><?php echo CHtml::encode($element->getAttributeLabel('anaesthetist_id'))?>: <?php echo $element->anaesthetist->fullName?></h4>
-        <h4><?php echo CHtml::encode($element->getAttributeLabel('comments'))?>: <?php echo $element->comments?></h4>
-</div>
-```
-
-Note that the create and update views are identical - this is often the case however they are kept as separate files because occasionally it’s necessary to have slightly different code in the update view.
-
-### Step 21
-
-There’s just one thing left to do, you may have noticed in the create and update views that we’re referencing a property of the details element that doesn’t actually exist - $element->anaesthetist_list.  This will be the list of anaesthetist options that will populate the dropdown list.  We need to create this as a getter method in the ElementDetails model:
-
-```php
-public function getAnaesthetist_list() {
-  $criteria = new CDbCriteria;
-  $criteria->compare('is_doctor',1);
-  $criteria->order = 'first_name,last_name asc';
-
-  return User::model()->findAll($criteria);
-}
-```
-
-### Step 22
-
-That’s it, our new module should now be working.  If you browse to a patient record and then go to ‘episodes and events’ you should now be able to add a new event of the type “Operation anaesthetic” and be able to select an anaesthetist, put some comments in and have it saved back to the database.  Editing and viewing of the new event should also work.
-
-You’ll also find that if you leave either of the fields blank you won’t be able to save the event, as we defined both fields as ‘required’ in the ElementDetails model.  Additional validation rules can be defined to your needs, these are detailed in the Yii framework documentation.
-
-### Form input types
-
-This tutorial only used two different types of HTML input field, but several are supported in the module API.  These form input methods allow external developers to very quickly create simple clean forms with several fields in a consistent style without having to think much about the HTML markup.
-
-All of these input types are called as object methods of the $form object which is available in every element view.  This is a list of the currently supported input field types.  Some of these are direct abstractions of methods in the Yii framework, others have been extended with additional parameters.
-
-```php
-$form->dropDownList($model, $field, $data, $htmlOptions)
-```
-
-Renders a dropdown list as a html \<select\> input.
-
-```
-$model: the element model (available as $element in all of the element views)
-$field: the field of the model that the input is for
-$data: a list of possible options for the dropdown as an associative array, eg id => value
-$htmlOptions: additional html parameters (see CHtml::dropDownList in the Yii documentation for more information)
-
-$form->dropDownListRow($model, $fields, $datas, $htmlOptions)
-```
-
-The same as dropDownList() except the last three parameters have an additional array around them so that a row of select boxes can be rendered.  For example:
-
-```php
-$form->dropDownList($model, array(
-    ‘anaesthetist_id’,
-    ‘surgeon_id’,
-    ‘consultant_id’
-  ),
-  array(
-    array(1 => ‘Fred’, 2 => ‘Bob’, 3 => ‘Susan’), // data for anaesthetist_id
-    array(1 => ‘Fred’, 2 => ‘Bob’, 3 => ‘Susan’), // data for surgeon_id
-    array(1 => ‘Fred’, 2 => ‘Bob’, 3 => ‘Susan’), // data for consultant_id
-  ),
-  array(
-    array(‘empty’ => ‘- Please select’),
-    array(‘empty’ => ‘- Please select’),
-    array(‘empty’ => ‘- Please select’),
-  )
-); 
-$form->radioButtons($element, $field, $table, $selected_item, $maxwidth, $hidden)
-```
-
-Renders one or more rows of radio buttons.
-
-* $model: the element model object
-* $field: the field of the element model that the selected value will be stored in
-* $table: the table to get the list of buttons from, which must have ‘id’ and ‘name’ fields which are then used to define the radio buttons (see note below for customisation options).
-* $selected_item: the id of the button to be selected when the inputs are rendered
-* $maxwidth: the maximum number of buttons to list in a single row before a new row is started.  if unspecified or false, all the buttons will be in one row.
-* $hidden: whether the radio buttons should be hidden when initially rendered. if set to true, a style=”display: none;” attribute is added to the surrounding div.  This is useful if some groups of radio buttons are redundant if certain other fields have certain properties, allowing you to hide any unnecessary inputs.
-
-Note: by default the $table property will need to contain ‘id’ and ‘name’ fields, but this is customisable.  The radioButtons() method calls:
-
-```php
-$element->getFormOptions($table);
-```
-
-to get the list of button options.  This method is defined in the BaseEventTypeElement class which all element models inherit from and returns an associated array of key => value pairs.  If desired, this method can be overridden in your element model.
-
-```php
-$form->radioBoolean($element, $field)
-```
-
-This method is a shortcut that allows you to create a simple set of two radio buttons which are Yes and No (i.e. a boolean).  For this to work the field in your database table must be defined as an integer type, ideally tinyint(1) with a NOT NULL constraint.
-
-* $element: the element model
-* $field: the field of the element model that is the boolean
-
-```php
-$form->datePicker($element, $field, $options, $htmlOptions)
-```
-
-Renders a jQuery datepicker widget.
-
-* $element: the element model
-* $field: the field in the model, this should be defined as a date or datetime mysql datatype
-* $options: options to pass to the datepicker widget - details for these can be found in the Yii documentation
-* $htmlOptions: additional html parameters for the widget - these are also listed in the Yii documentation
-
-$form->textArea($element, $field, $options, $hidden)
-
-Renders a html \<textarea\> field.
-
-* $element: the element model
-* $field: the field of the element model that will hold the text
-* $options: you must pass ‘rows’ and cols’ in the $options array to define the size of the textarea
-* $hidden: whether the input is hidden by default, if true this will add a style=”display: none;” property to the surrounding div
-
-```php
-$form->textField($element, $field, $htmlOptions)
-```
-
-Renders a html \<input\> field.
-
-* $element: the element model
-* $field: the element model field
-* $htmlOptions: additional html properties for the \<input\> tag, use of this parameter is detailed in the Yii documentation
-
-```php
-$form->checkBox($element, $field, $options)
-```
-
-Renders a html \<input type=”checkbox”\> field.
-
-* $element: the element model
-* $field: the element model field, should be an integer, ideally tinyint(1) with NOT NULL
-* $options: currently unused
-
-```php
-$form->checkBoxArray($element, $field, $options)
-```
-
-Renders multiple html \<input type=”checkbox”\> fields.
-
-* $element: the element model
-* $fields: an array of element model fields to render checkboxes for, should be integers, ideally tinyint(1) with NOT NULL
-* $options: an array of options, currently the only option available is ‘column_length’ which defines how many checkboxes to list in a single column before starting a new column
-
-```php
-$form->multiSelectList($element, $field, $relation, $relation_id_field, $options, $default_options, $htmlOptions, $hidden)
-```
-
-Renders a custom widget that allows selecting multiple items from a dropdown list of options.  To use this you will need:
-
-* a table containing possible options, this can either be in the core application (eg the drugs table) or you can create your own module-specific table with a yii migration
-* a one-to-many table which will associate the selected options with your element table
-
-For example, if you wanted to store the anaesthetic agents used in an operation for the “Operation anaesthetic” module tutorial, you might use the core table anaesthetic_agent and create a new table for the details element called et_ophtroperationanaesthetic_details_anaesthetic_agent.
-
-The widget will add each selected item to the dom as a hidden input with the name set to the $field parameter.  To store the data you will need to create a custom afterSave() method in your element model which looks for the values in $\_POST[$field] and creates a row in the table for each selected value (see below the field listing for an example).
-
-* $element: the element model
-* $field: the html input field, this will become a hidden input in the dom and will store the ids of each selected item
-* $relation: defines the relationship between the element model and the model for the table that will hold each selected item.  Eg using the example tables in the description above, we might define a relation in the ElementDetails model called ‘anaesthetic_agents’ that points to the et_ophtroperationanaesthetic_details_anaesthetic_agent table.  when the update form is loaded for an event, the multiSelectList widget will iterate over every item in this relation so that it knows which items from the list to pre-select.
-* $relation_id_field: the field in the related table that references the id of the list item, eg anaesthetic_agent_id
-* $options: an associative array of items for the dropdown, in the format id => value
-* $default_options: a list of ids of items from $options to add by default when first loading the create form for the element, this might be used to pre-select common anaesthetic agents that are nearly always used for a particular kind of operation
-* $htmlOptions: additional html options that can be added to the selectbox as per the Yii documentation
-* $hidden: whether the field is hidden by default, if set to true a style=”display: none;” property is added to the surrounding div
-
-An example of an afterSave() element_type model method that will save the data from this widget might look something like this:
-
-
-```php
-  protected function afterSave() {
-    if (!empty($_POST['AnaestheticAgent'])) {
-
-      OperationAnaestheticAgent::model()->deleteAll('et_ophtroperationnote_anaesthetic_id = :anaestheticId', array(':anaestheticId' => $this->id));
-
-      foreach ($_POST['AnaestheticAgent'] as $id) {
-        $anaesthetic_agent = new OperationAnaestheticAgent;
-        $anaesthetic_agent->et_ophtroperationnote_anaesthetic_id = $this->id;
-        $anaesthetic_agent->anaesthetic_agent_id = $id;
-
-        if (!$anaesthetic_agent->save()) {
-          throw new Exception('Unable to save anaesthetic_agent: '.print_r($anaesthetic_agent->getErrors(),true));
-        }
-      }
-    }
-}
-```
-
-```php
-$form->dropDownTextSelection($element, $text_field, $options)
-```
-
-Allows you to create a dropdown \<select\> list containing strings of text which when selected get added into another \<textarea\> form input.  The value of the \<select\> is never saved back to the database, it’s simply used as quick text-selection widget.
-
-* $element: the element model
-* $text_field: the id of the textarea field to send the text to
-* $options: a list of options for the dropdown
-
-These are just the currently supported form input methods.  These are defined in protected/components/BaseEventTypeCActiveForm.php which is maintained by the core team.  You can of course implement your own custom form widgets, or request new field types to be added by the core team.  The advantage of using these module API methods is that the styling and html is all handled automatically and in a manner consistent with the current OpenEyes look and feel without you even needing to think about the styling or the html layout.
 
 ### Module-specific styling and Javascript
 
