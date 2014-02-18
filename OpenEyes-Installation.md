@@ -1,6 +1,7 @@
 # OpenEyes Installation Guide
 
-Updated: 8/6/2012
+Updated: 18/02/2014
+Against: OpenEyes v1.5
 
 This document details how to install OpenEyes on Ubuntu Linux.
 
@@ -78,71 +79,38 @@ Restart MySQL to activate the configuration changes
 
 <code>/etc/init.d/mysql restart</code>
 
-10. Download version 1.1.8 of the Yii framework
-
-<pre><code># cd /var/www
-# wget http://yii.googlecode.com/files/yii-1.1.8.r3324.tar.gz
-</code></pre>
-
-11. Unpack Yii and create a symlink to point /var/www/yii to the unpacked directory
-
-<pre><code># cd /var/www
-# tar -zxf yii-1.1.8.r3324.tar.gz
-# ln -s yii-1.1.8.r3324 yii
-</code></pre>
-
-12. Check out the OpenEyes code from github
+10. Check out the OpenEyes code from github
 
 <pre><code># cd /var/www
 # git clone https://github.com/openeyes/OpenEyes.git openeyes
 </code></pre>
 
-13. By default github will give you the development branch of the code.  This is the very latest table version of the code and is generally what you will want in most cases.  You can check you are on the development branch by doing:
+11. By default github will give you the master branch of the code.  This is the latest stable version of the code. You can confirm which branch you are on:
 
 <pre><code># cd /var/www/openeyes
 # git branch
-* development
+* master
 </code></pre>
 
-14. Decide which modules you want to use.  Currently available event type modules are:
-
-  OphTrOperationnote - Operation note
-OphDrPrescription - Prescription
-OphCoCorrespondence - Correspondence
-eyedraw - provides the eyedraw visual diagram widget (this is required for Operation note)
-sample - provides sample data such as patients and associated metadata to facilitate use and development of OpenEyes in a development environment
-
-15. Optional: install the Operation note module and the eyedraw widget dependency
-
-<pre><code># cd /var/www/openeyes/protected/modules
-# git clone https://github.com/openeyes/EyeDraw.git eyedraw
-# git clone https://github.com/openeyes/OphTrOperationnote.git OphTrOperationnote
+12. Initialise the yii framework:
+<pre><code># cd /var/www/openeyes
+# git submodule init
+# git submodule update
 </code></pre>
 
-Edit protected/config/local/common.php and add the Operation note module to the modules array, so it looks like this:
-
-<pre><code>'modules' => array(
-  'OphTrOperationnote',
-),
-</code></pre>
-
-Note that only the event type modules need to be added here, eyedraw provides widgets that the event type modules can use but isn’t an event type module itself and so doesn’t need to be included in this array.
-
-16. Copy the example index.php file in place
+13. Copy the example index.php file in place
 
 <pre><code># cd /var/www/openeyes
 # copy index.example.php index.php
 </code></pre>
 
-17. Copy the sample configuration file in place
+14. Copy the sample configuration file in place
 
 <pre><code># cd /var/www/openeyes
 # cp protected/config/local/common.sample.php protected/config/local/common.php
 </code></pre>
 
-18. Open the common.php file with your favourite text editor and set the database configuration at the top to the details of the database and mysql user account you created in step 6.
-
-For clarity the database name is in red, the mysql username is in blue and the password is green.
+15. Open the common.php file with your favourite text editor and set the database configuration at the top to the details of the database and mysql user account you created in step 6.
 
 <pre><code>return array(
   'components' => array(
@@ -155,7 +123,7 @@ For clarity the database name is in red, the mysql username is in blue and the p
 
 The section immediately underneath the ‘db’ section is ‘db_pas’.  This is used to define a second database connection for pulling patient data in from a PAS system.  If you need this, you’ll need to configure it with the connection details for your PAS system.  If (as is more likely) you don’t need this, then you can simply disable it in the params section - see the next step.
 
-19. In the common.php file there is a ‘params’ section which has various configuration parameters for the OpenEyes application.  You should set these according to your requirements.  This is a full list of the available options and what they do:
+16. In the common.php file there is a ‘params’ section which has various configuration parameters for the OpenEyes application.  Some of the core configuration variables are detailed below. The sample configuration files should contain a comprehensive list.
 
 use_pas
 
@@ -193,9 +161,6 @@ dev - Application errors are displayed in full in the browser with as much detai
 
 live - Application errors are trapped and logged to the application log (at protected/runtime/application.log) and a static error page is displayed to the user.  The static error pages for both 404 and 500 errors are in protected/views/.  The pages display a helpdesk phone number and email address which are defined by the configuration parameters helpdesk_phone and helpdesk_email respectively.
 
-audit_trail
-
-If set to true a log of all MySQL operations will be stored in the database table tbl_audit_trail.  This is useful for debugging data issues but adds a lot of overhead so for most instances it is recommended to leave this set to false.
 watermark
 
 This allows a watermark banner to be displayed on all pages of the OpenEyes application.  The banner is shown as white text on a red bar at both the top and bottom of the page.  If this is desired, you simply set the watermark to the text you want to be displayed.  This option is useful to display messages to users of the application regarding system problems, planned maintenance etc.
@@ -216,22 +181,40 @@ local_users
 
 Defines a list of users to be authenticated locally when LDAP authentication is enabled.  The default users ‘admin’ and ‘username’ are typically in this list.
 
-20. Set world-writable permissions for the assets, cache and runtime directories
+17. Set world-writable permissions for the assets, cache and runtime directories
 
 <pre><code># mkdir /var/www/openeyes/protected/runtime
 # chmod 777 /var/www/openeyes/assets /var/www/openeyes/cache /var/www/openeyes/protected/cache /var/www/openeyes/protected/runtime
 </code></pre>
 
-21. Optional: install the sample data module and import the sample data set.  This is useful if you want to explore OpenEyes or develop modules but have no PAS system to import patient data from.  The base dataset doesn’t include any patients, but the sample data contains a set of random data which will allow you to use all parts of the application straight out of the box.
+18. Decide which modules you want to use.  A list of the current stable modules can be found in the [Project overview](https://github.com/openeyes/OpenEyes/wiki#wiki-project-overview) section of the wiki.
+
+19. Example module: install the Operation note module and the eyedraw widget dependency
+
+<pre><code># cd /var/www/openeyes/protected/modules
+# git clone https://github.com/openeyes/EyeDraw.git eyedraw
+# git clone https://github.com/openeyes/OphTrOperationnote.git OphTrOperationnote
+</code></pre>
+
+Edit protected/config/local/common.php and add the Operation note module to the modules array, so it looks like this:
+
+<pre><code>'modules' => array(
+  'OphTrOperationnote',
+),
+</code></pre>
+
+Note that only the event type modules need to be added here, eyedraw provides widgets that the event type modules can use but isn’t an event type module itself and so doesn’t need to be included in this array.
+
+20. Optional: install the sample data module and import the sample data set.  This is useful if you want to explore OpenEyes or develop modules but have no PAS system to import patient data from.  The base dataset doesn’t include any patients, but the sample data contains a set of random data which will allow you to use all parts of the application straight out of the box. 
 
 <pre><code># cd /var/www/openeyes/protected/modules
 # git clone https://github.com/openeyes/Sample.git sample
-# bzcat /var/www/openeyes/protected/modules/sample/dump/openeyes_0.10.0_sample.sql.bz2 |mysql -uroot -p -D openeyes
+# cat /var/www/openeyes/protected/modules/sample/openeyes.sql | mysql -uroot -p -D openeyes
 </code></pre>
 
 (Enter your MySQL root password at the password prompt)
 
-22. Run the migrations to set up the database schema
+21. Run the migrations to set up the database schema
 
 <pre><code># cd /var/www/openeyes/protected
 # ./yiic migrate
@@ -239,15 +222,9 @@ Defines a list of users to be authenticated locally when LDAP authentication is 
 
 (Type yes at the prompt to confirm you want to apply the migrations. Note that if you imported the sample dataset in step 22 then there may not be any migrations to run at this point.)
 
-23. Optional: run any module-specific migrations for the modules you want to use.  You need to pass the Yii path to the module in the migrate command in the format: 
+23. Optional: run module-specific migrations for the modules you want to use
 
-<pre><code>./yiic migrate --migrationPath=application.modules.<MODULE NAME>.migrations</code></pre>
-
- eg for Operation note this would be:
-
-<pre><code># cd /var/www/openeyes/protected
-# ./yiic migrate --migrationPath=application.modules.OphTrOperationnote.migrations
-</code></pre>
+<pre><code># ./yiic migratemodules</code></pre>
 
 24. Create an Apache vhost for the OpenEyes instance.  Replace ‘hostname’ with the hostname allocated to the server you’re installing the application on.
 
