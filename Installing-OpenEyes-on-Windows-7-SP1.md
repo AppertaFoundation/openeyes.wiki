@@ -61,11 +61,13 @@ Once completed type
 
 This will place sample SQL data in the c:\openeyessql\ directory.
 
-Finally type
+To initialise the Yii framework:
 
-<code>git clone https://github.com/yiisoft/yii.git c:/xampp/htdocs/yii</code>
+<code>cd c:/xampp/htdocs/openeyes</code>
 
-This will install the Yii framework which OpenEyes requires to run.
+<code>git submodule init</code>
+
+<code>git submodule update</code>
 
 Close Git Bash.
 
