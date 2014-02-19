@@ -87,13 +87,13 @@ default_storage_engine = INNODB
 # git clone https://github.com/openeyes/OpenEyes.git openeyes
 </code></pre>
 
-1. By default github will give you the master branch of the code.  
+1. By default github will give you the master branch of the code. 
 
 	This is the latest stable version of the code. You can confirm which branch you are on:
-	<pre><code># cd /var/www/openeyes
- # git branch
- * master
-</code></pre>
+	
+	<pre><code># cd /var/www/openeyes</code>
+<code># git branch</code>
+<code>* master</code></pre>
     
 1. Initialise the yii framework:
 
