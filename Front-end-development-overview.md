@@ -57,8 +57,8 @@ The OpenEyes core, and every module, will contain a Gruntfile. The Gruntfile spe
 These are the main core grunt tasks used for developing the front-end:
 
 * lint
-* viewdocs:styleguide
-* viewdocs:javascript
+* docs:css
+* docs:javascript
 * compile
 * build
 * watch
@@ -74,13 +74,17 @@ If you are not sure which grunt task to run, just run the default task!
 
 Uses jshint to check the javascript files for formatting or syntax errors.
 
-##### viewdocs:styleguide task
+##### docs:css task
 
-Generates the CSS stylguide and spins up a connect web-server instance to display the styleguide. (Use the `docs:styleguide` task if you would just like to generate the documentation.) The styleguide documentation parses KSS style comments to generate a living CSS styleguide. See http://warpspire.com/kss/ for more information.
+Generates the CSS stylguide. 
 
-##### viewdocs:javascript task
+##### docs:javascript task
 
-Generate the JavaScript API docunmentation and spins up a connect web-server instance to display the documentation. This task uses jsdoc3 to parse jsdoc-style comments. (Use the `docs:javascript` task if you would just like to generate the documentation.)
+Generate the JavaScript API documentation. 
+
+##### docs:all task
+
+Generate both the styleguide and javascript documentation.
 
 ##### watch task
 
@@ -89,11 +93,6 @@ The watch task is used for triggering certain grunt tasks when files change. Thi
 #### hub:watch task
 
 All `hub:*` related tasks are used for running tasks on the modules, from the core root. The `hub:watch` task will execute the module watch tasks when files in the modules change.
-
-### Summary and suggested workflow
-
-1. Before writing any code, fire up the `grunt watch` and `grunt hub:watch` tasks in different terminal sessions. 
-2. Optionally, enable the [livereload chrome extension](https://chrome.google.com/webstore/detail/livereload/jnihajbhpnppcggbcgedagnkighmdlei?hl=en) to automatically reload your page once the Sass has been compiled. 
 
 ## Working with Sass, Compass and the foundation framework
 
