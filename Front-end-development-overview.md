@@ -114,4 +114,4 @@ We use [kss-node](https://github.com/hughsk/kss-node) to generate the styleguide
 * Generate the styleguide: `grunt docs:css`
 * Generate the JavaScript API documentation: `grunt docs:javascript`
 
-The generated documentation will be placed within `/docs/public`.
+The generated documentation will be placed within `/docs/public/index.php`.
