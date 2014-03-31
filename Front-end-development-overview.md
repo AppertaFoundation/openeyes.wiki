@@ -33,7 +33,7 @@ View the styleguide here: http://docs.preview.openeyes.org.uk/styleguide/index.h
 6. Install nodejs modules: (ensure you are in the root of the project) `npm install`
 7. Install bower: `sudo npm install -g bower`
 
-(If using Vagrant, all of these development will be installed for you.)
+(If using Vagrant, all of these dependencies will be installed for you within your virtual machine.)
 
 ## Adding compiled files to the repository
 
@@ -44,17 +44,13 @@ We add all compiled files and client-side packages to the repository. This might
 1. When running `npm install` you may hit permission problems. Ensure that the .npm folder in your user home directory is owned by you, not root.
 2. When running `npm install` in a virtual box, you may have issues with symlinks. Run `npm install --no-bin-link` instead.
 
-## Workflow
-
-### Grunt
+## Grunt
 
 Grunt is used for running various tasks as part of the front-end development workflow.
 
 The OpenEyes core, and every module, will contain a Gruntfile. The Gruntfile specifies which tasks are required to build the front-end public assets. 
 
-#### Tasks
-
-These are the main core grunt tasks used for developing the front-end:
+### Core grunt tasks
 
 * lint
 * docs:css
@@ -63,12 +59,6 @@ These are the main core grunt tasks used for developing the front-end:
 * build
 * watch
 * hub:watch
-
-Certain grunt tasks will need to be run to ensure all public assets have been generated correctly. The default grunt task will run all required tasks for prepping a production ready application.
-
-To run the default grunt task, simply run `grunt` from the root of the OpenEyes application. The default grunt task will also handle running tasks for all enabled modules. 
-
-If you are not sure which grunt task to run, just run the default task!
 
 ##### lint task
 
@@ -100,18 +90,35 @@ Both core and module styles are created in Sass, using the SCSS syntax. We use c
 
 The styles are split into core and module specific. The core styles are included on every page of the application, and the module specific styles are included when viewing the modules. 
 
-All module Sass files need to import the base "openeyes" file, to allow the module sass files to have access to the global variables, functions and mixins. 
-
-The import path for the core sass directory is specified in the `compass` grunt config file for each module.  
-
-**Please note:** As module files depend on the core "openeyes" file, it will not be possible to compile module sass if a module does not exist within the core OpenEyes application.
-
 ## Generating the front-end documentation
 
-We use [kss-node](https://github.com/hughsk/kss-node) to generate the styleguide, and [jsdoc3](https://github.com/jsdoc3/jsdoc) to generate the Javascript API documentation. JSDoc requires Java, so ensure it's installed on your system before generating the docs.
+### Prep
 
-* Generate all of the front-end documentation: `grunt docs:all`
-* Generate the styleguide: `grunt docs:css`
-* Generate the JavaScript API documentation: `grunt docs:javascript`
+Ensure you have JAVA all other project dependencies installed.
+
+Ensure you have the following modules installed:
+
+* eyedraw
+* OphCiExamination
+* OphCiPhasing
+* OphCoCorrespondence
+* OphCoTherapyapplication
+* OphDrPrescription
+* OphLeEpatientletter
+* OphLeIntravitrealinjection
+* OphOuAnaestheticsatisfactionaudit
+* OphTrConsent
+* OphTrIntravitrealinjection
+* OphTrLaser
+* OphTrOperationbooking
+* OphTrOperationnote
+
+### Running the generation commands
+
+We use grunt to generate our front-end docs:
+
+* `grunt docs:all` - Generate all of the front-end documentation: 
+* `grunt docs:css` - Generate the styleguide: 
+* `grunt docs:javascript` - Generate the JavaScript API documentation: 
 
 The generated documentation will be placed within `/docs/public/index.php`.
