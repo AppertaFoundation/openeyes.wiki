@@ -52,37 +52,13 @@ The OpenEyes core, and every module, will contain a Gruntfile. The Gruntfile spe
 
 ### Core grunt tasks
 
-* lint
-* docs:css
-* docs:javascript
-* compile
-* build
-* watch
-* hub:watch
-
-##### lint task
-
-Uses jshint to check the javascript files for formatting or syntax errors.
-
-##### docs:css task
-
-Generates the CSS stylguide. 
-
-##### docs:javascript task
-
-Generate the JavaScript API documentation. 
-
-##### docs:all task
-
-Generate both the styleguide and javascript documentation.
-
-##### watch task
-
-The watch task is used for triggering certain grunt tasks when files change. This is most helpful when working with Sass files, and the watch task will trigger the compass task to auto-compile the Sass when Sass files change.
-
-#### hub:watch task
-
-All `hub:*` related tasks are used for running tasks on the modules, from the core root. The `hub:watch` task will execute the module watch tasks when files in the modules change.
+* lint - Uses jshint to check the javascript files for formatting or syntax errors
+* docs:css - Generates the CSS stylguide
+* docs:javascript - Generates the JavaScript API documentation
+* docs:all - Generates both the styleguide and javascript documentation
+* compile - Compiles the Sass files
+* watch - Triggers the compile task to auto-compile when files change.
+* hub:<task> - Runs tasks on modules
 
 ## Working with Sass, Compass and the foundation framework
 
