@@ -1,8 +1,6 @@
 # Overview
 
-**This is a WIP**
-
-This wiki page lists the technologies and approaches that are used in the front-end of the OpenEyes system. "Front-end" being all code executed by the client (browser), and includes markup (HTML), CSS and JavaScript. 
+This wiki page lists the technologies and approaches that are used in the front-end of the OpenEyes system. 
 
 ## Terminology
 
@@ -21,7 +19,11 @@ This wiki page lists the technologies and approaches that are used in the front-
 
 ## Conventions and styleguide
 
-View the styleguide here: http://docs.preview.openeyes.org.uk/styleguide/index.html
+* http://docs.preview.openeyes.org.uk/styleguide
+
+## Templates
+
+* http://docs.preview.openeyes.org.uk/static-templates/
 
 ## Development environment setup
 
@@ -35,14 +37,16 @@ View the styleguide here: http://docs.preview.openeyes.org.uk/styleguide/index.h
 
 (If using Vagrant, all of these dependencies will be installed for you within your virtual machine.)
 
-## Adding compiled files to the repository
-
-We add all compiled files and client-side packages to the repository. This might change in the future, but we do this to allow us to deploy the production application without having to compile.
-
 ### Troubleshooting
 
 1. When running `npm install` you may hit permission problems. Ensure that the .npm folder in your user home directory is owned by you, not root.
 2. When running `npm install` in a virtual box, you may have issues with symlinks. Run `npm install --no-bin-link` instead.
+
+## Adding compiled files to the repository
+
+We add all compiled files and client-side packages to the repository. This might change in the future, but we do this to allow us to deploy the production application without having to compile.
+
+
 
 ## Grunt
 
@@ -52,13 +56,13 @@ The OpenEyes core, and every module, will contain a Gruntfile. The Gruntfile spe
 
 ### Core grunt tasks
 
-* lint - Uses jshint to check the javascript files for formatting or syntax errors
-* docs:css - Generates the CSS stylguide
-* docs:javascript - Generates the JavaScript API documentation
-* docs:all - Generates both the styleguide and javascript documentation
-* compile - Compiles the Sass files
-* watch - Triggers the compile task to auto-compile when files change.
-* hub:<task> - Runs tasks on modules
+* **lint** - Uses jshint to check the javascript files for formatting or syntax errors
+* **docs:css** - Generates the CSS stylguide
+* **docs:javascript** - Generates the JavaScript API documentation
+* **docs:all** - Generates both the styleguide and javascript documentation
+* **compile** - Compiles the Sass files
+* **watch** - Triggers the compile task to auto-compile when files change.
+* **hub:<task>** - Runs tasks on modules
 
 ## Working with Sass, Compass and the foundation framework
 
