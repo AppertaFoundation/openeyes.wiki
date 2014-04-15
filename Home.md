@@ -6,7 +6,6 @@ Welcome to the OpenEyes wiki. Long neglected, but hopefully somewhere that will 
 * [Quick Start](wiki/Quick-Start) - a quick start guide to development
 * [Coding Guidelines](wiki/Coding-Guidelines)
 * [Project Versions](wiki/Project-Versions)
-* [Event type module development guide](wiki/Event-Type-Module-Development-Guide)
 * [Working with the core team](wiki/Working-With-The-Core-Team)
 * [Installing OpenEyes on Windows 7 SP1](wiki/Installing-OpenEyes-on-Windows-7-SP1)
 
