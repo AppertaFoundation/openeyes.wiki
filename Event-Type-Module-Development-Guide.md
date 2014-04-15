@@ -1,4 +1,4 @@
-**This page needs to be reviewed as some details do not reflect more recent changes to the codebase (1.5 onwards) **
+**This page needs to be reviewed as some details do not reflect more recent changes to the codebase (1.5 onwards)**
 
 OpenEyes Module Development Guide
 =================================
