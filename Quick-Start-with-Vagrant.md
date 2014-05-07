@@ -42,6 +42,7 @@ modules => array(
     'OphTrOperationbooking',
     'eyedraw',
 )
+```
 
 We now need to ssh into the built virtual machine:
 
