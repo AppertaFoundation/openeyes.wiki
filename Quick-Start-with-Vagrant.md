@@ -32,7 +32,7 @@ If you now wait several minutes, then hopefully the VM build will go without a h
 We now need to enable these modules. Open protected/config/local/common.php and find the 'modules' key (line 79 at the time of writing) that looks like this:
 
 ```
-modules => array()
+modules => array(),
 ```
 
 Change it to list the modules we've enabled (sample is not required):
@@ -41,7 +41,7 @@ Change it to list the modules we've enabled (sample is not required):
 modules => array(
     'OphTrOperationbooking',
     'eyedraw',
-)
+),
 ```
 
 We now need to ssh into the built virtual machine:
