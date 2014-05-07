@@ -12,11 +12,11 @@ git submodule init
 git submodule update
 ```
 
-Openeyes is modular. At the very least, to make it useful for development, you're going to want Sample so there's some data to play with and it becomes magically possible to actually use the openeyes interface. We'll also grab the Operation Note module and the eyedraw module:
+Openeyes is modular. At the very least, to make it useful for development, you're going to want Sample so there's some data to play with and it becomes magically possible to actually use the openeyes interface. We'll also grab the Operation Booking module and the eyedraw module:
 
 ```
 git clone https://github.com/openeyes/sample.git ~/code/openeyes/protected/modules/sample
-git clone https://github.com/openeyes/OphTrOperationnote.git ~/code/openeyes/protected/modules/OphTrOperationnote
+git clone https://github.com/openeyes/OphTrOperationbooking.git ~/code/openeyes/protected/modules/OphTrOperationbooking
 git clone https://github.com/openeyes/eyedraw.git ~/code/openeyes/protected/modules/eyedraw
 ```
 
@@ -37,8 +37,8 @@ Once inside that machine, we can deploy the sample data:
 
 ```
 cd /var/www/
+mysql -uopeneyes -poe_test openeyes << protected/modules/sample/sql/openeyes+ophtroperationbooking.sql
 bin/migrate-all.sh
-mysql -uopeneyes -poe_test openeyes << protected/modules/sample/sql/openeyes.sql
 ```
 
 Visiting `http://localhost:8888/` in your browser on your local machine should forward to the VM and you should be able to get cracking!
