@@ -37,7 +37,7 @@ Once inside that machine, we can deploy the sample data:
 
 ```
 cd /var/www/
-mysql -uopeneyes -poe_test openeyes << protected/modules/sample/sql/openeyes+ophtroperationbooking.sql
+mysql -uopeneyes -poe_test openeyes < protected/modules/sample/sql/openeyes+ophtroperationbooking.sql
 bin/migrate-all.sh
 ```
 
