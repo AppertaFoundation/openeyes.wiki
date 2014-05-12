@@ -47,7 +47,7 @@ Download Git for Windows from http://msysgit.github.io/
 
 Install Git for Windows with default options.
 
-Once installed goto your start menu and type 
+Once installed go to your start menu and type 
 
 <code>git bash</code>
 
@@ -109,21 +109,19 @@ Select the sql file you want to import then press the Go button.
 
 In the folder C:\xampp\htdocs\openeyes\
 
-<code>rename index.example.php index.php</code>
+rename index.example.php index.php
 
 In the folder C:\xampp\htdocs\openeyes\protected\config\local
 
-<code>rename common.sample.php common.php</code>
+rename common.sample.php common.php
 
 Navigate to C:\xampp\htdocs\openeyes\protected and create a new folder called runtime.
 
-Now rename the htaccess file.
+From the folder c:\xampp\htdocs\openeyes
 
-<code>cd c:/xampp/htdocs/openeyes</code>
+rename .htaccess.sample .htaccess
 
-<code>rename .htaccess.sample .htaccess</code>
-
-If you are using explorer to rename you will get an error stating .htaccess is not a valid file name. The workaround is to add a trailing dot to .htaccess. when renaming in explorer. Alternatively rename from the command prompt. 
+If you are using explorer to rename you will get an error stating .htaccess is not a valid file name. The workaround is to add a trailing dot to .htaccess. when renaming in explorer. Alternatively rename from the command prompt. If you can't see this file configure windows to show hidden files or rename it using the command prompt.
 
 
 ##Running OpenEyes
