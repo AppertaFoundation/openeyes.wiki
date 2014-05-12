@@ -121,7 +121,7 @@ From the folder c:\xampp\htdocs\openeyes
 
 rename .htaccess.sample .htaccess
 
-If you are using explorer to rename you will get an error stating .htaccess is not a valid file name. The workaround is to add a trailing dot to .htaccess. when renaming in explorer. Alternatively rename from the command prompt. If you can't see this file configure windows to show hidden files or rename it using the command prompt.
+If you are using explorer to rename you will get an error stating .htaccess is not a valid file name. The workaround is to add a trailing dot to .htaccess. when renaming in explorer. Alternatively rename from the command prompt. If you can't see this file, configure windows to show hidden files or rename it using the command prompt.
 
 
 ##Running OpenEyes
