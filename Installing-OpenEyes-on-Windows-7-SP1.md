@@ -117,7 +117,9 @@ In the folder C:\xampp\htdocs\openeyes\protected\config\local
 
 Navigate to C:\xampp\htdocs\openeyes\protected and create a new folder called runtime.
 
-Navigate to C:\xampp\htdocs\openeyes\
+Now rename the htaccess file.
+
+<code>cd c:/xampp/htdocs/openeyes</code>
 
 <code>rename .htaccess.sample .htaccess</code>
 
