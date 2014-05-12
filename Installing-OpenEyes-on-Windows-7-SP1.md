@@ -109,17 +109,15 @@ Select the sql file you want to import then press the Go button.
 
 In the folder C:\xampp\htdocs\openeyes\
 
-<code>rename index.sample.php index.php</code>
+<code>rename index.example.php index.php</code>
 
 In the folder C:\xampp\htdocs\openeyes\protected\config\local
 
 <code>rename common.sample.php common.php</code>
 
-In the folder C:\xampp\htdocs\openeyes\protected
-
-Create a new folder and name it runtime
-
 Navigate to C:\xampp\htdocs\openeyes\protected and create a new folder called runtime.
+
+Navigate to c:\xampp\htdocs\openeyes\
 
 <code>rename .htaccess.sample .htaccess</code>
 
