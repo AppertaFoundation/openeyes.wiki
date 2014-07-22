@@ -39,8 +39,20 @@ In this guide we will use the tool to create a simple event type for OpenEyes wh
    ```php
    'modules' => array(
        'gii'=>array(
-            'class'=>'system.gii.GiiModule',
+           'class'=>'system.gii.GiiModule',
            'password'=>'secret'
+       ),
+   ),
+   ```
+
+   If you are running the application within a VirtualBox VM (via Vagrant), you will need to add the default VirtualBox gateway (10.0.2.2) to the `ipFilters` array like so:
+
+   ```php
+   'modules' => array(
+       'gii'=>array(
+           'class'=>'system.gii.GiiModule',
+           'password'=>'secret',
+           'ipFilters'=>array('10.0.2.2')
        ),
    ),
    ```
