@@ -4,11 +4,11 @@ This process should work for Ubuntu machines:
 
 1. Install the dependencies for compiling:
 
-    sudo apt-get install build-essential qt4-qmake build-dep libxext-dev libfontconfig1-dev libfreetype6-dev libx11-dev libxcursor-dev libxext-dev libxfixes-dev libxft-dev libxi-dev libxrandr-dev libxrender-dev libjpeg-dev libpng-dev
+  sudo apt-get install build-essential qt4-qmake build-dep libxext-dev libfontconfig1-dev libfreetype6-dev libx11-dev libxcursor-dev libxext-dev libxfixes-dev libxft-dev libxi-dev libxrandr-dev libxrender-dev libjpeg-dev libpng-dev
 
 2. Check out the wkhtmltopdf repo from github:
 
-    git clone git@github.com:wkhtmltopdf/wkhtmltopdf.git
+  git clone git@github.com:wkhtmltopdf/wkhtmltopdf.git
 
 3. Initialise and update the submodules:
 
