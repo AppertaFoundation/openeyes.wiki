@@ -1,6 +1,6 @@
 # OpenEyes Installation Guide
 
-Updated: 18/02/2014
+Updated: 05/02/2015
 Against: OpenEyes v1.5
 
 This document details how to install OpenEyes on Ubuntu Linux.
@@ -113,9 +113,61 @@ default_storage_engine = INNODB
 # cp .htaccess.sample .htaccess
 </code></pre>
 
+**NB** If you plan to use apache 2.4.x you **must** modify the .htaccess file
+
+<pre><code>
+<IfVersion < 2.4.4>
+<IfModule filter_module>
+FilterDeclare   COMPRESS
+FilterProvider  COMPRESS  DEFLATE resp=Content-Type $text/html
+FilterProvider  COMPRESS  DEFLATE resp=Content-Type $text/css
+FilterProvider  COMPRESS  DEFLATE resp=Content-Type $text/plain
+FilterProvider  COMPRESS  DEFLATE resp=Content-Type $text/xml
+FilterProvider  COMPRESS  DEFLATE resp=Content-Type $text/x-component
+FilterProvider  COMPRESS  DEFLATE resp=Content-Type $application/javascript
+FilterProvider  COMPRESS  DEFLATE resp=Content-Type $application/json
+FilterProvider  COMPRESS  DEFLATE resp=Content-Type $application/xml
+FilterProvider  COMPRESS  DEFLATE resp=Content-Type $application/xhtml+xml
+FilterProvider  COMPRESS  DEFLATE resp=Content-Type $application/rss+xml
+FilterProvider  COMPRESS  DEFLATE resp=Content-Type $application/atom+xml
+FilterProvider  COMPRESS  DEFLATE resp=Content-Type $application/vnd.ms-fontobject
+FilterProvider  COMPRESS  DEFLATE resp=Content-Type $image/svg+xml
+FilterProvider  COMPRESS  DEFLATE resp=Content-Type $application/x-font-ttf
+FilterProvider  COMPRESS  DEFLATE resp=Content-Type $font/opentype
+FilterChain     COMPRESS
+FilterProtocol  COMPRESS  DEFLATE change=yes;byteranges=no
+</IfModule>
+</IfVersion>
+
+<IfVersion >= 2.4.4>
+<IfModule filter_module>
+FilterDeclare   COMPRESS
+FilterProvider  COMPRESS  DEFLATE "%{Content_Type} = 'text/html'"
+FilterProvider  COMPRESS  DEFLATE "%{Content_Type} = 'text/css'"
+FilterProvider  COMPRESS  DEFLATE "%{Content_Type} = 'text/plain'"
+FilterProvider  COMPRESS  DEFLATE "%{Content_Type} = 'text/xml'"
+FilterProvider  COMPRESS  DEFLATE "%{Content_Type} = 'text/x-component'"
+FilterProvider  COMPRESS  DEFLATE "%{Content_Type} = 'application/javascript'"
+FilterProvider  COMPRESS  DEFLATE "%{Content_Type} = 'application/json'"
+FilterProvider  COMPRESS  DEFLATE "%{Content_Type} = 'application/xml'"
+FilterProvider  COMPRESS  DEFLATE "%{Content_Type} = 'application/xhtml+xml'"
+FilterProvider  COMPRESS  DEFLATE "%{Content_Type} = 'application/rss+xml'"
+FilterProvider  COMPRESS  DEFLATE "%{Content_Type} = 'application/atom+xml'"
+FilterProvider  COMPRESS  DEFLATE "%{Content_Type} = 'application/vnd.ms-fontobject'"
+FilterProvider  COMPRESS  DEFLATE "%{Content_Type} = 'image/svg+xml'"
+FilterProvider  COMPRESS  DEFLATE "%{Content_Type} = 'image/x-icon'"
+FilterProvider  COMPRESS  DEFLATE "%{Content_Type} = 'application/x-font-ttf'"
+FilterProvider  COMPRESS  DEFLATE "%{Content_Type} = 'font/opentype'"
+FilterChain     COMPRESS
+FilterProtocol  COMPRESS  DEFLATE change=yes;byteranges=no
+</IfModule>
+</IfVersion>
+</pre></code>
+
 1. Copy the sample configuration file in place
 
 	<pre><code># cd /var/www/openeyes
+# mkdir protected/config/local/
 # cp protected/config/local/common.sample.php protected/config/local/common.php
 </code></pre>
 
@@ -194,6 +246,8 @@ ldap_dn
 1. Set world-writable permissions for the assets, cache and runtime directories
 
 	<pre><code># mkdir /var/www/openeyes/protected/runtime
+# mkdir /var/www/openeyes/cache
+# mkdir /var/www/openeyes/protected/cache
 # chmod 777 /var/www/openeyes/assets /var/www/openeyes/cache /var/www/openeyes/protected/cache /var/www/openeyes/protected/runtime
 </code></pre>
 
@@ -223,7 +277,7 @@ ldap_dn
 
 	<pre><code># cd /var/www/openeyes/protected/modules
 # git clone https://github.com/openeyes/Sample.git sample
-# cat /var/www/openeyes/protected/modules/sample/openeyes.sql | mysql -uroot -p -D openeyes
+# cat /var/www/openeyes/protected/modules/sample/sql/openeyes.sql | mysql -uroot -p -D openeyes
 </code></pre>
 
 	(Enter your MySQL root password at the password prompt)
