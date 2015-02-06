@@ -166,7 +166,7 @@ default_storage_engine = INNODB
 
 	<pre><code># cd /var/www/openeyes
 # mkdir protected/config/local/
-# cp protected/config/local/common.sample.php protected/config/local/common.php
+# cp protected/config/local.sample/common.sample.php protected/config/local/common.php
 </code></pre>
 
 1. Open the common.php file with your favourite text editor and set the database configuration at the top to the details of the database and mysql user account you created in step 6.
