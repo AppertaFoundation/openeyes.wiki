@@ -115,6 +115,7 @@ default_storage_engine = INNODB
 
 **NB** If you plan to use apache 2.4.x you **must** modify the .htaccess file
 
+<code><pre>
 `<IfVersion < 2.4.4>`
 `<IfModule filter_module>`
 `FilterDeclare   COMPRESS`
@@ -161,6 +162,7 @@ default_storage_engine = INNODB
 `FilterProtocol  COMPRESS  DEFLATE change=yes;byteranges=no`
 `</IfModule>`
 `</IfVersion>`
+</code></pre>
 
 1. Copy the sample configuration file in place
 
