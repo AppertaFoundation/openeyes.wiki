@@ -1,11 +1,11 @@
 # OpenEyes Installation Guide
 
 Updated: 05/02/2015
-Against: OpenEyes v1.5
+Against: OpenEyes v1.9
 
 This document details how to install OpenEyes on Ubuntu Linux.
 
-We recommend deploying OpenEyes on the LTS releases of Ubuntu Server, which at the time of writing is 12.04.  It is technically possible to deploy OpenEyes on any distribution of Linux but this is not currently supported by the OpenEyes core team.
+We recommend deploying OpenEyes on the LTS releases of Ubuntu Server, which at the time of writing is 14.04.  It is technically possible to deploy OpenEyes on any distribution of Linux but this is not currently supported by the OpenEyes core team.
 
 To start you will need a server with a fresh installation of Linux.  Make sure you get the server version of Ubuntu rather than the desktop version.  This is available from http://www.ubuntu.com/download/server/download.
 
@@ -102,15 +102,15 @@ default_storage_engine = INNODB
 # git submodule update
 </code></pre>
 
-1. Copy the example index.php file in place
+1. Rename the example index.php file in place
 
 	<pre><code># cd /var/www/openeyes
-# cp index.example.php index.php
+# mv index.example.php index.php
 </code></pre>
 
-1. Copy the sample .htaccess file in place
+1. Rename the sample .htaccess file in place
 	<pre><code># cd /var/www/openeyes
-# cp .htaccess.sample .htaccess
+# mv .htaccess.sample .htaccess
 </code></pre>
 
 
@@ -221,16 +221,16 @@ ldap_dn
 
 	Note that only the event type modules need to be added here, eyedraw provides widgets that the event type modules can use but isn’t an event type module itself and so doesn’t need to be included in this array.
 
-20. Optional: install the sample data module and import the sample data set.  
+20. Install the sample data module and import the sample data set.  
 
 	This is useful if you want to explore OpenEyes or develop modules but have no PAS system to import patient data from.  The base dataset doesn’t include any patients, but the sample data contains a set of random data which will allow you to use all parts of the application straight out of the box. 
 
 	<pre><code># cd /var/www/openeyes/protected/modules
 # git clone https://github.com/openeyes/Sample.git sample
-# cat /var/www/openeyes/protected/modules/sample/sql/openeyes.sql | mysql -uroot -p -D openeyes
+# cat /var/www/openeyes/protected/modules/sample/sql/openeyes.sql | mysql -uopeneyes -p -D openeyes
 </code></pre>
 
-	(Enter your MySQL root password at the password prompt)
+	(Enter your MySQL openeyes password at the password prompt)
 
 21. Run the migrations to set up the database schema
 
@@ -238,9 +238,9 @@ ldap_dn
 # ./yiic migrate
 </code></pre>
 
-	(Type yes at the prompt to confirm you want to apply the migrations. Note that if you imported the sample dataset in step 22 then there may not be any migrations to run at this point.)
+	(Type yes at the prompt to confirm you want to apply the migrations.)
 
-23. Optional: run module-specific migrations for the modules you want to use
+23. Run module-specific migrations for the modules you want to use
 
 	<pre><code># ./yiic migratemodules</code></pre>
 
@@ -267,8 +267,7 @@ ldap_dn
 
 25. Activate the mod_rewrite Apache module (IF NOT ALREADY DONE):
 
-	<pre><code># cd /etc/apache2/mods-enabled
-# ln -s ../mods-available/rewrite.load
+	<pre><code>#sudo a2enmod rewrite
 </code></pre>
 
 26. Enable the new site:
