@@ -25,7 +25,7 @@ The installation of Ubuntu Server itself is not covered by this document, but th
 
 1. Install graphic libraries for printing
 
-       <<code>> sudo apt-get install  wkhtmltopdf libjpeg62</code>
+       <code> sudo apt-get install  wkhtmltopdf libjpeg62</code>
 
 1. Install MySQL
 
