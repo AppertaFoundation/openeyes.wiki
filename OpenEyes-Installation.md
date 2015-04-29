@@ -23,6 +23,10 @@ The installation of Ubuntu Server itself is not covered by this document, but th
 
 	<code>$ sudo apt-get install libapache2-mod-php5 php5-cli php5-mysql php5-ldap</code>
 
+1. Install graphic libraries for printing
+
+       <<code>> sudo apt-get install  wkhtmltopdf libjpeg62</code>
+
 1. Install MySQL
 
 	<code>$ sudo apt-get install mysql-server</code>
