@@ -21,7 +21,7 @@ The installation of Ubuntu Server itself is not covered by this document, but th
 
 1. Install the Apache webserver and PHP
 
-	<code>$ sudo apt-get install libapache2-mod-php5 php5-cli php5-mysql php5-ldap</code>
+	<code>$ sudo apt-get install libapache2-mod-php5 php5-cli php5-mysql php5-ldap php5-curl php-xsl</code>
 
 1. Install graphic libraries for printing
 
