@@ -11,17 +11,11 @@ The following will all default to operating off the master branch, and assumes m
     cp .htaccess.sample .htaccess
 _optionally edit .htaccess to uncomment RewriteBase line_
 
-    git submodule init
-    git submodule update
-    cd protected/config/local
-    cp common.sample.php common.php
-_edit common.php to enter db credentials, and set the environment to dev if appropriate_
+Install composer from https://getcomposer.org/ and create the runtime folder with write for all
 
-    cd ../../
+    composer update
     mkdir runtime
     chmod a+w runtime
-    mkdir modules
-    cd modules
-    git clone git@github.com:openeyes/eyedraw.git
-    git clone git@github.com:openeyes/Sample.git sample
-    cat sample/sql/openeyes.sql | mysql -u openeyes -p openeyes
+_edit common.php to enter db credentials, and set the environment to dev if appropriate then import the sample data_
+
+    curl https://raw.githubusercontent.com/openeyes/Sample/master/sql/openeyes.sql | mysql openeyes
