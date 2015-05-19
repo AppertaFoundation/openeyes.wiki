@@ -12,7 +12,7 @@ This will create a virtual machine and provision it with the required software t
 vagrant ssh
 ```
 
-Once inside we can import the sample data and run the build
+Will open a connection to virtual machine. For windows users this process is slightly different, Vagrant provides details on the [process](https://github.com/Varying-Vagrant-Vagrants/VVV/wiki/Connect-to-Your-Vagrant-Virtual-Machine-with-PuTTY). Once inside we can import the sample data and run the build.
 
 ```
 cd /var/www/
