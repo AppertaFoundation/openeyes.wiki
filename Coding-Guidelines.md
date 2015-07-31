@@ -8,11 +8,8 @@ Note that these are *guidelines* not *rules*.  In some cases we are not currentl
 PHP
 ---
 
-* Code MUST use tabs for indenting, not spaces.
-* Excepting our indenting, we try to follow the PHP Framework Interoperability Group [PSR2 Coding Style Guide](https://github.com/php-fig/fig-standards/blob/master/accepted/PSR-2-coding-style-guide.md).
-* Variable names MUST be lower_underscore format
-* Model relation names MUST be camelCase format
-* When in doubt, do things the [Yii](http://www.yiiframework.com) way.
+The main modules have been checked by PHP CS code fixer to make sure everything is PSR-2 compliant however there are still many inconsistencies in the code in regard to style, particularly with the naming of variables. That said, PSR-2 guidelines where MUST is specified are adhered to and should be adhered to in all future code.
+
 * Code should be documented using [PHPDoc](http://www.phpdoc.org/).  
 * Where possible in the development of event type modules, call methods on inherited core code rather than reinventing things.  We will continue to improve these available methods.
 
@@ -20,7 +17,7 @@ HTML
 ----
 
 * As far as possible we are aiming at HTML5 compliance.  
-* The Moorfields implementation is currently targetted at and tested against webkit (Recent versions of Chrome and Safari) as this is what we are deployed to because of our need for a strong HTML5 implementation for EyeDraw.
+* The Moorfields implementation is currently targeted at and tested against webkit (Recent versions of Chrome and Safari) as this is what we are deployed to because of our need for a strong HTML5 implementation for EyeDraw.
 
 JavaScript
 ----------
