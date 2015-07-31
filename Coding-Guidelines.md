@@ -8,7 +8,7 @@ Note that these are *guidelines* not *rules*.  In some cases we are not currentl
 PHP
 ---
 
-The main modules have been checked by PHP CS code fixer to make sure everything is PSR-2 compliant however there are still many inconsistencies in the code in regard to style, particularly with the naming of variables. That said, PSR-2 guidelines where MUST is specified are adhered to and should be adhered to in all future code.
+The main modules have been checked by PHP CS code fixer to make sure everything is PSR-2 compliant however there are still many inconsistencies in the code in regard to style, particularly with the naming of variables and tab indentation in views. That said, PSR-2 guidelines where MUST is specified are adhered to and should be adhered to in all future code.
 
 * Code should be documented using [PHPDoc](http://www.phpdoc.org/).  
 * Where possible in the development of event type modules, call methods on inherited core code rather than reinventing things.  We will continue to improve these available methods.
