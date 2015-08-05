@@ -1,12 +1,12 @@
 ## Problems running composer during 'vagrant up'
 
-If you receive errors/warning about an outdated version of Guest Additions, a simple fix is to run this command:
+If you receive errors/warning about an outdated version of Guest Additions, a simple fix is to run this command on your host:
 
 ```
 vagrant plugin install vagrant-vbguest
 ```
 
-This will re-build guest additions on your guest VM to match your VM software version.
+This will re-build guest additions on your guest VM to match your VM software version. You should then be able to run vagrant up.
 
 
 If you get errors similar to this:
