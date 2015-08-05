@@ -21,3 +21,5 @@ ant develop
 ```
 
 This will mean that an instance of openeyes should be available at port 8888 on your localhost. http://localhost:8888.
+
+If you encounter problems, try looking at this [Start-Problems-With-Vagrant](https://github.com/openeyes/OpenEyes/wiki/Start-Problems-With-Vagrant}
