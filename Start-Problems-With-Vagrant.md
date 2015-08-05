@@ -49,7 +49,7 @@ More information is [Here](https://groups.google.com/forum/#!topic/vagrant-up/qX
 
 ## Database importing
 
-The sample database is blank. It is better to import the test database from release 1.11. You should drop the blank database before installing this one.
+The sample database is blank (containing table defs only). It is better to import the test database from release 1.11. You should drop the database and create a blank one before importing this file.
 ```
 wget https://raw.githubusercontent.com/openeyes/Sample/release/v1.11/sql/openeyes_testdata.sql
 mysql openeyes -uopeneyes -poe_test < openeyes_testdata.sql 
