@@ -1,23 +1,55 @@
-First check out the main [repository](https://github.com/openeyes/openeyes.git) and install [Vagrant](https://www.vagrantup.com/) and [VirtualBox](https://www.virtualbox.org/).
+# Problems running composer during 'vagrant up'
 
-Change directory to where the code is checked out and run
-
-```
-vagrant up
-```
-
-This will create a virtual machine and provision it with the required software to run OpenEyes.
+If you get errors similar to this:
 
 ```
-vagrant ssh
+Failed to download zendframework/zend-stdlib from source: Failed to clone git@github.com:zendframework/Component_ZendStdlib.git via git, https, ssh protocols, aborting.
+
+- git://github.com/zendframework/Component_ZendStdlib.git
+  fatal: remote error: 
+    Repository not found.
+
+- https://github.com/zendframework/Component_ZendStdlib.git
+  fatal: Authentication failed
+
+- git@github.com:zendframework/Component_ZendStdlib.git
+  Warning: Permanently added 'github.com,192.30.252.129' (RSA) to the list of known hosts.
+  Permission denied (publickey).
+  fatal: The remote end hung up unexpectedly
+
+    Now trying to download from dist
+  - Installing zendframework/zend-stdlib (2.2.10)
+    Downloading: Connecting...
+
+                                                                                                                                                     
+  [Composer\Downloader\TransportException]                                                                                                           
+  The "https://api.github.com/repos/zendframework/Component_ZendStdlib/zipball/69f7b2d620794482b9b355fa25376a5cc759ac22" file could not be download  
+  ed (HTTP/1.1 404 Not Found)                                                                                                                        
 ```
 
-Will open a connection to virtual machine. For windows users this process is slightly different, Vagrant provides details on the [process](https://github.com/Varying-Vagrant-Vagrants/VVV/wiki/Connect-to-Your-Vagrant-Virtual-Machine-with-PuTTY). Once inside we can import the sample data and run the build.
+
+You should run the following commands:                                                                                                                                                     
 
 ```
-cd /var/www/
-curl https://raw.githubusercontent.com/openeyes/Sample/master/sql/openeyes.sql | mysql openeyes -uopeneyes -poe_test
+cd /var/www
+./composer.phar update
+sudo mv composer.phar /usr/bin/composer
 ant develop
 ```
 
-This will mean that an instance of openeyes should be available at port 8888 on your localhost. http://localhost:8888.
+
+# Permissions errors on /assets directory on OS X
+
+If you are having problems with the assets directory (write permissions), delete the /assets directory on the host and re-create it with 777 permissions, then reload the website. If the assets within the directory subsequently have 501:dialout permissions/ownership, this is a problem with NFS. It can be cured by deleting and re-creating the /assets directory, chown to root:0 and set permissions 777 (all on the host), then run 
+```
+vagrant reload
+```
+
+# Database importing
+
+The sample database is blank. It is better to import the test database from release 1.11. You should drop the blank database before installing this one.
+```
+wget https://raw.githubusercontent.com/openeyes/Sample/release/v1.11/sql/openeyes_testdata.sql
+mysql openeyes -uopeneyes -poe_test < openeyes_testdata.sql 
+```
+
