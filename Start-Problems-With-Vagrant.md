@@ -37,7 +37,7 @@ Failed to download zendframework/zend-stdlib from source: Failed to clone git@gi
 ```
 
 
-You should run the following commands:                                                                                                                                                     
+You should run the following commands within the host (vagrant ssh will give you a shell on the vm):                                                                                                                                                     
 
 ```
 cd /var/www
