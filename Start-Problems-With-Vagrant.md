@@ -1,4 +1,4 @@
-# Problems running composer during 'vagrant up'
+## Problems running composer during 'vagrant up'
 
 If you get errors similar to this:
 
@@ -38,14 +38,16 @@ ant develop
 ```
 
 
-# Permissions errors on /assets directory on OS X
+## Permissions errors on /assets directory on OS X
 
 If you are having problems with the assets directory (write permissions), delete the /assets directory on the host and re-create it with 777 permissions, then reload the website. If the assets within the directory subsequently have 501:dialout permissions/ownership, this is a problem with NFS. It can be cured by deleting and re-creating the /assets directory, chown to root:0 and set permissions 777 (all on the host), then run 
 ```
 vagrant reload
 ```
 
-# Database importing
+More information is [Here](https://groups.google.com/forum/#!topic/vagrant-up/qXXJ-AQuKQM)
+
+## Database importing
 
 The sample database is blank. It is better to import the test database from release 1.11. You should drop the blank database before installing this one.
 ```
