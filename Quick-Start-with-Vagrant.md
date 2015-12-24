@@ -3,6 +3,8 @@
 As of release 1.12, installation is performed from the oe_installer repository. Please refer to the README file there for more information.
 
 
+-------------------------------------------
+
 
 First check out the main [repository](https://github.com/openeyes/openeyes.git) and install [Vagrant](https://www.vagrantup.com/) and [VirtualBox](https://www.virtualbox.org/).
 
