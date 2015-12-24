@@ -1,3 +1,9 @@
+**PLEASE NOTE**
+This document has been deprecated. As of release 1.12, installation takes place from the oe_installer repository. Please see the README file there for installation details.
+
+
+
+
 # OpenEyes Installation Guide
 
 Updated: 05/02/2015
