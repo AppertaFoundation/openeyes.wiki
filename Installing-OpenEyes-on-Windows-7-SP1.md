@@ -1,3 +1,9 @@
+**PLEASE NOTE:**
+
+This installation guide is deprecated. The only supported method for running under windows is to run virtual machine software, and configure an Ubuntu server within that. Full details are in the README of the oe_installer repository.
+
+
+
 ##Introduction
 
 This document gives instructions for setting up a test / development environment of OpenEyes running on Windows 7 SP1.
