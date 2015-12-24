@@ -1,3 +1,8 @@
+**NOTE: THIS DOCUMENT IS DEPRECATED**
+Please refer to the readme file in the oe_installer repository for up-to-date information, as of release 1.12.
+
+
+
 This document is intended as a quick start guide to setting up a basic openeyes installation for development. Fully expanded documentation is available on the [OpenEyes Website](http://www.openeyes.org.uk)
 
 It assumes the reader has a webserver and mysql server setup, and simply wants to set up an instance of OpenEyes.
