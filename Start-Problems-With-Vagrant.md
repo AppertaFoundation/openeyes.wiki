@@ -1,3 +1,12 @@
+**THIS DOCUMENT IS DEPRECATED**
+
+As of release 1.12, installation is performed from the oe_installer repository. Please refer to the README file there for more information.
+
+
+-------------------------------------------
+
+
+
 ## Problems running composer during 'vagrant up'
 
 If you receive errors/warning about an outdated version of Guest Additions, a simple fix is to run this command on your host:
