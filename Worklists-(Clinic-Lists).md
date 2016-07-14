@@ -4,6 +4,8 @@ _Note Worklist functionality is forthcoming under the feature/worklists branch. 
 
 Worklist functionality has been introduced to provide the ability to create lists of patients that users can easily access from the front of OpenEyes. It takes two guises, that of manual worklists that can be managed by individual users, and automatic worklists, which requires a integration work with external systems to populate worklist(s) with patients.
 
+Please also take a look at the [roadmap discussion](https://github.com/openeyes/OpenEyes/wiki/Worklist-Future-functionality) page to see what's missing or under consideration.
+
 # Manual Worklists
 
 This functionality has not been completed at the present time, and the functionality is stubbed out in the code base. This will be developed in the future if sufficient demand arises.
