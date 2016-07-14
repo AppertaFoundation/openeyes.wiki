@@ -18,7 +18,7 @@ We should be able to end an automatic worklist so that no more worklist instance
 
 When many worklist definitions are quite similar (using the same attribute with different values as primary driver to distinguish them), a clone mechanism would be extremely useful.
 
-#### Delete Patient from Wordlist
+#### Delete Patient from Worklist
 
 A manual intervention for removing patients through the admin interface rather than needing to construct a PASAPI delete request.
 
