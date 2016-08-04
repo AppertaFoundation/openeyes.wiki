@@ -3,7 +3,7 @@ OpenEyes coding guidelines
 
 We recommend that third party developers follow the same house style used by the core team for coding, to ensure consistency.  These are some very basic guidelines that we will add to as required.
 
-Note that these are *guidelines* not *rules*.  In some cases we are not currently in line with these in the core code, but we're heading towards these ourselves.  In addition to encouraging consistency, the guidelines are likely to form part of our process when reviewing third party code for inclusion in the core via a pull request.
+In some cases we are not currently in line with these in the core code, but we're heading towards these ourselves.  In addition to encouraging consistency, the guidelines are likely to form part of our process when reviewing third party code for inclusion in the core via a pull request.
 
 PHP
 ---
@@ -12,6 +12,8 @@ The main modules have been checked by PHP CS code fixer to make sure everything 
 
 * Code should be documented using [PHPDoc](http://www.phpdoc.org/).  
 * Where possible in the development of event type modules, call methods on inherited core code rather than reinventing things.  We will continue to improve these available methods.
+
+_**Note** In the past, the standard has been to indent code with tabs, but this inconsistency with the PSR-2 standards makes little sense. As such, all new code should be indented with spaces as per PSR-2. Where old code has not been corrected yet, please follow the old indentation approach. If you do re-format code, please ensure the change is committed separately from any functional change._
 
 HTML
 ----
@@ -22,7 +24,8 @@ HTML
 JavaScript
 ----------
 
-* Avoid relying on DOM selectors which may be fragile (e.g. an element's relative position). Ideally there should be a distinction between CSS classes which are used for control (javascript) and styling. 
+* Avoid relying on DOM selectors which may be fragile (e.g. an element's relative position). 
+* There should be a distinction between CSS classes which are used for control (javascript) and styling. 
 
 See also
 --------
