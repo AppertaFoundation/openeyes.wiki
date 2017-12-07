@@ -1,7 +1,7 @@
 OpenEyes wiki
 =============
 
-Welcome to the OpenEyes wiki. Long neglected, but hopefully somewhere that will become a more useful repository of knowledge as time marches on. 
+Welcome to the OpenEyes wiki. Some information is currently out of date, but is still a good starting point
 
 * [Quick Start](wiki/Quick-Start) - a quick start guide to development
 * [Coding Guidelines](wiki/Coding-Guidelines)
