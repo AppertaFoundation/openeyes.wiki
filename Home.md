@@ -1,6 +1,6 @@
 
 > **NOTE:** Much of this wiki is currently out of date and should not be relied upon.
-> If you would like to volunteer to update the Wiki, please contact info@apperta.org
+> If you would like to volunteer to update the Wiki, please contact openeyes@apperta.org
 
 OpenEyes wiki
 =============
