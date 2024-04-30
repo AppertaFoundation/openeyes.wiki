@@ -1,1 +1,0 @@
-Please see https://hub.docker.com/r/appertaopeneyes/web-allin1 for simple setup instructions
