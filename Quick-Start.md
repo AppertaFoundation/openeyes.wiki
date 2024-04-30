@@ -1,1 +1,0 @@
-Please see https://cloud.docker.com/u/appertaopeneyes/repository/docker/appertaopeneyes/web-allin1 for our ready-made docker container. This is the fastest (and recommended) way to get up and running with OpenEyes
