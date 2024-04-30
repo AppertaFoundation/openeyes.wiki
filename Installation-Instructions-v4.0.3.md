@@ -25,9 +25,7 @@ We recommend that the non-root user you create is 'openeyes', if you do not foll
 * The Ubuntu system is up to date and appropriate local user rights have been created and granted. 
 * You are logged into the system via ssh or a direct terminal as your non-root user 'openeyes' and that you are a member of the sudo group (which should be default).
 
-### 2.X Apache2 Web Server
-============= 
-
+#### 2.X Apache2 Web Server
 
 Install Apache2 web server: 
 
