@@ -1,15 +1,15 @@
-# OE Install 4.0.3 +
+# OpenEyes™ Install 4.0.3 +
 
 This document provides install instructions of OE 4.0.3 in simple to follow steps. 
 
-**OpenEyes Version 4.0.3 must be installed before its possible to update to later versions.** 
-This is due to the import requirement for DM+D data in 4.0, which needs to be in place before the migrations in later version can run. OpenEyes default implementation uses Apache2 Web Server, MariaDB and PHP. It is expected the user has some familiarity with these services.
+**OpenEyes™ Version 4.0.3 must be installed before its possible to update to later versions.** 
+This is due to the import requirement for DM+D data in 4.0, which needs to be in place before the migrations in later version can run. OpenEyes™ default implementation uses Apache2 Web Server, MariaDB and PHP. It is expected the user has some familiarity with these services.
 
-**OpenEyes v4.0.3 requires a minimum of 4GB of RAM to run the dmd-import script successfully.** 
+**OpenEyes™ v4.0.3 requires a minimum of 4GB of RAM to run the dmd-import script successfully.** 
 
 ## Important information
 
-The documentation below details how to install OpenEyes on an Linux [Ubuntu server](https://ubuntu.com/download/server) Version 20.04.6.
+The documentation below details how to install OpenEyes™ on an Linux [Ubuntu server](https://ubuntu.com/download/server) Version 20.04.6.
 
 ---
 
@@ -444,4 +444,4 @@ sudo a2ensite openeyes \
 && echo "Success"
 ```
 
-You should now be able to see the OpenEyes login screen from the http://hostname/ where hostname is the DNS name or IP address of your server/vm. Assuming you have used the sample database, the default user account is 'admin' with password 'admin'. 
+You should now be able to see the OpenEyes™ login screen from the http://hostname/ where hostname is the DNS name or IP address of your server/vm. Assuming you have used the sample database, the default user account is 'admin' with password 'admin'. 
