@@ -25,7 +25,8 @@ We recommend that the non-root user you create is 'openeyes', if you do not foll
 * The Ubuntu system is up to date and appropriate local user rights have been created and granted. 
 * You are logged into the system via ssh or a direct terminal as your non-root user 'openeyes' and that you are a member of the sudo group (which should be default).
 
-### 2.X Apache2 Web Server 
+### 2.X Apache2 Web Server
+============= 
 
 
 Install Apache2 web server: 
@@ -88,6 +89,7 @@ Success
 ---
 
 ### Install PHP and OpenEyes Dependencies
+=============
 
 OpenEyes Version 4.0.3 requires PHP 7.4 and several associated dependencies to be installed. 
 
@@ -156,6 +158,7 @@ Success
 ---
 
 ## MariaDb
+=============
 
 While MariaDb is the default database used with OpenEyes, its possible to use other SQL databases. 
 
@@ -244,6 +247,7 @@ mysql --host=<IP or host> --user=openeyes --password=openeyes --database=openeye
 ---
 
 ## Install OpenEyes v4.0.3
+=============
 
 - Git clone OpenEyes code from github to the /var/www/ folder: 
 
