@@ -422,6 +422,7 @@ cd /var/www/openeyes/protected/ \
 && sudo php yiic migratemodules --interactive=0 \ 
 && echo "Success"
 ```
+The DM+D import can take up to five minutes to complete. 
 
 **Note, this step must be completed for v4.0.3 but can be repeated for any v4 following v4.0.3 by checking out the relevant version and replacing the version number in the following:**
 
