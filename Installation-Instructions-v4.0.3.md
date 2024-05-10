@@ -430,7 +430,7 @@ sudo /usr/sbin/mysqld & \
 && sleep 5 \
      && sudo git config --global --add safe.directory /var/www/openeyes \
 && cd /var/www/openeyes/protected/ \
-&& git checkout -f **v4.X.X** \
+&& git checkout -f v4.X.X \
 && sudo php yiic migrate --interactive=0 \ 
 && sudo php yiic migratemodules --interactive=0 \
 && sudo mysqladmin -uroot shutdown \
