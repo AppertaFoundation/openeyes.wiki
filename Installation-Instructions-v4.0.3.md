@@ -218,7 +218,7 @@ mysql --host=<IP or host> --user=openeyes --password=openeyes --database=openeye
 
 **Download the sample DB from**: 
 
-https://github.com/AppertaFoundation/Sample/tree/master/sql
+https://github.com/AppertaFoundation/openeyes-sample-db/tree/release/4.0.3
 
 Extract the zip file onto the server. 
 
