@@ -396,6 +396,48 @@ cd /var/www/openeyes/protected/ \
 
 ---
 
+Install DM+D (v4.0.3 only) 
+
+Download the latest release from [TRUD](https://isd.digital.nhs.uk/trud/user/guest/group/0/pack/6/subpack/24/releases) 
+
+Import the DMD Data to the '/var/www/openeyes/protected/data/dmd_data' folder
+
+```
+cd /var/www/openeyes/protected/data/dmd_data \
+    && unzip /dmd.zip
+```
+
+Run the migrations to set up the database scheme using the following command
+
+```
+sudo /usr/sbin/mysqld & \
+&& sleep 5 \ 
+     && sudo git config --global --add safe.directory /var/www/openeyes \
+     && cd /var/www/openeyes/protected/ \
+     && sudo php yiic migrate --interactive=0 \ 
+     && sudo php yiic migratemodules --interactive=0 \
+     && sudo mysqladmin -uroot shutdown \
+cd /var/www/openeyes/protected/ \
+&& sudo dmd-import.sh --interactive=0 \
+&& sudo php yiic migratemodules --interactive=0 \ 
+&& echo "Success"
+```
+
+**Note, this step must be completed for v4.0.3 but can be repeated for any v4 following v4.0.3 by checking out the relevant version and replacing the version number in the following:**
+
+```
+sudo /usr/sbin/mysqld & \
+&& sleep 5 \
+     && sudo git config --global --add safe.directory /var/www/openeyes \
+&& cd /var/www/openeyes/protected/ \
+&& git checkout -f **v4.X.X** \
+&& sudo php yiic migrate --interactive=0 \ 
+&& sudo php yiic migratemodules --interactive=0 \
+&& sudo mysqladmin -uroot shutdown \
+&& echo "Success"
+```
+
+---
 Create and configure the Apache vhost to load from /var/www/openeyes the vhost should be created as '/etc/apache2/sites-available/openeyes.conf'
 
 Open this file and add the following content: 
