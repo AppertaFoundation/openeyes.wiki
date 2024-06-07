@@ -268,7 +268,7 @@ cd /var/www/openeyes \
 Make the local user the owner of the www/openeyes folder: 
 
 ```
-sudo chown -R openeyes:openeyes \
+sudo chown -R openeyes:openeyes /var/www/openeyes \
 && echo "Success"
 ```
 
@@ -340,7 +340,7 @@ Clone the Eyedraw module to /var/www/openeyes/protected/modules/
 ```
 git clone https://github.com/AppertaFoundation/eyedraw.git /var/www/openeyes/protected/modules/eyedraw \
 && cd /var/www/openeyes/protected/modules/eyedraw \
-&& git checkout v4.0.3 \
+&& git checkout feature/merge-v4.0.3 \
 && echo "Success"
 ```
 
@@ -384,16 +384,6 @@ cd /var/www/openeyes/protected/ \
 && sudo php yiic migratemodules --interactive=0 \
 && echo "Success"
 ```
-
----
-
-```
-cd /var/www/openeyes/protected/ \
-&& sudo php yiic migrate --interactive=0 \
-&& sudo php yiic migratemodules --interactive=0 \
-&& echo "Success"
-```
-
 ---
 
 Install DM+D (v4.0.3 only) 
@@ -418,7 +408,7 @@ sudo /usr/sbin/mysqld & \
      && sudo php yiic migratemodules --interactive=0 \
      && sudo mysqladmin -uroot shutdown \
 cd /var/www/openeyes/protected/ \
-&& sudo dmd-import.sh --interactive=0 \
+&& sudo scripts/dmd-import.sh --interactive=0 \
 && sudo php yiic migratemodules --interactive=0 \ 
 && echo "Success"
 ```
