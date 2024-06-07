@@ -252,7 +252,7 @@ mysql --host=<IP or host> --user=openeyes --password=openeyes --database=openeye
 ```
 sudo git clone https://github.com/AppertaFoundation/openeyes.git /var/www/openeyes \
 && cd /var/www/openeyes \
-&& sudo git checkout v4.0.3 \
+&& sudo git checkout feature/merge-v4.0.3 \
 && echo "Success"
 ```
 
@@ -340,7 +340,7 @@ Clone the Eyedraw module to /var/www/openeyes/protected/modules/
 ```
 git clone https://github.com/AppertaFoundation/eyedraw.git /var/www/openeyes/protected/modules/eyedraw \
 && cd /var/www/openeyes/protected/modules/eyedraw \
-&& git checkout feature/merge-v4.0.3 \
+&& git checkout v4.0.3 \
 && echo "Success"
 ```
 
