@@ -89,7 +89,7 @@ Success
 ### Install PHP and OpenEyes Dependencies
 =============
 
-OpenEyes Version 4.0.3 requires PHP 7.4 and several associated dependencies to be installed. 
+OpenEyes Version 4.0.4 requires PHP 7.4 and several associated dependencies to be installed. 
 
 ```
 sudo apt-get update -y \
@@ -170,7 +170,7 @@ sudo apt install -y docker.io \
 
 Details on how to install MariaDb can found at the following link: https://hub.docker.com/_/mariadb
 
-MariaDb 10.4 is required for OpenEyes Version 4.0.3
+MariaDb 10.4 is required for OpenEyes Version 4.0.4
 
 Once MariaDb or an alternative has been installed, access the service and create a user and database. 
 
@@ -244,7 +244,7 @@ mysql --host=<IP or host> --user=openeyes --password=openeyes --database=openeye
 
 ---
 
-## Install OpenEyes v4.0.3
+## Install OpenEyes v4.0.4
 =============
 
 - Git clone OpenEyes code from github to the /var/www/ folder: 
@@ -252,7 +252,7 @@ mysql --host=<IP or host> --user=openeyes --password=openeyes --database=openeye
 ```
 sudo git clone https://github.com/AppertaFoundation/openeyes.git /var/www/openeyes \
 && cd /var/www/openeyes \
-&& sudo git checkout feature/merge-v4.0.3 \
+&& sudo git checkout release/v4.0.4 \
 && echo "Success"
 ```
 
@@ -376,7 +376,7 @@ npm install sortablejs \
 && echo "Success" 
 ```
 
-Run the OpenEyes v4.0.3 migrations: 
+Run the OpenEyes v4.0.4 migrations: 
 
 ```
 cd /var/www/openeyes/protected/ \
@@ -386,7 +386,7 @@ cd /var/www/openeyes/protected/ \
 ```
 ---
 
-Install DM+D (v4.0.3 only) 
+Install DM+D (v4.0.4 only) 
 
 Download the latest release from [TRUD](https://isd.digital.nhs.uk/trud/user/guest/group/0/pack/6/subpack/24/releases) 
 
@@ -414,14 +414,19 @@ cd /var/www/openeyes/protected/ \
 ```
 The DM+D import can take up to five minutes to complete. 
 
-**Note, this step must be completed for v4.0.3 but can be repeated for any v4 following v4.0.3 by checking out the relevant version and replacing the version number in the following:**
+---
+
+## Install OpenEyes v4.2
+=============
+
+**Note, this step must be completed for v4.0.4 but can be repeated for any v4 following v4.0.4 by checking out the relevant version and replacing the version number as follows:**
 
 ```
 sudo /usr/sbin/mysqld & \
 && sleep 5 \
      && sudo git config --global --add safe.directory /var/www/openeyes \
 && cd /var/www/openeyes/protected/ \
-&& git checkout -f v4.X.X \
+&& git checkout -f release/v4.2 \
 && sudo php yiic migrate --interactive=0 \ 
 && sudo php yiic migratemodules --interactive=0 \
 && sudo mysqladmin -uroot shutdown \
