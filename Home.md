@@ -1,9 +1,9 @@
-OpenEyes™ wiki
+OpenEyes™ Wiki
 =============
 
 Welcome to the OpenEyes™ wiki. This site contains the basic installation instructions for OpenEyes™. 
 
-[Installation Instructions](https://github.com/AppertaFoundation/openeyes/wiki/Installation-Instructions-v4.0.3) 
+[v4.2 Installation Instructions](https://github.com/AppertaFoundation/openeyes/wiki/Installation-Instructions-v4.2) 
 
 Project Overview
 ================
