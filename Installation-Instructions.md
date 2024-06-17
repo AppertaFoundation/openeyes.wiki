@@ -1,6 +1,6 @@
 # OpenEyes™ Install 4.0.3 +
 
-This document provides install instructions of OE 4.0.3 in simple to follow steps. 
+This document provides install instructions of OE 4.0.3+ in simple to follow steps. 
 
 **OpenEyes™ Version 4.0.3 must be installed before its possible to update to later versions.** 
 This is due to the import requirement for DM+D data in 4.0, which needs to be in place before the migrations in later version can run. OpenEyes™ default implementation uses Apache2 Web Server, MariaDB and PHP. It is expected the user has some familiarity with these services.
