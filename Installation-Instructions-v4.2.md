@@ -309,7 +309,8 @@ $config = array(
                 'emulatePrepare' => true,
                 'charset' => 'utf8',
                 'schemaCachingDuration' => 300,
-        ),	
+        ),
+   ),	
 ```
 
 Update the .htaccess file /var/www/openeyes/.htaccess
