@@ -448,7 +448,7 @@ sudo unlink /etc/apache2/sites-enabled/000-default.conf \
 Update openeyes.conf with the following: 
 
 ```
-sudo nano /etc/apache2/sites-avaialble/openeyes.conf
+sudo nano /etc/apache2/sites-available/openeyes.conf
 
 ```
 
