@@ -332,6 +332,8 @@ IndexIgnore /
 Create the following cache directories: 
 
 ```
+mkdir -p /var/www/openeyes/cache \
+mkdir -p /var/www/openeyes/protected/cache \
 mkdir -p /var/www/openeyes/assets \
 && chmod -R 755 /var/www/openeyes/assets
 ```
@@ -473,7 +475,7 @@ Add the following content:
 Give www-data (apache2 default user) access rights to the /var/www/openeyes folder: 
 
 ```
-sudo chown -R www-data:www-data  /var/www/openeyes/assets \
+sudo chown -R www-data:www-data  /var/www/openeyes \
 && echo "Success"
 ```
 
