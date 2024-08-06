@@ -265,7 +265,7 @@ cd /var/www/openeyes \
 && echo "Success"
 ```
 
-Make the local user the owner of the www/openeyes folder: 
+Make the **local user** the owner of the www/openeyes folder, replace "openeyes" with your local user name: 
 
 ```
 sudo chown -R openeyes:openeyes /var/www/openeyes \
