@@ -391,7 +391,7 @@ Install DM+D (v4.0.4 only)
 
 Download the latest release from [TRUD](https://isd.digital.nhs.uk/trud/user/guest/group/0/pack/6/subpack/24/releases) 
 
-Import the DMD Data to the '/var/www/openeyes/protected/data/dmd_data' folder
+Import the all of the files from the subfolder in the DM+D download, to the '/var/www/openeyes/protected/data/dmd_data' folder
 
 ```
 cd /var/www/openeyes/protected/data/dmd_data \
