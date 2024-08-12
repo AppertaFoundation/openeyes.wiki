@@ -64,7 +64,7 @@ sudo systemctl reload apache2 \
 
 You should now be able to see the OpenEyes™ login screen from the http://hostname/ where hostname is the DNS name or IP address of your server/vm. Assuming you have used the sample database, the default user account is 'admin' with password 'admin'.
 
-## Post-update steps
+# Post-update steps
 
 1. Due to the retirement of the drops element, you now need to configure drops for the new Drug Administration Element / Event. To do this:
 	- Go to Admin->Drugs->Drug Sets
