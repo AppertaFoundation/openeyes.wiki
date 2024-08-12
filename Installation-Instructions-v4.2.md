@@ -145,7 +145,10 @@ Success
 (optional) Install MariaDb Client Core:
 
 ```
-sudo apt install -y mariadb-client-core-10.* \
+sudo apt update \
+&& sudo apt install -y mariadb-client-core-10.* \
+&& sudo apt install mariadb-server \
+&& sudo mysql_secure_installation \
 && echo "Success"
 ```
 *Expected result*
@@ -210,6 +213,12 @@ Grant ALL privileges (caution, for development only):
 GRANT ALL PRIVILEGES ON *.* TO 'openeyes'@'%';
 ```
 
+Flush privileges: 
+
+```
+FLUSH PRIVILEGES; 
+```
+
 Test database connection:
 
 ```
@@ -218,14 +227,16 @@ mysql --host=<IP or host> --user=openeyes --password=openeyes --database=openeye
 
 **Download the sample DB from**: 
 
-https://github.com/AppertaFoundation/openeyes-sample-db/raw/release/4.0.3/sql/sample_db.zip
+```
+wget https://github.com/AppertaFoundation/openeyes-sample-db/raw/release/4.0.3/sql/sample_db.zip
+```
 
-Extract the zip file onto the server. 
+Manually extract the zip file onto the server. 
 
 Import the sample db to the openeyes database (you will be prompted for the password)
 
 ```
-mysql --host=<IP or host> --user openeyes --password=openeyes --database openeyes < openeyes_sample_data.sql \
+mysql --host=<IP or host> --user openeyes --password=openeyes --database openeyes < sample_db \
 && echo "Success"
 ```
 
@@ -252,7 +263,7 @@ mysql --host=<IP or host> --user=openeyes --password=openeyes --database=openeye
 ```
 sudo git clone https://github.com/AppertaFoundation/openeyes.git /var/www/openeyes \
 && cd /var/www/openeyes \
-&& sudo git checkout release/v4.0.4 \
+&& sudo git checkout v4.0.4 \
 && echo "Success"
 ```
 
@@ -404,17 +415,18 @@ Run the migrations to set up the database scheme using the following command
 
 ```
 sudo /usr/sbin/mysqld & \
-&& sleep 5 \ 
-     && sudo git config --global --add safe.directory /var/www/openeyes \
-     && cd /var/www/openeyes/protected/ \
-     && sudo php yiic migrate --interactive=0 \ 
-     && sudo php yiic migratemodules --interactive=0 \
-     && sudo mysqladmin -uroot shutdown \
-cd /var/www/openeyes/protected/ \
-&& sudo scripts/dmd-import.sh --interactive=0 \
-&& sudo php yiic migratemodules --interactive=0 \ 
-&& echo "Success"
+sleep 5 && { \
+    sudo git config --global --add safe.directory /var/www/openeyes && \
+    cd /var/www/openeyes/protected/ && \
+    sudo php yiic migrate --interactive=0 && \
+    sudo php yiic migratemodules --interactive=0; \
+    cd /var/www/openeyes/protected/ && \
+    sudo scripts/dmd-import.sh --interactive=0 && \
+    sudo php yiic migratemodules --interactive=0 && \
+    echo "Success"; \
+}
 ```
+
 The DM+D import can take up to five minutes to complete. 
 
 ---
@@ -426,13 +438,25 @@ The DM+D import can take up to five minutes to complete.
 
 ```
 sudo /usr/sbin/mysqld & \
-&& sleep 5 \
-     && sudo git config --global --add safe.directory /var/www/openeyes \
-&& cd /var/www/openeyes/protected/ \
-&& git checkout -f release/v4.2 \
-&& sudo php yiic migrate --interactive=0 \ 
-&& sudo php yiic migratemodules --interactive=0 \
-&& sudo mysqladmin -uroot shutdown \
+sleep 5 && { \
+    sudo git config --global --add safe.directory /var/www/openeyes && \
+    cd /var/www/openeyes/protected/ && \
+    sudo php yiic migrate --interactive=0 && \
+    sudo php yiic migratemodules --interactive=0; \
+    cd /var/www/openeyes/protected/ && \
+    sudo scripts/dmd-import.sh --interactive=0 && \
+    sudo php yiic migratemodules --interactive=0 && \
+    echo "Success"; \
+}
+```
+
+Following this step, if there are issues connecting to your local MySQL server through socket "/tmp/mysql.sock", run the following: 
+
+```
+sudo systemctl start mariadb \
+&& sudo systemctl enable mariadb \
+&& sudo systemctl start mysql \
+&& sudo systemctl enable mysql \
 && echo "Success"
 ```
 
@@ -444,7 +468,6 @@ Open this file and add the following content:
 ```
 sudo unlink /etc/apache2/sites-enabled/000-default.conf \
 && sudo cp /etc/apache2/sites-available/000-default.conf /etc/apache2/sites-available/openeyes.conf 
-
 ```
 
 Update openeyes.conf with the following: 
