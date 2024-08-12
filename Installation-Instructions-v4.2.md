@@ -505,8 +505,9 @@ sudo chown -R www-data:www-data  /var/www/openeyes \
 Set openeyes as the new site for Apache2 and restart the Apache2 
 
 ```
-sudo a2ensite openeyes \
-&& sudo apache2ctl restart \
+sudo systemctl reload apache2 \
+&& sudo systemctl start mariadb \
+&& sudo systemctl enable mariadb \
 && echo "Success"
 ```
 
