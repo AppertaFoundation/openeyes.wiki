@@ -37,7 +37,13 @@ sudo apt-get install -y npm nodejs \
 && echo "Success"
 ```
 
+Install libnss 
 
+```
+apt-get install libnss libxss1 libasound2 php-soap \
+&& cd /var/www/openeyes/ \
+&& composer update
+```
 ## Install latest v5.0 release
 
 ```
