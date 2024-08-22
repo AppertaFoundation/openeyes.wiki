@@ -231,7 +231,7 @@ mysql --host=<IP or host> --user=openeyes --password=openeyes --database=openeye
 wget https://github.com/AppertaFoundation/openeyes-sample-db/raw/release/4.0.3/sql/sample_db.zip
 ```
 
-Manually extract the zip file onto the server. 
+Manually extract the zip file onto the server. The file is compressed with gzip. You can unzip it with zcat or just rename it to .gz and use gunzip to decompress the file.
 
 Import the sample db to the openeyes database (you will be prompted for the password)
 
@@ -439,14 +439,13 @@ The DM+D import can take up to five minutes to complete.
 ```
 sudo /usr/sbin/mysqld & \
 sleep 5 && { \
-    sudo git config --global --add safe.directory /var/www/openeyes && \
-    cd /var/www/openeyes/protected/ && \
-    sudo php yiic migrate --interactive=0 && \
-    sudo php yiic migratemodules --interactive=0; \
-    cd /var/www/openeyes/protected/ && \
-    sudo scripts/dmd-import.sh --interactive=0 && \
-    sudo php yiic migratemodules --interactive=0 && \
-    echo "Success"; \
+    sudo git config --global --add safe.directory /var/www/openeyes \
+    && cd /var/www/openeyes/protected/ \
+    && git checkout -f v4.2.0 \
+    && sudo php yiic migrate --interactive=0 \
+    && sudo php yiic migratemodules --interactive=0 \
+    && sudo mysqladmin -uroot shutdown \
+    && echo "Success"; \
 }
 ```
 
