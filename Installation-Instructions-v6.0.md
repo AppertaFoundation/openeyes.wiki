@@ -3,12 +3,12 @@ title: OpenEyes™ Install v6
 tags: OpenEyes, OE, Install, v6.0
 ---
 
-# OpenEyes™ Install v6.0
+# OpenEyes™ Install v6
 
 This document provides install instructions of OpenEyes™ v6 in simple to follow steps. It outlines two install routes
 
-- an [upgrade](#OpenEyes-v6.8.0-Install-(Upgrade)) for users of v4.2 or v5, this includes some required post-update steps. 
-- or a [fresh install](#OpenEyes-Fresh-Install) of v6
+- an [upgrade](#openeyes-v6-install-upgrade) for users of v4.2 or v5, this includes some required post-update steps. 
+- or a [fresh install](#install-openeyes-v6) of v6
 
 Please also review the [general post update steps](#General-OpenEyes™-v6-Post-Update-Steps), while some steps are optional, some are important for the use of OpenEyes™ v6.
 
@@ -24,7 +24,7 @@ The documentation below details how to install OpenEyes™ on a Linux Ubuntu Ser
 
 The automated installation scripts found in /var/www/openeyes/protected/scripts have been deprecated and cannot be used to install OpenEyes so please following the installation instructions outlined below. 
 
-## OpenEyes v6.8.0 Install (Upgrade)
+## OpenEyes v6 Install (Upgrade)
 =============
 
 ### Install OpenEyes Dependencies
