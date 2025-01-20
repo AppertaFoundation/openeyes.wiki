@@ -353,6 +353,7 @@ Run PHP Composer, this is essential to build OpenEyes. It must be ran from the /
 cd /var/www/openeyes \
 && curl -sS https://getcomposer.org/installer -o /tmp/composer-setup.php \
 && sudo php /tmp/composer-setup.php --install-dir=/usr/local/bin --filename=composer \
+&& composer install \
 && echo "Success"
 ```
 
