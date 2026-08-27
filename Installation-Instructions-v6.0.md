@@ -1,8 +1,3 @@
----
-title: OpenEyes™ Install v6
-tags: OpenEyes, OE, Install, v6.0
----
-
 # OpenEyes™ Install v6
 
 This document provides install instructions of OpenEyes™ v6 in simple to follow steps. It outlines two install routes
