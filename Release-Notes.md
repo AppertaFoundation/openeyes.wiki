@@ -1,3 +1,5 @@
+# Version 6.8
+
 OpenEyes 6.8 introduced new messaging, examination autosave and Visual Fields functionality, alongside improvements to worklists, multi-tenant configuration and the underlying platform. The release also incorporated a range of maintenance updates addressing important functional, data integrity and security issues.
 
 ## New Features 
