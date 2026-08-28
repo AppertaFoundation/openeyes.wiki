@@ -1,3 +1,40 @@
+# OpenEyes 7.0
+
+OpenEyes 7.0 introduced new functionality for pharmacy dispensing, document import, PAS integration and clinical workflows, alongside an updated visual design and broader support for medical device integrations. The release also incorporated subsequent improvements and important fixes relating to patient data integrity, security, interoperability and system performance.
+
+## New Features
+
+- Added a **Pharmacy Worklist** for electronic secondary-care dispensing, including electronic signatures for prescription fulfilment roles.
+- Added transfer of **target refraction** from Surgical Management into Biometry, Operation Notes and the Whiteboard.
+- Added the ability to import **PDF and image documents into patient records** through an API or file-drop process.
+- Added import of **patient contacts from PAS**.
+- Added a new **Lid Lesion EyeDraw doodle** to the Lacrimal Examination element.
+- Added support for locally configured **Generic event types**, allowing organisations to create simple comment-based events such as telephone logs.
+
+## Improvements
+
+- Expanded DICOM integration to support encapsulated PDFs and images from a wider range of compatible medical devices.
+- Introduced an updated visual style across OpenEyes.
+- Added the ability to sign auto-generated prescriptions and correspondence from Operation Notes.
+- Improved Worklist Manager performance for installations with large numbers of worklists.
+- Improved PAS and HL7 integration handling, including patient merge and appointment processing.
+- Improved the Document Upload API to support migration of historic records, including an optional retrospective event date.
+- Improved Virtual Review usability, including automatic sizing of clinical notes and scratchpad fields.
+- Improved support for data migration from other electronic medical record systems.
+
+## Important Fixes
+
+- Corrected a critical PAS integration issue that could remove patient contact information originally recorded in OpenEyes when demographic updates were received from PAS.
+- Added a safety check to prevent an Examination being started where the patient selected in the Worklist Manager did not match the patient record that had been loaded.
+- Corrected Strabismus copy-forward behaviour where data could be moved from an earlier Examination rather than copied into the new event.
+- Corrected SQL injection vulnerabilities identified through penetration testing.
+- Updated the Yii framework to address the high-severity **CVE-2023-47130** vulnerability.
+- Corrected an issue where institution-specific system settings could incorrectly be applied across all institutions.
+- Corrected AMD National Ophthalmology Database audit export handling where free-text fields could result in patient-identifiable information being included in an export, and applied an additional Payload Processor security update.
+- Corrected patient merge failures affecting some PAS-integrated workflows.
+- Corrected Document Upload API error handling so that failed uploads do not leave an empty event without reporting the failure.
+---
+
 # Version 6.8
 
 OpenEyes 6.8 introduced new messaging, examination autosave and Visual Fields functionality, alongside improvements to worklists, multi-tenant configuration and the underlying platform. The release also incorporated a range of maintenance updates addressing important functional, data integrity and security issues.
