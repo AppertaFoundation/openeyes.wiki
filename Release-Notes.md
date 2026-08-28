@@ -1,4 +1,4 @@
-# OpenEyes 7.0
+# OpenEyes v7.0
 
 OpenEyes 7.0 introduced new functionality for pharmacy dispensing, document import, PAS integration and clinical workflows, alongside an updated visual design and broader support for medical device integrations. The release also incorporated subsequent improvements and important fixes relating to patient data integrity, security, interoperability and system performance.
 
@@ -35,7 +35,7 @@ OpenEyes 7.0 introduced new functionality for pharmacy dispensing, document impo
 - Corrected Document Upload API error handling so that failed uploads do not leave an empty event without reporting the failure.
 ---
 
-# Version 6.8
+# OpenEyes v6.8
 
 OpenEyes 6.8 introduced new messaging, examination autosave and Visual Fields functionality, alongside improvements to worklists, multi-tenant configuration and the underlying platform. The release also incorporated a range of maintenance updates addressing important functional, data integrity and security issues.
 
